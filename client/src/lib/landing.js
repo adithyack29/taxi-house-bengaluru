@@ -72,13 +72,18 @@ const minOneWayRate = () => Math.min(...FARES.fallbackCars
   .filter((c) => c.available_categories?.includes('outstation') && c.price_per_km_one_way > 0)
   .map((c) => c.price_per_km_one_way));
 
+/** Cheapest all-in one-way fare (bundled rates, same numbers the prerendered page shows). */
+const minOneWayFare = (km) => Math.min(...outstationCars(FARES.fallbackCars)
+  .filter((c) => c.price_per_km_one_way > 0)
+  .map((c) => oneWayFare(c, km)));
+
 export function destMeta(d) {
   const permit = d.state !== 'Karnataka';
   return {
     path: destPath(d),
-    title: `Bangalore to ${d.name} Cab | One Way & Round Trip Taxi – Taxi House`,
-    description: `Book a Bangalore to ${d.name} cab: ${d.km} km by road, one-way drop from ₹${minOneWayRate()}/km or round trip. `
-      + `Sedan, SUV, Innova Crysta & Tempo Traveller with driver. All-in fares${permit ? ', permit at actuals' : ''}. 24×7.`,
+    title: `Bangalore to ${d.name} Cab from ₹${minOneWayFare(d.km).toLocaleString('en-IN')} | One Way & Round Trip – Taxi House`,
+    description: `Bangalore to ${d.name} cab: ${d.km} km, one-way drop from ₹${minOneWayFare(d.km).toLocaleString('en-IN')} (₹${minOneWayRate()}/km) or round trip. `
+      + `Sedan, SUV, Innova Crysta & Tempo Traveller. All-in fares${permit ? ', permit at actuals' : ''}. Call ${BUSINESS.phoneDisplay}, 24×7.`,
   };
 }
 
@@ -86,7 +91,7 @@ export const SERVICES = [
   {
     slug: 'outstation-cabs-bangalore',
     title: 'Outstation Cabs from Bangalore | One Way & Round Trip Taxi – Taxi House',
-    description: 'Outstation cabs from Bangalore to 57 destinations in Karnataka, Tamil Nadu, Kerala and Andhra Pradesh. One-way drops and round trips, all-in fares, 24×7.',
+    description: 'Outstation cabs from Bangalore to 58 destinations in Karnataka, Tamil Nadu, Kerala and Andhra Pradesh. One-way drops and round trips, all-in fares, 24×7.',
   },
   {
     slug: 'one-way-taxi-bangalore',

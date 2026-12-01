@@ -1,7 +1,9 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import SiteHeader from '../components/site/SiteHeader';
 import SiteFooter from '../components/site/SiteFooter';
 import Seo from '../components/site/Seo';
+import { CONTACT_META } from '../lib/static-meta';
 import { supabase } from '../lib/supabase';
 import { normalizeIndianMobile, MOBILE_ERROR } from '../utils/validation';
 import { BUSINESS, ADDRESS_ONE_LINE, MAPS_URL, TEL_URL, waUrl } from '../data/business';
@@ -13,13 +15,15 @@ const TYPES = [
 ];
 
 const PRESET = { corporate: 0, wedding: 1, group: 2 };
-const initialType = () => {
-  const key = new URLSearchParams(window.location.search).get('type');
-  return TYPES[PRESET[key] ?? 0].value;
-};
 
 export default function Contact() {
-  const [form, setForm] = useState(() => ({ type: initialType(), name: '', phone: '', details: '' }));
+  const [form, setForm] = useState({ type: TYPES[0].value, name: '', phone: '', details: '' });
+  // /contact is prerendered, so ?type= (e.g. from a service page) is applied after hydration.
+  const [params] = useSearchParams();
+  const preset = PRESET[params.get('type')];
+  useEffect(() => {
+    if (preset !== undefined) setForm((f) => ({ ...f, type: TYPES[preset].value }));
+  }, [preset]);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
   const statusRef = useRef(null);
@@ -64,11 +68,7 @@ export default function Contact() {
 
   return (
     <div className="on-ink" style={{ minHeight: '100vh' }}>
-      <Seo
-        title="Contact Taxi House Bengaluru — 24×7 Cab Booking & Group Enquiries"
-        description={`Call ${BUSINESS.phoneDisplay} or WhatsApp to book a cab in Bengaluru. Corporate accounts, wedding fleets and tour groups — request a quote.`}
-        path="/contact"
-      />
+      <Seo {...CONTACT_META} />
       <SiteHeader tone="ink" mobileTitle="TAXI HOUSE" />
       <main id="main" className="contact">
         <div className="wrap contact__grid">

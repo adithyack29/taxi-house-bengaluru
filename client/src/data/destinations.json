@@ -36,6 +36,18 @@
   "drop": "Kolar, Karnataka"
  },
  {
+  "slug": "krishnagiri",
+  "name": "Krishnagiri",
+  "state": "Tamil Nadu",
+  "kind": "city",
+  "about": "A district town on NH 44 past Hosur, known for its mango orchards and the KRP Dam.",
+  "lat": 12.5186,
+  "lng": 78.2137,
+  "km": 94,
+  "min": 97,
+  "drop": "Krishnagiri, Tamil Nadu"
+ },
+ {
   "slug": "tumakuru",
   "name": "Tumakuru",
   "state": "Karnataka",

@@ -60,10 +60,11 @@ const cheapestOneWayRate = () => Math.min(...FARES.fallbackCars
 /** Unique, data-driven title + description per area (also used by the prerender step). */
 export function areaMeta(a) {
   const air = a.airport;
-  const title = `Taxi Service in ${a.name}, Bangalore | Airport & Outstation Cabs`;
-  const description = `Book a cab in ${a.name}: fixed-fare airport taxi to KIA (${air.km} km), `
-    + `one-way outstation drops from ₹${cheapestOneWayRate()}/km and 8-hour local rentals. `
-    + `Fixed all-in fares, 24×7. Call ${BUSINESS.phoneDisplay}.`;
+  // Searchers type "taxi service in {area}, bangalore with phone number": answer that in the title itself.
+  const title = `Taxi Service in ${a.name}, Bangalore | Call ${BUSINESS.phoneShort} – Taxi House`;
+  const description = `24×7 taxi in ${a.name}. Call or WhatsApp ${BUSINESS.phoneDisplay}. `
+    + `${a.name} to Bangalore Airport: ${air.km} km (~${fmtMin(air.min)}), fixed fare. `
+    + `Outstation one-way from ₹${cheapestOneWayRate()}/km, local 8-hour packages.`;
   return { title, description, path: areaPath(a) };
 }
 

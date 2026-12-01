@@ -2,6 +2,8 @@ import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Shield, HeartHandshake, Zap, ChevronRight } from 'lucide-react';
+import Seo from '../components/site/Seo';
+import { ABOUT_META } from '../lib/static-meta';
 
 const About = () => {
   useEffect(() => {
@@ -32,6 +34,7 @@ const About = () => {
       animate={{ opacity: 1 }}
       className="bg-background min-h-screen"
     >
+      <Seo {...ABOUT_META} />
       {/* Hero Section */}
       <section className="relative min-h-[50vh] sm:min-h-[60vh] flex items-center justify-center overflow-hidden bg-secondary text-white pt-20">
         <div className="absolute inset-0 z-0">

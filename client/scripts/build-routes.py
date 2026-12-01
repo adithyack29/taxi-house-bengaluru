@@ -62,6 +62,7 @@ DESTS = [
     ('Madurai', 'Madurai, Tamil Nadu', 'Tamil Nadu', 'temple', 'The temple city of the Meenakshi Amman temple.'),
     ('Salem', 'Salem, Tamil Nadu', 'Tamil Nadu', 'city', 'On the way to Yercaud and the south of Tamil Nadu.'),
     ('Hosur', 'Hosur, Tamil Nadu', 'Tamil Nadu', 'city', 'Just across the state border on the Hosur Road industrial belt.'),
+    ('Krishnagiri', 'Krishnagiri Bus Stand, Krishnagiri, Tamil Nadu', 'Tamil Nadu', 'city', 'A district town on NH 44 past Hosur, known for its mango orchards and the KRP Dam.'),
     ('Vellore', 'Vellore, Tamil Nadu', 'Tamil Nadu', 'city', 'Vellore Fort, CMC hospital and the Golden Temple at Sripuram.'),
     ('Kanchipuram', 'Kanchipuram, Tamil Nadu', 'Tamil Nadu', 'temple', 'The city of a thousand temples and silk sarees.'),
     ('Mahabalipuram', 'Mahabalipuram, Tamil Nadu', 'Tamil Nadu', 'heritage', 'The Shore Temple and Pallava rock carvings, a UNESCO site on the coast.'),

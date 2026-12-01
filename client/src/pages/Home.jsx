@@ -4,6 +4,7 @@ import SiteHeader from '../components/site/SiteHeader';
 import SiteFooter from '../components/site/SiteFooter';
 import ActionBar from '../components/site/ActionBar';
 import Seo from '../components/site/Seo';
+import { HOME_META } from '../lib/static-meta';
 import Picture from '../components/site/Picture';
 import { CLASS_PHOTO } from '../components/site/photos';
 import BookingCard from '../components/BookingCard';
@@ -70,11 +71,7 @@ export default function Home() {
 
   return (
     <>
-      <Seo
-        title="Taxi House Bengaluru | Outstation Cabs, Airport Transfers & Local Hourly Taxi"
-        description="Chauffeur-driven cabs from Bengaluru: one-way and round-trip outstation, Kempegowda airport transfers and 8-hour local packages. All-in fares shown before you book."
-        path="/"
-      />
+      <Seo {...HOME_META} />
       <SiteHeader tone="white" />
       <main id="main">
         {/* Hero */}

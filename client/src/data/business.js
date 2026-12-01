@@ -5,6 +5,7 @@ export const BUSINESS = {
   url: 'https://www.taxihousebengaluru.com',
   phone: '+917795965640',
   phoneDisplay: '+91 77959 65640',
+  phoneShort: '77959 65640',
   phoneAlt: '+918660484650',
   phoneAltDisplay: '+91 86604 84650',
   whatsapp: '917795965640',
