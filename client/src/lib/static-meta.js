@@ -12,8 +12,8 @@ export const TARIFF_META = {
 /** Home is prerendered into index.html (the SPA shell moves to app.html); index.html repeats this title/description. */
 export const HOME_META = {
   path: '/',
-  title: 'Taxi House Bengaluru | 24×7 Taxi Service in Bangalore – Call 77959 65640',
-  description: 'Book a taxi in Bangalore 24×7: airport cabs to KIA, one-way and round-trip outstation, 8-hour local rentals. All-in fares before you book. Call or WhatsApp +91 77959 65640.',
+  title: 'Taxi Service in Bangalore 24×7 | Airport & Outstation Cabs – Taxi House',
+  description: 'Local Bengaluru cab company: KIA airport taxi, one-way & round-trip outstation from ₹15/km, 8hr/80km local from ₹2,100. All-in fare before you book. Call 24×7.',
 };
 export const CONTACT_META = {
   path: '/contact',

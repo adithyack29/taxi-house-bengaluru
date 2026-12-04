@@ -27,7 +27,7 @@
 .hero__ticks { margin-top: 24px; }
 .hero__eyebrow-long { display: none; }
 .hero__card { scroll-margin-top: 16px; }
-@media (min-width: 768px) { .hero__eyebrow-long { display: inline; } .hero__eyebrow-short { display: none; } }
+@media (min-width: 768px) { .hero__eyebrow-long { display: inline; } }
 @media (min-width: 1024px) {
   .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(420px, 503px); align-items: center; gap: 48px; padding-block: 80px 96px; }
   .hero__ticks { margin-top: 48px; }

@@ -82,8 +82,7 @@ export default function Home() {
           <div className="wrap hero__grid">
             <div className="hero__copy">
               <h1 id="hero-title" className="eyebrow eyebrow--dot accent-text">
-                <span className="hero__eyebrow-long">24×7 Taxi &amp; Cab Service in Bangalore · Outstation · Airport · Local</span>
-                <span className="hero__eyebrow-short">24×7 Taxi Service in Bangalore</span>
+                24×7 Taxi Service in Bangalore<span className="hero__eyebrow-long"> · Airport · Outstation · Local</span>
               </h1>
               <p className="h-hero hero__title">
                 Bengaluru to anywhere. <span className="accent-text">On the dot.</span>
@@ -283,9 +282,9 @@ export default function Home() {
         <section className="section" aria-label="How booking works and frequently asked questions">
           <div className="wrap howfaq">
             <div>
-              <h2 className="h2 howfaq__title">Booked in under a minute</h2>
+              <h2 className="h2 howfaq__title">Fare in a minute. Cab any hour.</h2>
               <ol className="steps-list">
-                <li><span className="mono">01</span><div><h3>Tell us where</h3><p className="muted">Pickup, drop, date. That’s it.</p></div></li>
+                <li><span className="mono">01</span><div><h3>Tell us where</h3><p className="muted">Pickup, drop, date. Online booking is for trips {POLICIES.advanceBookingHours}+ hours away; for today, call or WhatsApp and we dispatch 24×7.</p></div></li>
                 <li><span className="mono">02</span><div><h3>Compare all-in fares</h3><p className="muted">Every car, every rupee, before you commit.</p></div></li>
                 <li><span className="mono">03</span><div><h3>Meet your chauffeur</h3><p className="muted">Driver name, number and car plate on WhatsApp {POLICIES.driverDetailsLeadHours} hours before pickup.</p></div></li>
               </ol>
