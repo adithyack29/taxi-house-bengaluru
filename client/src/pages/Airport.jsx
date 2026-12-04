@@ -7,6 +7,8 @@ import { AIRPORT_META } from '../lib/static-meta';
 import { useCars } from '../hooks/useCars';
 import { airportFare, formatINR, POLICIES, vehicleClass, CLASS_META } from '../lib/fares';
 import { BUSINESS, TEL_URL } from '../data/business';
+import { airportAreaPath } from '../data/airport-areas';
+import { airportAreas } from '../lib/extra-pages';
 
 // TODO: zone-based airport fares (North / Central / East / South / West) are shown in the redesign
 // mockup but do not exist in the business data. The real pricing today is a flat
@@ -111,6 +113,16 @@ export default function Airport() {
             <p style={{ marginTop: 28 }}>
               <Link className="btn btn--primary" to={bookHref}>Book airport cab</Link>
             </p>
+          </div>
+        </section>
+        <section className="section" aria-labelledby="by-area-title">
+          <div className="wrap">
+            <h2 id="by-area-title" className="h2">Airport taxi from your area</h2>
+            <p className="muted area-copy">Drive times, routes and when to leave for your flight, area by area.</p>
+            <ul className="areas-list">
+              {airportAreas().map((e) => <li key={e.slug}><Link to={airportAreaPath(e.slug)}>{e.area.name} to airport</Link></li>)}
+            </ul>
+            <p><Link className="link-arrow" to="/guides/bangalore-airport-pickup-guide">Airport pickup guide →</Link> · <Link className="link-arrow" to="/guides/night-airport-taxi-bangalore">Night airport taxi →</Link></p>
           </div>
         </section>
       </main>

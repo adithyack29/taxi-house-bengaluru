@@ -5,6 +5,7 @@ import SiteFooter from '../components/site/SiteFooter';
 import ActionBar from '../components/site/ActionBar';
 import Seo from '../components/site/Seo';
 import { useCars } from '../hooks/useCars';
+import { AIRPORT_AREA_SLUGS, airportAreaPath } from '../data/airport-areas';
 import { ADDRESS_ONE_LINE, BUSINESS, MAPS_URL, TEL_URL, waUrl } from '../data/business';
 import {
   POLICIES, formatINR, indicativeOneWay, airportFare, minOf, vehicleClass,
@@ -131,6 +132,9 @@ export default function AreaPage({ area: a }) {
                 {a.airport.km} km by road; drive time depends on traffic, so leave early for a flight. Landing at KIA? Book
                 the reverse trip and your chauffeur picks you up at the airport.
               </p>
+              {AIRPORT_AREA_SLUGS.has(a.slug) && (
+                <Link className="link-arrow" to={airportAreaPath(a.slug)}>{a.name} to airport: drive times and when to leave →</Link>
+              )}
             </div>
             <div className="card area-card">
               <dl className="area-dl">

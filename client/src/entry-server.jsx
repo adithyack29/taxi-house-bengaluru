@@ -8,6 +8,7 @@ import { AppRoutes } from './App';
 import { allAreas, areaMeta, AREAS_META } from './lib/areas';
 import { allDestinations, destMeta, GUIDES, GUIDES_INDEX, SERVICES } from './lib/landing';
 import { HOME_META, STATIC_META } from './lib/static-meta';
+import { airportAreaMeta, airportAreas, tempoMeta, tempoRoutes } from './lib/extra-pages';
 
 export async function render(url) {
   const { prelude } = await prerenderToNodeStream(
@@ -25,5 +26,6 @@ export function pages() {
   return [
     HOME_META, ...STATIC_META, ...SERVICES, ...allDestinations().map(destMeta), GUIDES_INDEX, ...GUIDES,
     AREAS_META, ...allAreas().map(areaMeta),
+    ...airportAreas().map(airportAreaMeta), ...tempoRoutes().map(tempoMeta),
   ];
 }

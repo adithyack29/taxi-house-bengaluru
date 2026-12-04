@@ -4,14 +4,15 @@ import SiteHeader from '../components/site/SiteHeader';
 import SiteFooter from '../components/site/SiteFooter';
 import ActionBar from '../components/site/ActionBar';
 import Seo from '../components/site/Seo';
-import { CtaBand, DataTable, JsonLd, PageHero } from '../components/landing/Blocks';
+import { CtaBand, DataTable, FaqSection, JsonLd, PageHero } from '../components/landing/Blocks';
 import { useCars } from '../hooks/useCars';
 import { BUSINESS } from '../data/business';
 import { POLICIES, airportFare, formatINR, fmtDuration } from '../lib/fares';
+import { ARTICLES } from '../data/guide-articles';
 import { allAreas, areaPath, ZONES } from '../lib/areas';
 import {
-  allDestinations, bothNames, breadcrumbLd, classLeaders, destPath, GUIDES, GUIDES_INDEX, KINDS, ldGraph,
-  NEXT_DAY_MAX_KM, oneWayFare, outstationCars, roundTripNextDay,
+  allDestinations, bothNames, breadcrumbLd, classLeaders, destPath, faqLd, getDestination, GUIDES, GUIDES_INDEX, KINDS, ldGraph,
+  NEXT_DAY_MAX_KM, oneWayFare, outstationCars, roundTripDays, roundTripNextDay, RT_LABEL,
 } from '../lib/landing';
 
 const P = POLICIES;
@@ -153,6 +154,104 @@ function WeekendGuide() {
   );
 }
 
+/* ---------------------------------------------------------------- long-form articles (data/guide-articles.js) */
+/** Inline [text](/path) links and **bold** in article strings. */
+export function Rich({ text }) {
+  const parts = [];
+  const re = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
+  let last = 0;
+  let m;
+  while ((m = re.exec(text))) {
+    if (m.index > last) parts.push(text.slice(last, m.index));
+    if (m[1]) parts.push(<Link key={m.index} to={m[2]}>{m[1]}</Link>);
+    else parts.push(<strong key={m.index}>{m[3]}</strong>);
+    last = re.lastIndex;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <>{parts}</>;
+}
+
+function OneWayFares({ slugs, cars }) {
+  const ow = classLeaders(outstationCars(cars), 'price_per_km_one_way');
+  const dests = slugs.map(getDestination).filter(Boolean);
+  return (
+    <DataTable
+      caption="One-way cab fares from Bangalore"
+      columns={['Bangalore to', 'Distance', ...ow.map((c) => c.label)]}
+      rows={dests.map((d) => ({
+        key: d.slug,
+        numeric: ow.map((_, i) => i + 2),
+        cells: [<Link key="l" to={destPath(d)}>{bothNames(d)}</Link>, `${d.km} km`, ...ow.map((c) => formatINR(oneWayFare(c.car, d.km)))],
+      }))}
+    />
+  );
+}
+
+function RoundTripFares({ slug, days, cars }) {
+  const d = getDestination(slug);
+  const rt = classLeaders(outstationCars(cars), 'price_per_km');
+  if (!d) return null;
+  return (
+    <DataTable
+      caption={`Round-trip cab fares from Bangalore to ${d.name}`}
+      columns={['Round trip, leave 7 AM', ...rt.map((c) => c.label)]}
+      rows={days.map((n) => ({
+        key: n,
+        numeric: rt.map((_, i) => i + 1),
+        cells: [RT_LABEL[n - 1] || `${n} days`, ...rt.map((c) => formatINR(roundTripDays(c.car, d.km, n)))],
+      }))}
+    />
+  );
+}
+
+function ArticleSection({ s, cars, i }) {
+  return (
+    <section className={`section${i % 2 ? ' bg-paper-2' : ''}`}>
+      <div className="wrap">
+        <Prose>
+          {s.h2 && <h2 className="h2">{s.h2}</h2>}
+          {s.steps && (
+            <ul className="ticks ticks--col">
+              {s.steps.map(([t, x]) => <li key={t + x.slice(0, 12)}><span><strong>{t}</strong> — <Rich text={x} /></span></li>)}
+            </ul>
+          )}
+          {s.list && <ul className="ticks ticks--col">{s.list.map((x) => <li key={x.slice(0, 40)}><span><Rich text={x} /></span></li>)}</ul>}
+          {s.p?.map((x) => <p key={x.slice(0, 40)}><Rich text={x} /></p>)}
+        </Prose>
+        {s.table && (
+          <DataTable
+            caption={s.h2 || 'Comparison'}
+            columns={s.table.columns}
+            rows={s.table.rows.map((r) => ({ key: r[0], cells: r.map((c, j) => <Rich key={j} text={c} />) }))}
+          />
+        )}
+        {s.fares && <OneWayFares slugs={s.fares} cars={cars} />}
+        {s.rt && <RoundTripFares slug={s.rt.slug} days={s.rt.days} cars={cars} />}
+        {(s.fares || s.rt) && (
+          <p className="muted t-small dtable__note">
+            Indicative fares from central Bengaluru, driver allowance included; tolls, parking and interstate permits at actuals.
+            Your exact fare is shown before you book.
+          </p>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function Article({ article }) {
+  const { cars } = useCars('outstation', { fallbackFirst: true });
+  return (
+    <>
+      {article.sections.map((s, i) => <ArticleSection key={s.h2 || i} s={s} cars={cars} i={i} />)}
+      {article.faq?.length > 0 && (
+        <section className="section" aria-labelledby="faq-title">
+          <FaqSection title="Straight answers" faq={article.faq} />
+        </section>
+      )}
+    </>
+  );
+}
+
 const BODIES = {
   'bangalore-airport-taxi-fare': AirportGuide,
   'one-way-vs-round-trip-cab': OneWayVsRoundGuide,
@@ -189,6 +288,7 @@ export function GuidesIndex() {
 }
 
 export default function GuidePage({ guide: g }) {
+  const article = ARTICLES[g.slug];
   const Body = BODIES[g.slug];
   const crumbs = [['Home', '/'], ['Guides', GUIDES_INDEX.path], [g.h1, g.path]];
   return (
@@ -196,12 +296,13 @@ export default function GuidePage({ guide: g }) {
       <Seo title={g.title} description={g.description} path={g.path} />
       <JsonLd data={ldGraph(
         breadcrumbLd(crumbs),
-        { '@type': 'Article', headline: g.h1, description: g.description, url: `${BUSINESS.url}${g.path}`, publisher: { '@id': `${BUSINESS.url}/#business` } },
+        { '@type': 'Article', headline: g.h1, description: g.description, url: `${BUSINESS.url}${g.path}`, inLanguage: 'en-IN', author: { '@id': `${BUSINESS.url}/#business` }, publisher: { '@id': `${BUSINESS.url}/#business` } },
+        ...(article?.faq?.length ? [faqLd(article.faq)] : []),
       )} />
       <SiteHeader tone="white" />
       <main id="main">
         <PageHero crumbs={crumbs} eyebrow="Guide" title={g.h1} lede={g.description} />
-        <Body />
+        {Body ? <Body /> : article && <Article article={article} />}
         <section className="section">
           <CtaBand title="Ready to book?" waText="Hi Taxi House, I’d like to book a cab." />
         </section>

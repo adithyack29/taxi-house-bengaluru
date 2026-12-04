@@ -80,6 +80,18 @@ export function roundTripNextDay(car, km) {
   }).total;
 }
 
+export const RT_LABEL = ['Same day', 'Back next day', 'Back on day 3', 'Back on day 4', 'Back on day 5'];
+/** Round trip leaving 7 AM and returning `days - 1` days later (same day for 1), priced by the checkout engine. */
+export function roundTripDays(car, km, days) {
+  if (!(car?.price_per_km > 0)) return null;
+  const ret = `2030-01-${String(7 + days - 1).padStart(2, '0')}`;
+  return computeFare({
+    car,
+    trip: { type: 'outstation', trip: 'two-way', date: '2030-01-07', time: '07:00', returnDate: ret },
+    roadDistance: km * 2,
+  }).total;
+}
+
 export const outstationCars = (cars) => cars.filter((c) => c.available_categories?.includes('outstation'));
 
 // ---------------------------------------------------------------- page registry (meta used by prerender)
@@ -144,6 +156,16 @@ export const SERVICES = [
     title: 'Wedding Car Rental in Bangalore | Guest Cabs & Fleet – Taxi House',
     description: 'Wedding cars and guest transport in Bangalore — sedans, Innova Crysta and Tempo Travellers with drivers for the wedding day, venue runs and airport pickups.',
   },
+  {
+    slug: 'pet-friendly-taxi-bangalore',
+    title: 'Pet Friendly Taxi in Bangalore | Travel with Dogs & Cats – Taxi House',
+    description: `Pet-friendly cabs in Bangalore for airport runs and outstation trips with your dog or cat. Flat ₹${FARES.policies.petFee} pet fee, sedan to Innova Crysta, 24×7.`,
+  },
+  {
+    slug: 'sightseeing-cab-bangalore',
+    title: 'Bangalore Sightseeing Cab | Full-Day City Tour with Driver – Taxi House',
+    description: 'Bangalore city sightseeing by cab: Lalbagh, Bangalore Palace, Cubbon Park, ISKCON, Bull Temple and more in one day with a local driver. 8 hr / 80 km package.',
+  },
 ].map((s) => ({ ...s, path: `/${s.slug}` }));
 export const getService = (slug) => SERVICES.find((s) => s.slug === slug) || null;
 
@@ -166,13 +188,109 @@ export const GUIDES = [
     description: 'Hill stations, wildlife, heritage and temple towns within a day’s drive of Bangalore — road distance, drive time and one-way cab fare for each.',
     h1: 'Weekend getaways from Bangalore by cab',
   },
+  {
+    slug: 'bangalore-to-coorg-road-trip',
+    title: 'Bangalore to Coorg Road Trip: 2 & 3-Day Itinerary by Car',
+    description: 'A tested Bangalore to Coorg itinerary by car: when to leave, where to stop, what to see each day in Madikeri and around, and what the cab costs.',
+    h1: 'Bangalore to Coorg road trip: 2- and 3-day itinerary',
+  },
+  {
+    slug: 'tempo-traveller-vs-innova-crysta',
+    title: 'Tempo Traveller vs Innova Crysta: Which for Your Group Trip?',
+    description: '7 people or 12? Hills or highway? Seats, luggage, comfort and cost per head compared for group trips from Bangalore.',
+    h1: 'Tempo Traveller vs Innova Crysta: which one for your group?',
+  },
+  {
+    slug: 'bangalore-to-ooty-by-road',
+    title: 'Bangalore to Ooty by Road: Route, Bandipur Timings & Stops',
+    description: 'Driving from Bangalore to Ooty: the route through Mysuru and Bandipur, the forest road night closure, Kalhatti vs Gudalur ghat, stops and cab fares.',
+    h1: 'Bangalore to Ooty by road: route, timings and stops',
+  },
+  {
+    slug: 'bangalore-airport-pickup-guide',
+    title: 'Bangalore Airport (KIA) Taxi Guide: When to Leave & Pickup Tips',
+    description: 'How long it takes to reach Kempegowda Airport from each part of Bangalore, when to leave for your flight, terminal tips and how airport pickups work.',
+    h1: 'Bangalore airport taxi guide: timings, terminals and pickups',
+  },
+  {
+    slug: 'bangalore-to-mysore-day-trip',
+    title: 'Bangalore to Mysore One-Day Trip by Cab: Itinerary & Fares',
+    description: 'Mysore in one day from Bangalore: an hour-by-hour plan for Srirangapatna, the palace, Chamundi Hills and Brindavan Gardens, with cab fares.',
+    h1: 'Bangalore to Mysore in one day: itinerary by cab',
+  },
+  {
+    slug: 'bangalore-to-tirupati-by-car',
+    title: 'Bangalore to Tirupati by Car: Route, Darshan Plan & Taxi Fare',
+    description: 'Bangalore to Tirupati by taxi: the route, AP permit, same-day and 2-day darshan plans, and one-way and round-trip cab fares.',
+    h1: 'Bangalore to Tirupati by car: route and darshan plan',
+  },
+  {
+    slug: 'bangalore-to-chikmagalur-itinerary',
+    title: 'Bangalore to Chikmagalur by Cab: 2–3 Day Itinerary',
+    description: 'Coffee estates, Mullayanagiri sunrise, Belur and Kemmangundi: a 2–3 day Chikmagalur itinerary from Bangalore by taxi, with fares.',
+    h1: 'Bangalore to Chikmagalur: a 2–3 day itinerary by cab',
+  },
+  {
+    slug: 'places-near-bangalore-within-150-km',
+    title: 'Places Near Bangalore Within 150 km: Day Trips by Cab',
+    description: 'Sunrise hills, waterfalls, temples and heritage towns within 150 km of Bangalore, with road distance and one-way cab fares for each.',
+    h1: 'Places near Bangalore within 150 km',
+  },
+  {
+    slug: 'interstate-taxi-permit-from-bangalore',
+    title: 'Interstate Taxi Permit from Bangalore Explained (TN, Kerala, AP)',
+    description: 'Why a Karnataka taxi pays a permit to enter Tamil Nadu, Kerala, Andhra Pradesh or Puducherry, which trips need one, and how it shows on your bill.',
+    h1: 'Interstate taxi permits from Bangalore, explained',
+  },
+  {
+    slug: 'bangalore-to-wayanad-by-road',
+    title: 'Bangalore to Wayanad by Road: Routes, Forest Timings & Fares',
+    description: 'Two road routes from Bangalore to Wayanad, the forest night closures on both, when to leave, what to see and taxi fares.',
+    h1: 'Bangalore to Wayanad by road: routes and timings',
+  },
+  {
+    slug: 'bangalore-to-pondicherry-road-trip',
+    title: 'Bangalore to Pondicherry Road Trip: Route, Stops & Cab Fare',
+    description: 'Bangalore to Pondicherry by car: the routes via Tiruvannamalai or Vellore, a 2-day plan for White Town and Auroville, permits and fares.',
+    h1: 'Bangalore to Pondicherry road trip',
+  },
+  {
+    slug: 'monsoon-trips-from-bangalore',
+    title: 'Monsoon Road Trips from Bangalore: 8 Places & Safety Tips',
+    description: 'Sakleshpur, Agumbe, Jog Falls, Coorg and more: the best monsoon trips from Bangalore by cab, and how to drive the ghats safely in the rain.',
+    h1: 'Monsoon road trips from Bangalore',
+  },
+  {
+    slug: 'temple-trips-from-bangalore',
+    title: 'Temple Trips from Bangalore by Car: Dharmasthala, Kukke, Udupi',
+    description: 'Plan a temple circuit from Bangalore by taxi: Dharmasthala and Kukke Subramanya, Udupi, Sringeri and Horanadu, with routes and fares.',
+    h1: 'Temple trips from Bangalore by car',
+  },
+  {
+    slug: 'bangalore-to-hampi-by-car',
+    title: 'Bangalore to Hampi by Car: 2-Day Plan, Route & Taxi Fare',
+    description: 'Bangalore to Hampi by taxi: the NH 48 route via Chitradurga, a 2-day plan for the monuments, extensions to Badami and fares.',
+    h1: 'Bangalore to Hampi by car: 2-day plan',
+  },
+  {
+    slug: 'night-airport-taxi-bangalore',
+    title: 'Night Airport Taxi in Bangalore: 24×7 KIA Cabs Without Surge',
+    description: 'Booking a cab to or from Bangalore airport between midnight and 6 AM: fixed fares, night allowance explained, drive times and safety.',
+    h1: 'Night airport taxi in Bangalore',
+  },
+  {
+    slug: 'ooty-vs-kodaikanal-from-bangalore',
+    title: 'Ooty vs Kodaikanal from Bangalore: Which Hill Station?',
+    description: 'Distance, drive time, routes, road closures and the feel of each: how to choose between Ooty and Kodaikanal for a trip from Bangalore.',
+    h1: 'Ooty vs Kodaikanal: which hill station from Bangalore?',
+  },
 ].map((g) => ({ ...g, path: `/guides/${g.slug}` }));
 export const getGuide = (slug) => GUIDES.find((g) => g.slug === slug) || null;
 
 export const GUIDES_INDEX = {
   path: '/guides',
   title: 'Bangalore Cab & Travel Guides – Taxi House Bengaluru',
-  description: 'Practical guides for travelling from Bangalore by cab: airport taxi fares, one way vs round trip, and weekend getaways with distances and fares.',
+  description: 'Practical guides for travelling from Bangalore by cab: airport timings and fares, road-trip itineraries for Coorg, Ooty, Mysore and Tirupati, permits and group travel.',
 };
 
 // ---------------------------------------------------------------- JSON-LD

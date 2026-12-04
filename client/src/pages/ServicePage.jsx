@@ -9,6 +9,7 @@ import {
 } from '../components/landing/Blocks';
 import { useCars } from '../hooks/useCars';
 import { POPULAR_AREAS } from '../data/popular-areas';
+import { TEMPO_ROUTES, tempoRoutePath } from '../data/tempo-routes';
 import { BUSINESS } from '../data/business';
 import { POLICIES, formatINR, fmtDuration, vehicleClass } from '../lib/fares';
 import {
@@ -275,6 +276,15 @@ function content(slug, f) {
                 <RouteFareList dests={nearDests.slice(0, 20)} heading="Tempo Traveller round-trip fares" note="Tempo Traveller, round trip" fareFor={(d) => roundTripNextDay(tempos[0], d.km)} />
               </Section>
             )}
+            <Section id="tt-plans" eyebrow="Group trip plans" title="Popular Tempo Traveller trips from Bangalore">
+              <ul className="areas-list">
+                {TEMPO_ROUTES.map((t) => {
+                  const d = dests.find((x) => x.slug === t.slug);
+                  return d ? <li key={t.slug}><Link to={tempoRoutePath(t.slug)}>Tempo Traveller to {bothNames(d)}</Link></li> : null;
+                })}
+              </ul>
+              <p><Link className="link-arrow" to="/guides/tempo-traveller-vs-innova-crysta">Tempo Traveller vs Innova Crysta →</Link></p>
+            </Section>
           </>
         ),
         faq: [
@@ -358,6 +368,89 @@ function content(slug, f) {
         ),
         faq: [
           { q: 'Can you supply several cars for a wedding?', a: 'Yes — tell us the dates, number of guests and cars needed in the enquiry form and we send a fleet quote.' },
+          COMMON_FAQ.night, COMMON_FAQ.notice,
+        ],
+      };
+
+    case 'pet-friendly-taxi-bangalore': {
+      const petDests = ['coorg', 'chikkamagaluru', 'sakleshpur', 'wayanad', 'ooty', 'kabini', 'mysuru', 'nandi-hills']
+        .map((x) => dests.find((d) => d.slug === x)).filter(Boolean);
+      return {
+        eyebrow: 'Dogs & cats welcome',
+        h1: 'Pet friendly taxi in Bangalore',
+        lede: `Take your dog or cat along — to the vet, to the airport for a pet relocation flight, or on a weekend in Coorg. One flat pet fee of ${formatINR(P.petFee)} per trip, any car, 24×7.`,
+        facts: [['Pet fee', `${formatINR(P.petFee)} flat`], ['Cars', 'Sedan to Innova Crysta'], ['Trips', 'Local, airport, outstation']],
+        primary: { to: '/?type=outstation&trip=one-way#book', label: 'Book a pet-friendly cab' },
+        sections: (
+          <>
+            <Section id="pet-how" eyebrow="How it works" title="Booking a cab with your pet">
+              <Bullets items={[
+                'Tick “travelling with a pet” when you book, or tell the desk on call or WhatsApp.',
+                'Tell us the species, size and breed so we send the right car — big dogs travel more comfortably in an SUV or Innova Crysta.',
+                `One flat fee of ${formatINR(P.petFee)} per booking, added to the fare shown before you book.`,
+                'Bring a blanket or seat cover, a leash or carrier, and water; on long drives the driver stops every 2–3 hours for a walk.',
+              ]} />
+            </Section>
+            <Section id="pet-car" eyebrow="Which car" title="Choosing the right car for your pet" alt>
+              <Bullets items={[
+                'Cats and small dogs in a carrier: a sedan is fine.',
+                'Medium and large dogs: an SUV (Ertiga or Carens) gives them the third row or the boot space.',
+                'Several pets, or a family of 5–7 plus a dog: an Innova Crysta.',
+                'Pet relocation to the airport: allow extra time — airlines need pets checked in early.',
+              ]} />
+            </Section>
+            <Section id="pet-trips" eyebrow="Pet-friendly getaways" title="Weekend trips with your dog" note={`Sedan, one way, including the ${formatINR(P.petFee)} pet fee. Many homestays in these places welcome pets — check when you book your stay.`}>
+              <RouteFareList dests={petDests} heading="Pet-friendly trips from Bangalore" note="Sedan + pet, one way" fareFor={(d) => (oneWayFare(sedanOw, d.km) || 0) + P.petFee} />
+            </Section>
+          </>
+        ),
+        faq: [
+          { q: 'How much extra is it to travel with a pet?', a: `A flat ${formatINR(P.petFee)} per booking, whatever the distance. It is added to the fare shown before you book.` },
+          { q: 'Do you take large dogs?', a: 'Yes. Tell us the breed and size when you book and we send an SUV or Innova Crysta with enough room.' },
+          { q: 'Can you take my pet to the airport for a relocation flight?', a: 'Yes — book an airport cab with the pet option. Airlines need pets checked in well before departure, so plan to leave earlier than usual.' },
+          { q: 'Can my pet travel without me?', a: 'No. A family member or handler needs to travel with the pet.' },
+          COMMON_FAQ.notice,
+        ],
+      };
+    }
+
+    case 'sightseeing-cab-bangalore':
+      return {
+        eyebrow: `City tour · ${P.localPackage}`,
+        h1: 'Bangalore sightseeing cab with driver',
+        lede: `See Bangalore in a day with a car and a local driver: palaces, gardens, temples and markets, at your own pace. ${P.localPackage} package from ${formatINR(minLocal)}.`,
+        facts: [['Package', P.localPackage], ['From', formatINR(minLocal)], ['Pickup', 'Hotel, home or station']],
+        primary: { to: '/?type=local#book', label: 'Book a city tour cab' },
+        sections: (
+          <>
+            <Section id="tour-plan" eyebrow="One-day plan" title="A day of Bangalore sightseeing" note="Our drivers' usual order — it follows the roads and avoids doubling back. Change it as you like.">
+              <Bullets items={[
+                'Morning: Lalbagh Botanical Garden and its glasshouse, then the Bull Temple and Dodda Ganapathi in Basavanagudi.',
+                'Late morning: Tipu Sultan’s Summer Palace and the Bangalore Fort gate near KR Market.',
+                'Lunch: a South Indian meal in Basavanagudi, Malleswaram or around MG Road.',
+                'Afternoon: Vidhana Soudha (from outside), Cubbon Park, the Visvesvaraya Industrial & Technological Museum.',
+                'Late afternoon: Bangalore Palace in Vasanth Nagar.',
+                'Evening: ISKCON temple in Rajajinagar, then shopping on Commercial Street or Brigade Road.',
+              ]} />
+              <p className="muted area-copy">Opening days and hours vary by monument and some close one day a week — your driver will adjust the order on the day.</p>
+            </Section>
+            <Section id="tour-rates" eyebrow="Fares" title={`${P.localPackage} city tour fares`} note="Fixed package price per car; parking and entry tickets at actuals." alt>
+              {localRates(f.local)}
+            </Section>
+            <Section id="tour-beyond" eyebrow="Beyond the city" title="Day trips from Bangalore">
+              <Bullets items={[
+                'Nandi Hills for sunrise — about 70 km north; leave by 4:30–5 AM.',
+                'Mysore in one day on the expressway — palace, Chamundi Hills and Brindavan Gardens.',
+                'Shivanasamudra falls, Lepakshi or Ramanagara — all within 150 km.',
+              ]} />
+              <p><Link className="link-arrow" to="/guides/places-near-bangalore-within-150-km">Places near Bangalore within 150 km →</Link> · <Link className="link-arrow" to="/guides/bangalore-to-mysore-day-trip">Mysore one-day trip →</Link></p>
+            </Section>
+          </>
+        ),
+        faq: [
+          { q: `What does the ${P.localPackage} sightseeing package include?`, a: `The car and driver for up to 8 hours and 80 km within Bengaluru at the fixed package fare. Entry tickets and parking are paid at actuals.` },
+          { q: 'Can the driver suggest places?', a: 'Yes — our drivers are local and know the usual order that avoids traffic and doubling back.' },
+          { q: 'Can you pick us up from a hotel or the railway station?', a: 'Yes, from any hotel, home or station in Bengaluru, including Majestic, Yeshwanthpur and KR Puram stations.' },
           COMMON_FAQ.night, COMMON_FAQ.notice,
         ],
       };

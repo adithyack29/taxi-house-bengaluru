@@ -9,6 +9,7 @@ import {
 } from '../components/landing/Blocks';
 import { useCars } from '../hooks/useCars';
 import { POPULAR_AREAS } from '../data/popular-areas';
+import { TEMPO_ROUTES, tempoRoutePath } from '../data/tempo-routes';
 import { BUSINESS } from '../data/business';
 import { POLICIES, formatINR, fmtDuration } from '../lib/fares';
 import {
@@ -50,6 +51,30 @@ function buildFaq(d, { sedanOw, sedanRt, sedanOwRate }) {
   });
   return faq;
 }
+
+/** Destination → its travel guide (slug, link text). */
+const GUIDE_FOR = {
+  coorg: ['bangalore-to-coorg-road-trip', 'Coorg road-trip itinerary'],
+  ooty: ['bangalore-to-ooty-by-road', 'Bangalore to Ooty by road: route and forest timings'],
+  kodaikanal: ['ooty-vs-kodaikanal-from-bangalore', 'Ooty vs Kodaikanal: which to choose'],
+  mysuru: ['bangalore-to-mysore-day-trip', 'Mysore in one day: itinerary'],
+  tirupati: ['bangalore-to-tirupati-by-car', 'Tirupati by car: route and darshan plan'],
+  chikkamagaluru: ['bangalore-to-chikmagalur-itinerary', 'Chikmagalur 2–3 day itinerary'],
+  wayanad: ['bangalore-to-wayanad-by-road', 'Wayanad by road: routes and timings'],
+  puducherry: ['bangalore-to-pondicherry-road-trip', 'Pondicherry road-trip guide'],
+  hampi: ['bangalore-to-hampi-by-car', 'Hampi by car: 2-day plan'],
+  dharmasthala: ['temple-trips-from-bangalore', 'Temple trips from Bangalore'],
+  'kukke-subramanya': ['temple-trips-from-bangalore', 'Temple trips from Bangalore'],
+  udupi: ['temple-trips-from-bangalore', 'Temple trips from Bangalore'],
+  sringeri: ['temple-trips-from-bangalore', 'Temple trips from Bangalore'],
+  horanadu: ['temple-trips-from-bangalore', 'Temple trips from Bangalore'],
+  sakleshpur: ['monsoon-trips-from-bangalore', 'Monsoon road trips from Bangalore'],
+  agumbe: ['monsoon-trips-from-bangalore', 'Monsoon road trips from Bangalore'],
+  'jog-falls': ['monsoon-trips-from-bangalore', 'Monsoon road trips from Bangalore'],
+  'nandi-hills': ['places-near-bangalore-within-150-km', 'Places near Bangalore within 150 km'],
+  lepakshi: ['places-near-bangalore-within-150-km', 'Places near Bangalore within 150 km'],
+  shivanasamudra: ['places-near-bangalore-within-150-km', 'Places near Bangalore within 150 km'],
+};
 
 export default function DestinationPage({ dest: d }) {
   const { cars } = useCars('outstation', { fallbackFirst: true });
@@ -151,6 +176,12 @@ export default function DestinationPage({ dest: d }) {
                   <li key={n.slug}><Link to={destPath(n)}>Bangalore to {n.name} cab</Link> <span className="muted mono t-small">{n.km} km</span></li>
                 ))}
               </ul>
+              {GUIDE_FOR[d.slug] && (
+                <p><Link className="link-arrow" to={`/guides/${GUIDE_FOR[d.slug][0]}`}>{GUIDE_FOR[d.slug][1]} →</Link></p>
+              )}
+              {TEMPO_ROUTES.some((t) => t.slug === d.slug) && (
+                <p><Link className="link-arrow" to={tempoRoutePath(d.slug)}>Tempo Traveller to {d.name} for groups of 8–12 →</Link></p>
+              )}
               <Link className="link-arrow" to="/outstation-cabs-bangalore">All outstation routes →</Link>
             </div>
             <div>

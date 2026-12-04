@@ -34,17 +34,12 @@ DESTS = [('airport', AIRPORT), ('centre', CENTRE)] + [
 
 # name, Nominatim query, sub-areas shown on the page
 NEW = [
-    ('Koramangala', 'Koramangala, Bengaluru', ['Koramangala 1st Block', 'Koramangala 4th Block', 'Koramangala 5th Block', 'Koramangala 6th Block', 'Koramangala 8th Block', 'ST Bed Layout']),
-    ('Mahadevapura', 'Mahadevapura, Bengaluru', ['ITPL Main Road', 'Phoenix Marketcity']),
-    ('Frazer Town', 'Frazer Town, Bengaluru', ['Pulikeshi Nagar', 'Cox Town']),
-    ('Banaswadi', 'Banaswadi, Bengaluru', ['OMBR Layout', 'Kammanahalli']),
-    ('Kudlu Gate', 'Kudlu Gate, Bengaluru', ['Kudlu', 'Hosa Road']),
-    ('Silk Board', 'Central Silk Board, Bengaluru', ['Madiwala', 'BTM 1st Stage']),
-    ('Vidyaranyapura', 'Vidyaranyapura, Bengaluru', ['Doddabettahalli', 'MS Palya']),
-    ('Sadashivanagar', 'Sadashivanagar, Bengaluru', ['Bhashyam Circle', 'Palace Orchards']),
-    ('Manyata Tech Park', 'Manyata Tech Park, Bengaluru', ['Nagawara', 'Thanisandra Main Road']),
-    ('Anekal', 'Anekal, Karnataka', []),
-    ('Yadavanahalli', 'Yadavanahalli, Anekal, Karnataka', []),
+    ('Sarjapur', 'Sarjapura, Anekal, Karnataka', ['Sarjapura Town', 'Sarjapur–Attibele Road']),
+    ('Huskur', 'Huskur, Anekal, Karnataka', []),
+    ('Hebbagodi', 'Hebbagodi, Anekal, Karnataka', []),
+    ('Hennagara', 'Hennagara, Anekal, Karnataka', []),
+    ('Muthanallur', 'Muthanallur, Anekal, Karnataka', []),
+    ('Neralur', 'Neralur, Anekal, Karnataka', []),
 ]
 NEW = [n for n in NEW if slugify(n[0]) not in {a['slug'] for a in areas}]
 
