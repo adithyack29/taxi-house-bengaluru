@@ -12,7 +12,7 @@ import { POPULAR_AREAS } from '../data/popular-areas';
 import { BUSINESS } from '../data/business';
 import { POLICIES, formatINR, fmtDuration, vehicleClass } from '../lib/fares';
 import {
-  allDestinations, breadcrumbLd, classLeaders, destPath, faqLd, ldGraph,
+  allDestinations, bothNames, breadcrumbLd, classLeaders, destPath, faqLd, ldGraph,
   NEXT_DAY_MAX_KM, oneWayFare, outstationCars, roundTripNextDay, STATES,
 } from '../lib/landing';
 
@@ -63,7 +63,7 @@ function RouteFareList({ dests, fareFor, heading, note }) {
         rows={dests.map((d) => ({
           key: d.slug,
           numeric: [3],
-          cells: [<Link key="l" to={destPath(d)}>{d.name}</Link>, `${d.km} km`, `~${fmtDuration(d.min)}`, fareFor(d) ? formatINR(fareFor(d)) : '—'],
+          cells: [<Link key="l" to={destPath(d)}>{bothNames(d)}</Link>, `${d.km} km`, `~${fmtDuration(d.min)}`, fareFor(d) ? formatINR(fareFor(d)) : '—'],
         }))}
       />
     </>
@@ -184,7 +184,7 @@ function content(slug, f) {
                 rows={dests.slice(0, 30).map((d) => ({
                   key: d.slug,
                   numeric: [2, 3],
-                  cells: [<Link key="l" to={destPath(d)}>{d.name}</Link>, `${d.km} km`, formatINR(oneWayFare(sedanOw, d.km)), suvOw ? formatINR(oneWayFare(suvOw, d.km)) : '—'],
+                  cells: [<Link key="l" to={destPath(d)}>{bothNames(d)}</Link>, `${d.km} km`, formatINR(oneWayFare(sedanOw, d.km)), suvOw ? formatINR(oneWayFare(suvOw, d.km)) : '—'],
                 }))}
               />
             </Section>

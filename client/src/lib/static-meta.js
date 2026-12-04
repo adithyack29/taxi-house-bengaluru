@@ -9,7 +9,7 @@ export const TARIFF_META = {
   title: 'Cab Rates in Bangalore | Per-km Taxi Tariff & Driver Allowance – Taxi House',
   description: 'Every Taxi House rate on one page: one-way and round-trip per-km fares, driver allowance, minimum km, airport and 8-hour local package prices.',
 };
-/** Home is not prerendered (it is index.html itself), so index.html repeats this title/description. */
+/** Home is prerendered into index.html (the SPA shell moves to app.html); index.html repeats this title/description. */
 export const HOME_META = {
   path: '/',
   title: 'Taxi House Bengaluru | 24×7 Taxi Service in Bangalore – Call 77959 65640',
@@ -26,3 +26,26 @@ export const ABOUT_META = {
   description: 'Taxi House Bengaluru is a local cab company in Yadavanahalli serving all of Bangalore: verified drivers, clean cars and fixed all-in fares. Call +91 77959 65640.',
 };
 export const STATIC_META = [AIRPORT_META, TARIFF_META, CONTACT_META, ABOUT_META];
+
+/** Legacy pages: client-rendered only, but each needs its own title and canonical (not the home page's). */
+export const SERVICES_META = {
+  path: '/services',
+  title: 'Taxi Services in Bangalore | Local, Airport & Outstation Cabs – Taxi House',
+  description: 'All Taxi House Bengaluru services: local city rides, airport transfers to KIA and outstation trips to Mysore, Coorg, Ooty and more. Call +91 77959 65640, 24×7.',
+};
+export const EXPLORE_META = {
+  path: '/explore',
+  title: 'Tour Posters & Trip Ideas – Taxi House Bengaluru',
+  description: 'Trip ideas and tour posters from Taxi House Bengaluru.',
+  noindex: true,
+};
+export const TERMS_META = {
+  path: '/terms-and-conditions',
+  title: 'Terms & Conditions – Taxi House Bengaluru',
+  description: 'Booking terms for Taxi House Bengaluru cabs: fares, driver allowance, tolls and permits, waiting, luggage and conduct.',
+};
+export const REFUND_META = {
+  path: '/refund-policy',
+  title: 'Cancellation & Refund Policy – Taxi House Bengaluru',
+  description: `Cancel a Taxi House Bengaluru booking at least 48 hours before pickup for a full refund of your advance. How refunds are processed and how long they take.`,
+};

@@ -14,6 +14,8 @@ const SITE = 'https://www.taxihousebengaluru.com';
 
 const { render, pages } = await import(pathToFileURL(ssrEntry).href);
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+// Home is written back into index.html below, so the template must be the fresh vite output.
+if (!template.includes('<div id="root"></div>')) throw new Error('prerender: dist/index.html is already prerendered; run vite build first');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -38,18 +40,22 @@ function setHead(html, { title, description, path: p }) {
 
 const list = pages();
 let count = 0;
+// "/" is prerendered into index.html, so keep the empty shell for every client-only route
+// (/book, /booking-confirmed, /admin …): vercel.json rewrites unknown paths to /app.
+fs.writeFileSync(path.join(dist, 'app.html'), template);
 for (const page of list) {
   const body = await render(page.path);
   const html = setHead(template, page).replace('<div id="root"></div>', `<div id="root">${body}</div>`);
   // /taxi-service-in-x is served from taxi-service-in-x.html (vercel.json cleanUrls; vite preview does the same).
-  const file = path.join(dist, `${page.path.replace(/^\//, '')}.html`);
+  const file = path.join(dist, page.path === '/' ? 'index.html' : `${page.path.replace(/^\//, '')}.html`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
   count += 1;
 }
 
 // Sitemap: public pages + every prerendered page.
-const STATIC = ['/', '/airport', '/tariff', '/contact', '/explore', '/services', '/about', '/terms-and-conditions', '/refund-policy'];
+// /explore is noindex (a poster gallery), so it stays out of the sitemap.
+const STATIC = ['/', '/airport', '/tariff', '/contact', '/services', '/about', '/terms-and-conditions', '/refund-policy'];
 const today = new Date().toISOString().slice(0, 10);
 const urls = [...new Set([...STATIC, ...list.map((p) => p.path)])]
   .map((p) => `  <url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n');

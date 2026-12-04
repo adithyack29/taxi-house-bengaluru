@@ -5,7 +5,7 @@ import SiteFooter from '../components/site/SiteFooter';
 import ActionBar from '../components/site/ActionBar';
 import Seo from '../components/site/Seo';
 import { useCars } from '../hooks/useCars';
-import { BUSINESS, TEL_URL, waUrl } from '../data/business';
+import { ADDRESS_ONE_LINE, BUSINESS, MAPS_URL, TEL_URL, waUrl } from '../data/business';
 import {
   POLICIES, formatINR, indicativeOneWay, airportFare, minOf, vehicleClass,
 } from '../lib/fares';
@@ -101,6 +101,11 @@ export default function AreaPage({ area: a }) {
               anywhere in {a.name}{a.subs?.length ? ` (${listJoin(a.subs.slice(0, 4))}${a.subs.length > 4 ? ' and more' : ''})` : ''}.
               All-in fares shown before you book.
             </p>
+            {a.name === BUSINESS.address.locality && (
+              <p className="lede area-hero__lede">
+                Our office is right here: <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">{ADDRESS_ONE_LINE}</a>.
+              </p>
+            )}
             <dl className="area-facts">
               <div><dt className="eyebrow muted">To KIA airport</dt><dd><span className="num">{a.airport.km} km</span> by road</dd></div>
               {a.centre && <div><dt className="eyebrow muted">To city centre</dt><dd><span className="num">{a.centre.km} km</span> by road</dd></div>}

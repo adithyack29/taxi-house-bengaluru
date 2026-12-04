@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
+import { trackPageView } from './lib/analytics';
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
 import SeoRoute from './pages/SeoRoute';
@@ -39,6 +40,13 @@ function Redirect({ to }) {
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
   useEffect(() => { if (!hash) window.scrollTo(0, 0); }, [pathname, hash]);
+  // Page views after the first (gtag sends that one); a tick later so <Seo> has set the title.
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return undefined; }
+    const t = setTimeout(() => trackPageView(pathname), 0);
+    return () => clearTimeout(t);
+  }, [pathname]);
   return null;
 }
 

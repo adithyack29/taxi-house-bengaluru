@@ -3,6 +3,9 @@ import ReactDOM from 'react-dom/client';
 import App from './App.jsx';
 import './index.css';
 import './styles/pages.css';
+import { initAnalytics } from './lib/analytics';
+
+initAnalytics();
 
 const container = document.getElementById('root');
 const app = (

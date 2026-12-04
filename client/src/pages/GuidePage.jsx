@@ -10,7 +10,7 @@ import { BUSINESS } from '../data/business';
 import { POLICIES, airportFare, formatINR, fmtDuration } from '../lib/fares';
 import { allAreas, areaPath, ZONES } from '../lib/areas';
 import {
-  allDestinations, breadcrumbLd, classLeaders, destPath, GUIDES, GUIDES_INDEX, KINDS, ldGraph,
+  allDestinations, bothNames, breadcrumbLd, classLeaders, destPath, GUIDES, GUIDES_INDEX, KINDS, ldGraph,
   NEXT_DAY_MAX_KM, oneWayFare, outstationCars, roundTripNextDay,
 } from '../lib/landing';
 
@@ -89,7 +89,7 @@ function OneWayVsRoundGuide() {
     const rt = roundTripNextDay(sedanRt, d.km);
     const twoOw = ow ? ow * 2 : null;
     const best = rt && twoOw ? (rt <= twoOw ? 'Round trip' : 'Two one-ways') : '—';
-    return { key: d.slug, numeric: [2, 3, 4], cells: [<Link key="l" to={destPath(d)}>{d.name}</Link>, `${d.km} km`, ow ? formatINR(ow) : '—', twoOw ? formatINR(twoOw) : '—', rt ? formatINR(rt) : '—', best] };
+    return { key: d.slug, numeric: [2, 3, 4], cells: [<Link key="l" to={destPath(d)}>{bothNames(d)}</Link>, `${d.km} km`, ow ? formatINR(ow) : '—', twoOw ? formatINR(twoOw) : '—', rt ? formatINR(rt) : '—', best] };
   });
   return (
     <>
@@ -138,10 +138,10 @@ function WeekendGuide() {
               <ul className="guide-cards">
                 {list.map((d) => (
                   <li key={d.slug} className="card guide-card">
-                    <h3 className="h3"><Link to={destPath(d)}>{d.name}</Link></h3>
+                    <h3 className="h3"><Link to={destPath(d)}>{bothNames(d)}</Link></h3>
                     <p className="mono muted t-small">{d.km} km · ~{fmtDuration(d.min)}{sedanOw ? ` · sedan one way from ${formatINR(oneWayFare(sedanOw, d.km))}` : ''}</p>
                     <p className="muted">{d.about}</p>
-                    <Link className="link-arrow" to={destPath(d)}>Bangalore to {d.name} cab →</Link>
+                    <Link className="link-arrow" to={destPath(d)}>Bangalore to {bothNames(d)} cab →</Link>
                   </li>
                 ))}
               </ul>

@@ -12,6 +12,30 @@
   "drop": "Hosur, Tamil Nadu"
  },
  {
+  "slug": "ramanagara",
+  "name": "Ramanagara",
+  "state": "Karnataka",
+  "kind": "nature",
+  "about": "Granite hills for rock climbing and the Ramadevara Betta vulture sanctuary.",
+  "lat": 12.7159,
+  "lng": 77.281,
+  "km": 49,
+  "min": 51,
+  "drop": "Ramanagara, Karnataka"
+ },
+ {
+  "slug": "chikkaballapur",
+  "name": "Chikkaballapur",
+  "state": "Karnataka",
+  "kind": "city",
+  "about": "District town at the foot of Nandi Hills, with Isha’s Adiyogi statue nearby.",
+  "lat": 13.4355,
+  "lng": 77.7315,
+  "km": 58,
+  "min": 58,
+  "drop": "Chikkaballapur, Karnataka"
+ },
+ {
   "slug": "nandi-hills",
   "name": "Nandi Hills",
   "state": "Karnataka",
@@ -48,6 +72,18 @@
   "drop": "Krishnagiri, Tamil Nadu"
  },
  {
+  "slug": "mandya",
+  "name": "Mandya",
+  "state": "Karnataka",
+  "kind": "city",
+  "about": "Sugar-cane country on the Mysuru road, close to KRS dam.",
+  "lat": 12.5218,
+  "lng": 76.8951,
+  "km": 99,
+  "min": 86,
+  "drop": "Mandya, Karnataka"
+ },
+ {
   "slug": "tumakuru",
   "name": "Tumakuru",
   "state": "Karnataka",
@@ -70,6 +106,66 @@
   "km": 110,
   "min": 105,
   "drop": "Lepakshi, Andhra Pradesh"
+ },
+ {
+  "slug": "srirangapatna",
+  "name": "Srirangapatna",
+  "state": "Karnataka",
+  "kind": "heritage",
+  "about": "Tipu Sultan’s island fortress town on the Kaveri, with the Ranganathaswamy temple and Daria Daulat Bagh.",
+  "lat": 12.42264,
+  "lng": 76.68493,
+  "km": 127,
+  "min": 107,
+  "drop": "Srirangapatna, Karnataka"
+ },
+ {
+  "slug": "dharmapuri",
+  "name": "Dharmapuri",
+  "state": "Tamil Nadu",
+  "kind": "city",
+  "about": "District town on NH 44, on the way to Salem and Hogenakkal.",
+  "lat": 12.1277,
+  "lng": 78.1579,
+  "km": 128,
+  "min": 110,
+  "drop": "Dharmapuri, Tamil Nadu"
+ },
+ {
+  "slug": "talakadu",
+  "name": "Talakadu",
+  "state": "Karnataka",
+  "kind": "temple",
+  "about": "Temples half-buried in sand dunes on the banks of the Kaveri.",
+  "lat": 12.19199,
+  "lng": 77.0294,
+  "km": 131,
+  "min": 125,
+  "drop": "Talakadu, Karnataka"
+ },
+ {
+  "slug": "shivanasamudra",
+  "name": "Shivanasamudra",
+  "state": "Karnataka",
+  "kind": "nature",
+  "about": "The twin Gaganachukki and Bharachukki waterfalls on the Kaveri.",
+  "lat": 12.27049,
+  "lng": 77.17032,
+  "km": 132,
+  "min": 121,
+  "drop": "Shivanasamudra, Karnataka"
+ },
+ {
+  "slug": "melukote",
+  "name": "Melukote",
+  "state": "Karnataka",
+  "kind": "temple",
+  "about": "Hilltop Cheluvanarayana Swamy and Yoga Narasimha temples, a Sri Vaishnava pilgrimage town.",
+  "lat": 12.66241,
+  "lng": 76.64965,
+  "km": 136,
+  "min": 122,
+  "drop": "Melukote, Karnataka"
  },
  {
   "slug": "shravanabelagola",
@@ -96,6 +192,30 @@
   "drop": "Mysuru, Karnataka"
  },
  {
+  "slug": "horsley-hills",
+  "name": "Horsley Hills",
+  "state": "Andhra Pradesh",
+  "kind": "hills",
+  "about": "A small Andhra hill station with eucalyptus groves and valley views.",
+  "lat": 13.65087,
+  "lng": 78.39653,
+  "km": 144,
+  "min": 138,
+  "drop": "Horsley Hills, Andhra Pradesh"
+ },
+ {
+  "slug": "hogenakkal",
+  "name": "Hogenakkal",
+  "state": "Tamil Nadu",
+  "kind": "nature",
+  "about": "Kaveri falls famous for coracle rides through the rocky gorge.",
+  "lat": 12.12143,
+  "lng": 77.77768,
+  "km": 146,
+  "min": 135,
+  "drop": "Hogenakkal, Tamil Nadu"
+ },
+ {
   "slug": "puttaparthi",
   "name": "Puttaparthi",
   "state": "Andhra Pradesh",
@@ -106,6 +226,18 @@
   "km": 152,
   "min": 142,
   "drop": "Puttaparthi, Andhra Pradesh"
+ },
+ {
+  "slug": "br-hills",
+  "name": "BR Hills",
+  "state": "Karnataka",
+  "kind": "wildlife",
+  "about": "Biligiri Rangaswamy Temple Tiger Reserve, where the Western and Eastern Ghats meet.",
+  "lat": 11.9844,
+  "lng": 77.14411,
+  "km": 168,
+  "min": 162,
+  "drop": "BR Hills, Karnataka"
  },
  {
   "slug": "yercaud",
@@ -132,6 +264,18 @@
   "drop": "Vellore, Tamil Nadu"
  },
  {
+  "slug": "yelagiri",
+  "name": "Yelagiri",
+  "state": "Tamil Nadu",
+  "kind": "hills",
+  "about": "A small hill station with 14 hairpin bends, Punganoor lake and trekking trails.",
+  "lat": 12.58932,
+  "lng": 78.63236,
+  "km": 183,
+  "min": 150,
+  "drop": "Yelagiri, Tamil Nadu"
+ },
+ {
   "slug": "hassan",
   "name": "Hassan",
   "state": "Karnataka",
@@ -142,6 +286,18 @@
   "km": 192,
   "min": 158,
   "drop": "Hassan, Karnataka"
+ },
+ {
+  "slug": "chittoor",
+  "name": "Chittoor",
+  "state": "Andhra Pradesh",
+  "kind": "city",
+  "about": "On the way to Tirupati and Kanipakam’s Vinayaka temple.",
+  "lat": 13.2172,
+  "lng": 79.1003,
+  "km": 192,
+  "min": 146,
+  "drop": "Chittoor, Andhra Pradesh"
  },
  {
   "slug": "salem",
@@ -168,6 +324,18 @@
   "drop": "Kabini, Karnataka"
  },
  {
+  "slug": "mm-hills",
+  "name": "MM Hills",
+  "state": "Karnataka",
+  "kind": "temple",
+  "about": "The Male Mahadeshwara temple deep in the forested hills of Chamarajanagar district.",
+  "lat": 11.9483,
+  "lng": 77.5584,
+  "km": 206,
+  "min": 206,
+  "drop": "MM Hills, Karnataka"
+ },
+ {
   "slug": "anantapur",
   "name": "Anantapur",
   "state": "Andhra Pradesh",
@@ -190,6 +358,18 @@
   "km": 213,
   "min": 168,
   "drop": "Chitradurga, Karnataka"
+ },
+ {
+  "slug": "bylakuppe",
+  "name": "Bylakuppe",
+  "state": "Karnataka",
+  "kind": "heritage",
+  "about": "Tibetan settlement with the Namdroling Monastery’s Golden Temple, on the way to Coorg.",
+  "lat": 12.42925,
+  "lng": 75.99534,
+  "km": 219,
+  "min": 175,
+  "drop": "Bylakuppe, Karnataka"
  },
  {
   "slug": "bandipur",
@@ -250,6 +430,18 @@
   "km": 250,
   "min": 193,
   "drop": "Tiruvannamalai, Tamil Nadu"
+ },
+ {
+  "slug": "kemmangundi",
+  "name": "Kemmangundi",
+  "state": "Karnataka",
+  "kind": "hills",
+  "about": "A quiet hill station in Chikkamagaluru district with Hebbe and Kalhatti falls nearby.",
+  "lat": 13.51705,
+  "lng": 75.77137,
+  "km": 253,
+  "min": 206,
+  "drop": "Kemmangundi, Karnataka"
  },
  {
   "slug": "coorg",
@@ -360,6 +552,18 @@
   "drop": "Shivamogga, Karnataka"
  },
  {
+  "slug": "ballari",
+  "name": "Ballari",
+  "state": "Karnataka",
+  "kind": "city",
+  "about": "Bellary, with its hill fort; a short drive from Hampi.",
+  "lat": 15.1394,
+  "lng": 76.9214,
+  "km": 307,
+  "min": 231,
+  "drop": "Ballari, Karnataka"
+ },
+ {
   "slug": "dharmasthala",
   "name": "Dharmasthala",
   "state": "Karnataka",
@@ -370,6 +574,18 @@
   "km": 312,
   "min": 247,
   "drop": "Dharmasthala, Karnataka"
+ },
+ {
+  "slug": "kannur",
+  "name": "Kannur",
+  "state": "Kerala",
+  "kind": "beach",
+  "about": "Malabar beaches, St Angelo Fort and Theyyam country.",
+  "lat": 11.87638,
+  "lng": 75.3738,
+  "km": 315,
+  "min": 286,
+  "drop": "Kannur, Kerala"
  },
  {
   "slug": "tiruchirappalli",
@@ -480,6 +696,42 @@
   "drop": "Kozhikode, Kerala"
  },
  {
+  "slug": "kurnool",
+  "name": "Kurnool",
+  "state": "Andhra Pradesh",
+  "kind": "city",
+  "about": "On NH 44 to Hyderabad, near the Belum caves and Srisailam.",
+  "lat": 15.83093,
+  "lng": 78.04254,
+  "km": 355,
+  "min": 300,
+  "drop": "Kurnool, Andhra Pradesh"
+ },
+ {
+  "slug": "kudremukh",
+  "name": "Kudremukh",
+  "state": "Karnataka",
+  "kind": "hills",
+  "about": "Grassland-and-shola trekking country in Kudremukh National Park.",
+  "lat": 13.21907,
+  "lng": 75.25103,
+  "km": 358,
+  "min": 279,
+  "drop": "Kudremukh, Karnataka"
+ },
+ {
+  "slug": "agumbe",
+  "name": "Agumbe",
+  "state": "Karnataka",
+  "kind": "nature",
+  "about": "Rainforest village known for its sunset point, waterfalls and king cobras.",
+  "lat": 13.50848,
+  "lng": 75.09626,
+  "km": 361,
+  "min": 288,
+  "drop": "Agumbe, Karnataka"
+ },
+ {
   "slug": "mangaluru",
   "name": "Mangaluru",
   "state": "Karnataka",
@@ -540,6 +792,18 @@
   "drop": "Palakkad, Kerala"
  },
  {
+  "slug": "thrissur",
+  "name": "Thrissur",
+  "state": "Kerala",
+  "kind": "city",
+  "about": "Kerala’s cultural capital — Vadakkunnathan temple and the Pooram festival.",
+  "lat": 10.5276,
+  "lng": 76.2144,
+  "km": 405,
+  "min": 363,
+  "drop": "Thrissur, Kerala"
+ },
+ {
   "slug": "murudeshwar",
   "name": "Murudeshwar",
   "state": "Karnataka",
@@ -562,6 +826,18 @@
   "km": 409,
   "min": 301,
   "drop": "Hubballi, Karnataka"
+ },
+ {
+  "slug": "valparai",
+  "name": "Valparai",
+  "state": "Tamil Nadu",
+  "kind": "hills",
+  "about": "Tea estates and 40 hairpin bends in the Anamalai hills.",
+  "lat": 10.32799,
+  "lng": 76.95573,
+  "km": 410,
+  "min": 350,
+  "drop": "Valparai, Tamil Nadu"
  },
  {
   "slug": "kodaikanal",
@@ -612,6 +888,18 @@
   "drop": "Munnar, Kerala"
  },
  {
+  "slug": "mantralayam",
+  "name": "Mantralayam",
+  "state": "Andhra Pradesh",
+  "kind": "temple",
+  "about": "The Sri Raghavendra Swamy Mutt on the Tungabhadra.",
+  "lat": 15.94136,
+  "lng": 77.4237,
+  "km": 433,
+  "min": 318,
+  "drop": "Mantralayam, Andhra Pradesh"
+ },
+ {
   "slug": "badami",
   "name": "Badami",
   "state": "Karnataka",
@@ -622,6 +910,54 @@
   "km": 449,
   "min": 334,
   "drop": "Badami, Karnataka"
+ },
+ {
+  "slug": "dandeli",
+  "name": "Dandeli",
+  "state": "Karnataka",
+  "kind": "wildlife",
+  "about": "White-water rafting on the Kali river and the Dandeli wildlife sanctuary.",
+  "lat": 15.24903,
+  "lng": 74.6236,
+  "km": 456,
+  "min": 353,
+  "drop": "Dandeli, Karnataka"
+ },
+ {
+  "slug": "velankanni",
+  "name": "Velankanni",
+  "state": "Tamil Nadu",
+  "kind": "temple",
+  "about": "The Basilica of Our Lady of Good Health on the Coromandel coast.",
+  "lat": 10.68688,
+  "lng": 79.84618,
+  "km": 457,
+  "min": 364,
+  "drop": "Velankanni, Tamil Nadu"
+ },
+ {
+  "slug": "srisailam",
+  "name": "Srisailam",
+  "state": "Andhra Pradesh",
+  "kind": "temple",
+  "about": "The Mallikarjuna jyotirlinga temple in the Nallamala forest.",
+  "lat": 16.073,
+  "lng": 78.868,
+  "km": 460,
+  "min": 392,
+  "drop": "Srisailam, Andhra Pradesh"
+ },
+ {
+  "slug": "athirappilly",
+  "name": "Athirappilly",
+  "state": "Kerala",
+  "kind": "nature",
+  "about": "Kerala’s largest waterfall, on the Chalakudy river.",
+  "lat": 10.28812,
+  "lng": 76.55849,
+  "km": 483,
+  "min": 410,
+  "drop": "Athirappilly, Kerala"
  },
  {
   "slug": "gokarna",
@@ -648,6 +984,18 @@
   "drop": "Thekkady, Kerala"
  },
  {
+  "slug": "belagavi",
+  "name": "Belagavi",
+  "state": "Karnataka",
+  "kind": "city",
+  "about": "North Karnataka city on NH 48 towards Goa and Kolhapur.",
+  "lat": 15.8497,
+  "lng": 74.4977,
+  "km": 505,
+  "min": 378,
+  "drop": "Belagavi, Karnataka"
+ },
+ {
   "slug": "kochi",
   "name": "Kochi",
   "state": "Kerala",
@@ -658,6 +1006,30 @@
   "km": 506,
   "min": 438,
   "drop": "Kochi, Kerala"
+ },
+ {
+  "slug": "karwar",
+  "name": "Karwar",
+  "state": "Karnataka",
+  "kind": "beach",
+  "about": "Quiet beaches where the Kali river meets the Arabian Sea.",
+  "lat": 14.81219,
+  "lng": 74.13234,
+  "km": 518,
+  "min": 399,
+  "drop": "Karwar, Karnataka"
+ },
+ {
+  "slug": "vijayapura",
+  "name": "Vijayapura",
+  "state": "Karnataka",
+  "kind": "heritage",
+  "about": "Bijapur’s Gol Gumbaz and Adil Shahi monuments.",
+  "lat": 16.8302,
+  "lng": 75.71,
+  "km": 520,
+  "min": 379,
+  "drop": "Vijayapura, Karnataka"
  },
  {
   "slug": "rameswaram",
@@ -684,6 +1056,18 @@
   "drop": "Alleppey, Kerala"
  },
  {
+  "slug": "kalaburagi",
+  "name": "Kalaburagi",
+  "state": "Karnataka",
+  "kind": "city",
+  "about": "Gulbarga, with its fort and the Khwaja Bande Nawaz dargah.",
+  "lat": 17.3297,
+  "lng": 76.8343,
+  "km": 611,
+  "min": 449,
+  "drop": "Kalaburagi, Karnataka"
+ },
+ {
   "slug": "kanyakumari",
   "name": "Kanyakumari",
   "state": "Tamil Nadu",
@@ -694,5 +1078,41 @@
   "km": 641,
   "min": 514,
   "drop": "Kanyakumari, Tamil Nadu"
+ },
+ {
+  "slug": "bidar",
+  "name": "Bidar",
+  "state": "Karnataka",
+  "kind": "heritage",
+  "about": "Bahmani-era fort and Mahmud Gawan madrasa in Karnataka’s far north.",
+  "lat": 17.9133,
+  "lng": 77.5301,
+  "km": 647,
+  "min": 514,
+  "drop": "Bidar, Karnataka"
+ },
+ {
+  "slug": "varkala",
+  "name": "Varkala",
+  "state": "Kerala",
+  "kind": "beach",
+  "about": "Red laterite cliffs above the beach, with the Janardhana Swamy temple.",
+  "lat": 8.73404,
+  "lng": 76.72529,
+  "km": 662,
+  "min": 586,
+  "drop": "Varkala, Kerala"
+ },
+ {
+  "slug": "thiruvananthapuram",
+  "name": "Thiruvananthapuram",
+  "state": "Kerala",
+  "kind": "city",
+  "about": "Trivandrum: the Padmanabhaswamy temple, Kovalam beach and Kerala’s capital.",
+  "lat": 8.48823,
+  "lng": 76.94755,
+  "km": 705,
+  "min": 583,
+  "drop": "Thiruvananthapuram, Kerala"
  }
 ]

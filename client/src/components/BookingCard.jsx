@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useIsClient } from '../hooks/useIsClient';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import LocationInput from './LocationInput';
 import { POLICIES } from '../lib/fares';
@@ -32,8 +33,9 @@ function nextSlot() {
 const parseCoord = (s) => { if (!s) return null; const [lat, lng] = s.split(',').map(Number); return lat && lng ? { lat, lng } : null; };
 const safeArr = (s) => { try { const v = JSON.parse(s || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
 
-function initialState(sp) {
-  const slot = nextSlot();
+/** blank: the prerendered card (no visitor query string or date yet; both are applied after hydration). */
+function initialState(sp, blank = false) {
+  const slot = blank ? { date: '', time: '' } : nextSlot();
   const type = sp.get('type') || 'outstation';
   const trip = sp.get('trip') || 'one-way';
   const tab = type === 'airport' ? 'airport' : type === 'local' ? 'local' : trip;
@@ -65,11 +67,20 @@ function applyAirport(s) {
 export default function BookingCard() {
   const navigate = useNavigate();
   const [sp] = useSearchParams();
-  const [f, setF] = useState(() => initialState(sp));
+  // The home page is prerendered: the first render must match that HTML, so the visitor's
+  // query string (?pickup=, ?drop= …) and today's date are applied once hydration is done.
+  const isClient = useIsClient();
+  const hydrating = useRef(!isClient);
+  const [f, setF] = useState(() => (isClient ? initialState(sp) : initialState(new URLSearchParams(), true)));
+  useEffect(() => {
+    // One extra render, once, right after hydration: intended (see above).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (hydrating.current) { hydrating.current = false; setF(initialState(sp)); }
+  }, [sp]);
   const [dist, setDist] = useState({ key: '', km: null });
   const [error, setError] = useState('');
   const errRef = useRef(null);
-  const minDate = ymd(minAllowed());
+  const minDate = isClient ? ymd(minAllowed()) : '';
 
   const isOutstation = f.tab === 'one-way' || f.tab === 'two-way';
   const routeKey = isOutstation && f.pickupCoords && f.dropCoords
@@ -251,7 +262,7 @@ export default function BookingCard() {
         <div className="fld-row">
           <div className="fld">
             <label className="fld__label" htmlFor="bk-date">Date</label>
-            <input id="bk-date" className="fld__input" type="date" required min={minDate} value={f.date} onChange={(e) => onDate(e.target.value)} />
+            <input id="bk-date" className="fld__input" type="date" required min={minDate || undefined} value={f.date} onChange={(e) => onDate(e.target.value)} />
           </div>
           <div className="fld">
             <label className="fld__label" htmlFor="bk-time">Time</label>

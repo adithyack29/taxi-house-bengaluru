@@ -12,7 +12,7 @@ import { POPULAR_AREAS } from '../data/popular-areas';
 import { BUSINESS } from '../data/business';
 import { POLICIES, formatINR, fmtDuration } from '../lib/fares';
 import {
-  breadcrumbLd, classLeaders, destBookLinks, destMeta, destPath, faqLd, ldGraph, nearbyDestinations,
+  bothNames, breadcrumbLd, classLeaders, destBookLinks, destMeta, destPath, faqLd, ldGraph, nearbyDestinations,
   NEXT_DAY_MAX_KM, oneWayFare, outstationCars, roundTripNextDay,
 } from '../lib/landing';
 
@@ -20,11 +20,11 @@ function buildFaq(d, { sedanOw, sedanRt, sedanOwRate }) {
   const permit = d.state !== 'Karnataka';
   const faq = [
     {
-      q: `How far is ${d.name} from Bangalore by road?`,
+      q: `How far is ${bothNames(d)} from Bangalore by road?`,
       a: `About ${d.km} km from central Bengaluru — roughly ${fmtDuration(d.min).replace(/^0h /, '')} of driving on clear roads. Actual time depends on traffic leaving the city and on breaks.`,
     },
     {
-      q: `What is the Bangalore to ${d.name} cab fare?`,
+      q: `What is the Bangalore to ${bothNames(d)} cab fare?`,
       a: sedanOw
         ? `A one-way sedan drop starts from ${formatINR(sedanOw)}, driver allowance included${sedanRt ? `; a round trip returning the next day starts from ${formatINR(sedanRt)}` : ''}. Tolls, parking${permit ? ' and the interstate permit' : ''} are paid at actuals. You see the exact fare for every car before you book.`
         : `You see the exact fare for every car before you book. Tolls, parking${permit ? ' and the interstate permit' : ''} are paid at actuals.`,
@@ -94,7 +94,7 @@ export default function DestinationPage({ dest: d }) {
         breadcrumbLd(crumbs),
         {
           '@type': 'TaxiService',
-          name: `Bangalore to ${d.name} cab`,
+          name: `Bangalore to ${bothNames(d)} cab`,
           url: `${BUSINESS.url}${meta.path}`,
           provider: { '@id': `${BUSINESS.url}/#business` },
           areaServed: [{ '@type': 'City', name: 'Bengaluru' }, { '@type': 'Place', name: `${d.name}, ${d.state}` }],
@@ -106,7 +106,7 @@ export default function DestinationPage({ dest: d }) {
         <PageHero
           crumbs={crumbs}
           eyebrow={`${d.state} · ${d.km} km`}
-          title={`Bangalore to ${d.name} cab`}
+          title={`Bangalore to ${bothNames(d)} cab`}
           lede={<>{d.about} One-way drops and round trips with a chauffeur, all-in fares shown before you book.</>}
         >
           <Facts items={[

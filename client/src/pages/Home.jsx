@@ -12,6 +12,8 @@ import { useCars } from '../hooks/useCars';
 import FARES from '../data/fares.json';
 import { BUSINESS, TEL_URL, waUrl } from '../data/business';
 import { POPULAR_AREAS } from '../data/popular-areas';
+import { JsonLd } from '../components/landing/Blocks';
+import { faqLd, ldGraph } from '../lib/landing';
 import {
   POLICIES, formatINR, fmtDuration, groupByClass, indicativeOneWay, airportFare, minOf, vehicleClass,
 } from '../lib/fares';
@@ -47,9 +49,9 @@ const FAQ = [
 
 export default function Home() {
   const location = useLocation();
-  const { cars: outstation } = useCars('outstation');
-  const { cars: local } = useCars('local');
-  const { cars: airport } = useCars('airport');
+  const { cars: outstation } = useCars('outstation', { fallbackFirst: true });
+  const { cars: local } = useCars('local', { fallbackFirst: true });
+  const { cars: airport } = useCars('airport', { fallbackFirst: true });
 
   // Scroll to the booking card for /#book links (nav, footer, action bar).
   useEffect(() => {
@@ -72,19 +74,20 @@ export default function Home() {
   return (
     <>
       <Seo {...HOME_META} />
+      <JsonLd data={ldGraph(faqLd(FAQ))} />
       <SiteHeader tone="white" />
       <main id="main">
         {/* Hero */}
         <section className="hero hero--light" aria-labelledby="hero-title">
           <div className="wrap hero__grid">
             <div className="hero__copy">
-              <p className="eyebrow eyebrow--dot accent-text">
-                <span className="hero__eyebrow-long">24×7 dispatch · Outstation · Airport · Local</span>
-                <span className="hero__eyebrow-short">24×7 dispatch</span>
-              </p>
-              <h1 id="hero-title" className="h-hero hero__title">
-                Bengaluru to anywhere. <span className="accent-text">On the dot.</span>
+              <h1 id="hero-title" className="eyebrow eyebrow--dot accent-text">
+                <span className="hero__eyebrow-long">24×7 Taxi &amp; Cab Service in Bangalore · Outstation · Airport · Local</span>
+                <span className="hero__eyebrow-short">24×7 Taxi Service in Bangalore</span>
               </h1>
+              <p className="h-hero hero__title">
+                Bengaluru to anywhere. <span className="accent-text">On the dot.</span>
+              </p>
               <p className="lede muted hero__lede">
                 Chauffeur-driven cabs with all-in fares — quoted before you book, not after you arrive.
               </p>
@@ -254,6 +257,26 @@ export default function Home() {
             <ul className="areas-list">
               {POPULAR_AREAS.map((a) => <li key={a.slug}><Link to={a.path}>Taxi in {a.name}</Link></li>)}
             </ul>
+          </div>
+        </section>
+
+        <section className="section bg-paper-2" aria-labelledby="about-cab-title">
+          <div className="wrap prose">
+            <h2 id="about-cab-title" className="h2">Cab service in Bangalore, any hour</h2>
+            <p>
+              Taxi House Bengaluru runs chauffeur-driven cabs from every part of the city — Whitefield, Electronic City,
+              HSR Layout, Koramangala, Hebbal, Yelahanka and <Link to="/areas">250+ other areas</Link>.
+              Book an <Link to="/airport">airport taxi to Kempegowda International Airport (KIA)</Link>, a{' '}
+              <Link to="/one-way-taxi-bangalore">one-way drop taxi</Link> or{' '}
+              <Link to="/round-trip-cabs-bangalore">round-trip outstation cab</Link> to Mysore, Coorg, Ooty, Tirupati or Chennai,
+              or a <Link to="/local-taxi-bangalore">local car with driver for 8 hours / 80 km</Link>.
+            </p>
+            <p>
+              Choose a sedan, SUV, <Link to="/innova-crysta-rental-bangalore">Innova Crysta</Link> or a 12-seater{' '}
+              <Link to="/tempo-traveller-rental-bangalore">Tempo Traveller</Link>. Every fare is all-in — distance and driver
+              allowance included, tolls and parking at actuals — and shown before you book. To book a cab right now, call or
+              WhatsApp <a className="mono" href={TEL_URL}>{BUSINESS.phoneDisplay}</a>, 24×7.
+            </p>
           </div>
         </section>
 

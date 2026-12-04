@@ -1,4 +1,6 @@
 import React, { useEffect } from 'react';
+import Seo from '../components/site/Seo';
+import { TERMS_META } from '../lib/static-meta';
 
 const TermsAndConditions = () => {
   useEffect(() => {
@@ -7,6 +9,7 @@ const TermsAndConditions = () => {
 
   return (
     <div className="bg-white min-h-screen py-12 sm:py-20">
+      <Seo {...TERMS_META} />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 className="text-3xl sm:text-4xl font-bold text-secondary mb-2">Terms & Conditions</h1>
         <p className="text-sm text-gray-500 mb-8 border-b pb-4">Last updated on 10-04-2026 21:33:09</p>

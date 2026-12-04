@@ -1,4 +1,6 @@
 import React, { useEffect } from 'react';
+import Seo from '../components/site/Seo';
+import { SERVICES_META } from '../lib/static-meta';
 import { services } from '../data/services';
 import ServiceCard from '../components/ServiceCard';
 import CTASection from '../components/CTASection';
@@ -19,6 +21,7 @@ const Services = () => {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="flex flex-col min-h-screen bg-background"
     >
+      <Seo {...SERVICES_META} />
       {/* Hero Banner for Services */}
       <div className="bg-secondary text-white py-10 sm:py-24 relative overflow-hidden text-center px-4">
         <div className="absolute inset-0 z-0 opacity-20">

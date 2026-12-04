@@ -18,6 +18,21 @@ export const destFromPath = (pathname) => {
   const m = /^\/bangalore-to-([a-z0-9-]+)-cab\/?$/.exec(pathname);
   return m ? getDestination(m[1]) : null;
 };
+/**
+ * Older / English names people still type far more often than the official ones
+ * ("bangalore to mysore cab", not "mysuru"). Used in titles, H1s and descriptions; URLs keep the slug.
+ */
+const SEARCH_NAMES = {
+  mysuru: 'Mysore', puducherry: 'Pondicherry', chikkamagaluru: 'Chikmagalur', tumakuru: 'Tumkur',
+  shivamogga: 'Shimoga', hubballi: 'Hubli', mangaluru: 'Mangalore', kozhikode: 'Calicut',
+  tiruchirappalli: 'Trichy', belagavi: 'Belgaum', vijayapura: 'Bijapur', ballari: 'Bellary',
+  kalaburagi: 'Gulbarga', thiruvananthapuram: 'Trivandrum', 'br-hills': 'BR Hills', 'mm-hills': 'MM Hills',
+};
+/** The name searchers use (falls back to the official name). */
+export const searchName = (d) => SEARCH_NAMES[d.slug] || d.name;
+/** "Mysore (Mysuru)" where the two differ, else just the name. */
+export const bothNames = (d) => (SEARCH_NAMES[d.slug] && SEARCH_NAMES[d.slug] !== d.name ? `${SEARCH_NAMES[d.slug]} (${d.name})` : d.name);
+
 export const STATES = ['Karnataka', 'Tamil Nadu', 'Kerala', 'Andhra Pradesh', 'Puducherry'];
 export const KINDS = {
   hills: 'Hill stations', wildlife: 'Wildlife & forests', heritage: 'Heritage', temple: 'Temple towns',
@@ -79,10 +94,11 @@ const minOneWayFare = (km) => Math.min(...outstationCars(FARES.fallbackCars)
 
 export function destMeta(d) {
   const permit = d.state !== 'Karnataka';
+  const name = searchName(d);
   return {
     path: destPath(d),
-    title: `Bangalore to ${d.name} Cab from ₹${minOneWayFare(d.km).toLocaleString('en-IN')} | One Way & Round Trip – Taxi House`,
-    description: `Bangalore to ${d.name} cab: ${d.km} km, one-way drop from ₹${minOneWayFare(d.km).toLocaleString('en-IN')} (₹${minOneWayRate()}/km) or round trip. `
+    title: `Bangalore to ${name} Cab from ₹${minOneWayFare(d.km).toLocaleString('en-IN')} | One Way & Round Trip – Taxi House`,
+    description: `Bangalore to ${bothNames(d)} cab: ${d.km} km, one-way drop from ₹${minOneWayFare(d.km).toLocaleString('en-IN')} (₹${minOneWayRate()}/km) or round trip. `
       + `Sedan, SUV, Innova Crysta & Tempo Traveller. All-in fares${permit ? ', permit at actuals' : ''}. Call ${BUSINESS.phoneDisplay}, 24×7.`,
   };
 }
@@ -91,7 +107,7 @@ export const SERVICES = [
   {
     slug: 'outstation-cabs-bangalore',
     title: 'Outstation Cabs from Bangalore | One Way & Round Trip Taxi – Taxi House',
-    description: 'Outstation cabs from Bangalore to 58 destinations in Karnataka, Tamil Nadu, Kerala and Andhra Pradesh. One-way drops and round trips, all-in fares, 24×7.',
+    description: `Outstation cabs from Bangalore to ${DESTS.length} destinations in Karnataka, Tamil Nadu, Kerala and Andhra Pradesh. One-way drops and round trips, all-in fares, 24×7.`,
   },
   {
     slug: 'one-way-taxi-bangalore',

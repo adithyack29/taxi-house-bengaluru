@@ -12,3 +12,6 @@ client/.env
 .vercel
 .env*.local
 client/dist-ssr
+
+# geocoding cache written by client/scripts/build-routes.py
+client/.cache/

@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import Seo from '../components/site/Seo';
+import { EXPLORE_META } from '../lib/static-meta';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Loader2 } from 'lucide-react';
 
@@ -62,6 +64,7 @@ const Explore = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 pt-24 pb-12">
+      <Seo {...EXPLORE_META} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header Section */}

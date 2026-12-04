@@ -2,7 +2,7 @@
 Builds client/src/data/destinations.json for the /bangalore-to-{place}-cab route pages.
 
 For each destination: coordinates (OpenStreetMap Nominatim), road distance, drive time and the
-main roads used (OSRM route summary) from Bengaluru city centre (12.9716, 77.5946).
+(OSRM table service) from Bengaluru city centre (12.9716, 77.5946).
 The 9 routes already in data/fares.json keep their checked coordinates.
 Destinations are limited to the states the business serves (Karnataka, Tamil Nadu, Kerala,
 Andhra Pradesh) plus Puducherry.
@@ -85,6 +85,42 @@ DESTS = [
     ('Puttaparthi', 'Puttaparthi, Andhra Pradesh', 'Andhra Pradesh', 'temple', 'Prasanthi Nilayam, the ashram of Sri Sathya Sai Baba.'),
     ('Lepakshi', 'Lepakshi, Andhra Pradesh', 'Andhra Pradesh', 'heritage', 'The Veerabhadra temple with its hanging pillar and the giant Nandi.'),
     ('Anantapur', 'Anantapur, Andhra Pradesh', 'Andhra Pradesh', 'city', 'On NH 44 north of Bengaluru, towards Hyderabad.'),
+    # Added Dec 2026: routes competitors rank for that had no page yet.
+    ('Srirangapatna', 'Srirangapatna, Karnataka', 'Karnataka', 'heritage', 'Tipu Sultan’s island fortress town on the Kaveri, with the Ranganathaswamy temple and Daria Daulat Bagh.'),
+    ('Shivanasamudra', 'Shivanasamudra, Karnataka', 'Karnataka', 'nature', 'The twin Gaganachukki and Bharachukki waterfalls on the Kaveri.'),
+    ('Talakadu', 'Talakadu, Karnataka', 'Karnataka', 'temple', 'Temples half-buried in sand dunes on the banks of the Kaveri.'),
+    ('Melukote', 'Melukote, Karnataka', 'Karnataka', 'temple', 'Hilltop Cheluvanarayana Swamy and Yoga Narasimha temples, a Sri Vaishnava pilgrimage town.'),
+    ('BR Hills', 'Biligiri Rangana Hills, Karnataka', 'Karnataka', 'wildlife', 'Biligiri Rangaswamy Temple Tiger Reserve, where the Western and Eastern Ghats meet.'),
+    ('MM Hills', 'Male Mahadeshwara Hills, Karnataka', 'Karnataka', 'temple', 'The Male Mahadeshwara temple deep in the forested hills of Chamarajanagar district.'),
+    ('Bylakuppe', 'Bylakuppe, Karnataka', 'Karnataka', 'heritage', 'Tibetan settlement with the Namdroling Monastery’s Golden Temple, on the way to Coorg.'),
+    ('Kemmangundi', 'Kemmangundi, Karnataka', 'Karnataka', 'hills', 'A quiet hill station in Chikkamagaluru district with Hebbe and Kalhatti falls nearby.'),
+    ('Kudremukh', 'Kudremukh, Karnataka', 'Karnataka', 'hills', 'Grassland-and-shola trekking country in Kudremukh National Park.'),
+    ('Agumbe', 'Agumbe, Karnataka', 'Karnataka', 'nature', 'Rainforest village known for its sunset point, waterfalls and king cobras.'),
+    ('Dandeli', 'Dandeli, Karnataka', 'Karnataka', 'wildlife', 'White-water rafting on the Kali river and the Dandeli wildlife sanctuary.'),
+    ('Karwar', 'Karwar, Karnataka', 'Karnataka', 'beach', 'Quiet beaches where the Kali river meets the Arabian Sea.'),
+    ('Belagavi', 'Belagavi, Karnataka', 'Karnataka', 'city', 'North Karnataka city on NH 48 towards Goa and Kolhapur.'),
+    ('Vijayapura', 'Vijayapura, Karnataka', 'Karnataka', 'heritage', 'Bijapur’s Gol Gumbaz and Adil Shahi monuments.'),
+    ('Ballari', 'Ballari, Karnataka', 'Karnataka', 'city', 'Bellary, with its hill fort; a short drive from Hampi.'),
+    ('Mandya', 'Mandya, Karnataka', 'Karnataka', 'city', 'Sugar-cane country on the Mysuru road, close to KRS dam.'),
+    ('Ramanagara', 'Ramanagara, Karnataka', 'Karnataka', 'nature', 'Granite hills for rock climbing and the Ramadevara Betta vulture sanctuary.'),
+    ('Chikkaballapur', 'Chikkaballapur, Karnataka', 'Karnataka', 'city', 'District town at the foot of Nandi Hills, with Isha’s Adiyogi statue nearby.'),
+    ('Bidar', 'Bidar, Karnataka', 'Karnataka', 'heritage', 'Bahmani-era fort and Mahmud Gawan madrasa in Karnataka’s far north.'),
+    ('Kalaburagi', 'Kalaburagi, Karnataka', 'Karnataka', 'city', 'Gulbarga, with its fort and the Khwaja Bande Nawaz dargah.'),
+    ('Yelagiri', 'Yelagiri, Tamil Nadu', 'Tamil Nadu', 'hills', 'A small hill station with 14 hairpin bends, Punganoor lake and trekking trails.'),
+    ('Hogenakkal', 'Hogenakkal, Tamil Nadu', 'Tamil Nadu', 'nature', 'Kaveri falls famous for coracle rides through the rocky gorge.'),
+    ('Dharmapuri', 'Dharmapuri, Tamil Nadu', 'Tamil Nadu', 'city', 'District town on NH 44, on the way to Salem and Hogenakkal.'),
+    ('Valparai', 'Valparai, Tamil Nadu', 'Tamil Nadu', 'hills', 'Tea estates and 40 hairpin bends in the Anamalai hills.'),
+    ('Velankanni', 'Velankanni, Tamil Nadu', 'Tamil Nadu', 'temple', 'The Basilica of Our Lady of Good Health on the Coromandel coast.'),
+    ('Thiruvananthapuram', 'Thiruvananthapuram, Kerala', 'Kerala', 'city', 'Trivandrum: the Padmanabhaswamy temple, Kovalam beach and Kerala’s capital.'),
+    ('Varkala', 'Varkala, Kerala', 'Kerala', 'beach', 'Red laterite cliffs above the beach, with the Janardhana Swamy temple.'),
+    ('Thrissur', 'Thrissur, Kerala', 'Kerala', 'city', 'Kerala’s cultural capital — Vadakkunnathan temple and the Pooram festival.'),
+    ('Kannur', 'Kannur, Kerala', 'Kerala', 'beach', 'Malabar beaches, St Angelo Fort and Theyyam country.'),
+    ('Athirappilly', 'Athirappilly, Kerala', 'Kerala', 'nature', 'Kerala’s largest waterfall, on the Chalakudy river.'),
+    ('Horsley Hills', 'Horsley Hills, Andhra Pradesh', 'Andhra Pradesh', 'hills', 'A small Andhra hill station with eucalyptus groves and valley views.'),
+    ('Mantralayam', 'Mantralayam, Andhra Pradesh', 'Andhra Pradesh', 'temple', 'The Sri Raghavendra Swamy Mutt on the Tungabhadra.'),
+    ('Kurnool', 'Kurnool, Andhra Pradesh', 'Andhra Pradesh', 'city', 'On NH 44 to Hyderabad, near the Belum caves and Srisailam.'),
+    ('Chittoor', 'Chittoor, Andhra Pradesh', 'Andhra Pradesh', 'city', 'On the way to Tirupati and Kanipakam’s Vinayaka temple.'),
+    ('Srisailam', 'Srisailam, Andhra Pradesh', 'Andhra Pradesh', 'temple', 'The Mallikarjuna jyotirlinga temple in the Nallamala forest.'),
 ]
 
 
@@ -108,7 +144,7 @@ def geocode(q):
     return cache[q]
 
 
-def route(lat, lng):
+def route(lat, lng):  # single route (kept for spot checks; the build uses one table request)
     url = (f'https://router.project-osrm.org/route/v1/driving/{CENTRE[1]},{CENTRE[0]};{lng},{lat}'
            '?overview=false&steps=false')
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
@@ -119,14 +155,27 @@ def route(lat, lng):
     return round(rt['distance'] / 1000), round(rt['duration'] / 60), rt['legs'][0].get('summary', '')
 
 
-out, problems = [], []
+out, problems, pts = [], [], []
 for name, q, state, kind, about in DESTS:
     known = KNOWN.get(slugify(name))
     g = {'lat': known[0], 'lng': known[1]} if known else geocode(q)
     if not g:
         problems.append(f'no coordinates: {name}')
         continue
-    km, mins, _ = route(g['lat'], g['lng'])
+    pts.append((name, state, kind, about, g, bool(known)))
+
+# One OSRM table request (centre -> every destination) instead of one route request each.
+coords = f'{CENTRE[1]},{CENTRE[0]};' + ';'.join(f"{g['lng']},{g['lat']}" for *_, g, _k in pts)
+url = (f'https://router.project-osrm.org/table/v1/driving/{coords}?sources=0'
+       f'&destinations={";".join(str(i + 1) for i in range(len(pts)))}&annotations=distance,duration')
+with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+    t = json.load(r)
+assert t['code'] == 'Ok', t
+for (name, state, kind, about, g, known), d, s in zip(pts, t['distances'][0], t['durations'][0]):
+    if d is None:
+        problems.append(f'no route: {name}')
+        continue
+    km, mins = round(d / 1000), round(s / 60)
     out.append({'slug': slugify(name), 'name': name, 'state': state, 'kind': kind, 'about': about,
                 'lat': round(g['lat'], 5), 'lng': round(g['lng'], 5), 'km': km, 'min': mins,
                 'drop': f'{name}, {state}'})
