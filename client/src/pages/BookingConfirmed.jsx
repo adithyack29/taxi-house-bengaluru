@@ -28,7 +28,7 @@ function downloadIcs(b) {
     `DTEND:${stamp(end)}`,
     `SUMMARY:${esc(`Taxi House pickup · ${short(b.pickup)} → ${short(b.drop)}`)}`,
     `LOCATION:${esc(b.pickup)}`,
-    `DESCRIPTION:${esc(`Booking ${b.ref}\nCar: ${b.car}\nFare: ${formatINR(b.total)}\nDispatch: ${BUSINESS.phoneDisplay}`)}`,
+    `DESCRIPTION:${esc(`Booking ${b.ref}\nCar: ${b.car}\nFare: ${b.total != null ? formatINR(b.total) : 'to be confirmed on WhatsApp'}\nDispatch: ${BUSINESS.phoneDisplay}`)}`,
     'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:Taxi House pickup in 2 hours', 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR',
   ].join('\r\n');

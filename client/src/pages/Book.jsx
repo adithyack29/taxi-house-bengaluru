@@ -89,14 +89,20 @@ export default function Book() {
     return () => ctl.abort();
   }, [trip]);
 
+  // Outstation one-way trips are never priced on the site: the customer picks a car and
+  // sends a WhatsApp enquiry, and Taxi House quotes the fare there.
+  const quoteOnly = trip.type === 'outstation' && trip.trip === 'one-way';
+
   const { cars: rawCars, loading: carsLoading } = useCars(trip.type);
   const priced = useMemo(() => {
     const list = rawCars
       .filter((c) => !c.is_round_trip_only || trip.trip === 'two-way')
       .map((car) => ({ car, fare: computeFare({ car, trip, roadDistance: route.km, routeLegs: route.legs, strategy, hasPet }) }))
-      .sort((a, b) => a.fare.total - b.fare.total);
+      .sort(quoteOnly
+        ? (a, b) => (a.car.seats || 0) - (b.car.seats || 0) || a.car.name.localeCompare(b.car.name)
+        : (a, b) => a.fare.total - b.fare.total);
     return list;
-  }, [rawCars, trip, route.km, route.legs, strategy, hasPet]);
+  }, [rawCars, trip, route.km, route.legs, strategy, hasPet, quoteOnly]);
 
   useEffect(() => {
     if (priced.length && !priced.some((p) => String(p.car.id) === String(carId))) setCarId(priced[0].car.id);
@@ -139,6 +145,13 @@ export default function Book() {
 
   const submit = async (ev) => {
     ev.preventDefault();
+    // Re-check the advance-booking rule here: /book can be opened from an old link or left
+    // open, so the check on the first form isn't enough.
+    const pickupAt = new Date(`${trip.date}T${trip.time || '00:00'}:00`);
+    if (isNaN(pickupAt) || pickupAt < new Date(Date.now() + POLICIES.advanceBookingHours * 3600e3)) {
+      setStatus({ type: 'error', msg: `Bookings must be made at least ${POLICIES.advanceBookingHours} hours in advance. Please edit your trip, or call or WhatsApp us for anything sooner.` });
+      return;
+    }
     const e = validate();
     if (Object.keys(e).length) {
       requestAnimationFrame(() => document.getElementById(e.name ? 'bk-name' : e.phone ? 'bk-phone' : 'bk-accept')?.focus());
@@ -149,7 +162,16 @@ export default function Book() {
     const phone = normalizeIndianMobile(form.phone);
     const ref = makeRef();
     const subType = trip.type === 'airport' ? trip.airport : trip.trip;
-    const audit_data = {
+    const audit_data = quoteOnly ? {
+      booking_ref: ref,
+      fareToBeConfirmed: true,
+      totalFare: null,
+      roadDistance: route.km,
+      routeLegs: route.legs,
+      selectedScenario: strategy,
+      hasPet,
+      dutyWindowPolicy: 'One-way outstation: fare quoted on WhatsApp, not priced on the website.',
+    } : {
       booking_ref: ref,
       totalFare: fare.total,
       roadDistance: route.km,
@@ -180,16 +202,23 @@ export default function Book() {
     };
     const summary = {
       ref, name: base.user_name, phone, pickup: trip.pickup, drop: trip.drop, from, to,
-      date: trip.date, time: trip.time, car: car.name, total: fare.total, token: isRound ? fare.token : 0, tripLabel,
+      date: trip.date, time: trip.time, car: car.name, total: quoteOnly ? null : fare.total, token: isRound ? fare.token : 0, tripLabel,
     };
 
     if (wa) {
       setStatus({ type: 'loading', msg: 'Saving your booking…' });
       try {
-        const { error } = await supabase.from('bookings').insert([{ ...base, amount: fare.total, payment_status: 'booked_via_whatsapp', cashfree_order_id: null }]);
+        const { error } = await supabase.from('bookings').insert([{ ...base, amount: quoteOnly ? null : fare.total, payment_status: 'booked_via_whatsapp', cashfree_order_id: null }]);
         if (error) throw error;
         const stopsText = trip.stops.length ? `\n*Stops:* ${trip.stops.join(' ➔ ')}` : '';
-        const duty = fare.extraBataDays > 0 ? `\n*Driver Duty Notice:* +${fare.extraBataDays} extra day Driver Bata (${formatINR(fare.extraBataAmount)}) included (${fare.extraBataReasons.join(', ')})` : '';
+        const duty = !quoteOnly && fare.extraBataDays > 0 ? `\n*Driver Duty Notice:* +${fare.extraBataDays} extra day Driver Bata (${formatINR(fare.extraBataAmount)}) included (${fare.extraBataReasons.join(', ')})` : '';
+        const fareLine = quoteOnly
+          ? `*Distance:* ${route.km ? `about ${Math.round(route.km)} km by road` : 'to be confirmed'}
+*Travel Plan:* ${sel.fare.scenarios?.[strategy]?.label || 'Standard (day only)'}
+*Pet Status:* ${hasPet ? 'Yes' : 'No'}
+*Fare:* To be confirmed`
+          : `*Pet Status:* ${hasPet ? `Yes (${formatINR(POLICIES.petFee)} extra fee included)` : 'No'}
+*Estimated Fare:* ${formatINR(fare.total)}${duty}`;
         const waText = `*NEW BOOKING ENQUIRY - TAXI HOUSE*
 *Ref:* ${ref}
 --------------------------------
@@ -200,10 +229,9 @@ export default function Book() {
 *Pickup Location:* ${trip.pickup}
 *Drop Location:* ${trip.drop}${stopsText}
 *Pickup Date & Time:* ${formatDate(trip.date)} at ${formatTime(trip.time)}
-*Pet Status:* ${hasPet ? `Yes (${formatINR(POLICIES.petFee)} extra fee included)` : 'No'}
-*Estimated Fare:* ${formatINR(fare.total)}${duty}
+${fareLine}
 --------------------------------
-Please confirm this booking with me. Thank you!`;
+${quoteOnly ? 'Please share the fare and confirm this booking with me. Thank you!' : 'Please confirm this booking with me. Thank you!'}`;
         sessionStorage.setItem('th:booking', JSON.stringify({ ...summary, mode: 'whatsapp', waText, opened: false }));
         navigate(`/booking-confirmed?ref=${ref}`);
       } catch (err) {
@@ -241,7 +269,7 @@ Please confirm this booking with me. Thank you!`;
   useEffect(() => { if (status?.type === 'error') liveRef.current?.focus(); }, [status]);
 
   const editHref = `/?${(() => { const p = new URLSearchParams(sp); p.delete('carId'); return p.toString(); })()}#book`;
-  const ctaLabel = !sel ? 'Confirm booking' : isRound ? `Pay ${formatINR(sel.fare.token)} & confirm` : `Confirm booking · ${formatINR(sel.fare.total)}`;
+  const ctaLabel = !sel ? 'Confirm booking' : quoteOnly ? 'Get fare on WhatsApp' : isRound ? `Pay ${formatINR(sel.fare.token)} & confirm` : `Confirm booking · ${formatINR(sel.fare.total)}`;
 
   return (
     <>
@@ -270,7 +298,7 @@ Please confirm this booking with me. Thank you!`;
 
             <div className="book__listhead">
               <h1>{carsLoading ? 'Finding cars…' : `${priced.length} ${priced.length === 1 ? 'car' : 'cars'} available`}</h1>
-              <p className="muted">All-in fares · tolls &amp; permits at actuals</p>
+              <p className="muted">{quoteOnly ? 'One-way fares are quoted on WhatsApp' : <>All-in fares · tolls &amp; permits at actuals</>}</p>
             </div>
 
             {!carsLoading && priced.length === 0 ? (
@@ -283,9 +311,9 @@ Please confirm this booking with me. Thank you!`;
               <fieldset className="cars">
                 <legend className="sr-only">Choose a car</legend>
                 {priced.map(({ car, fare }, i) => {
-                  const tag = tagFor(car, i === 0 && priced.length > 1);
+                  const tag = tagFor(car, !quoteOnly && i === 0 && priced.length > 1);
                   const photo = car.image_url ? { src: car.image_url, alt: car.name } : CLASS_PHOTO[vehicleClass(car.name)] ? { src: `/img/${CLASS_PHOTO[vehicleClass(car.name)].name}.jpg`, alt: CLASS_PHOTO[vehicleClass(car.name)].alt } : null;
-                  const rate = trip.type === 'local' ? null : fare.pricePerKm;
+                  const rate = trip.type === 'local' || quoteOnly ? null : fare.pricePerKm;
                   return (
                     <label key={car.id} className="car">
                       <input type="radio" name="car" value={car.id} checked={String(sel?.car.id) === String(car.id)} onChange={() => setCarId(car.id)} />
@@ -299,10 +327,16 @@ Please confirm this booking with me. Thank you!`;
                         </span>
                       </span>
                       <span className="car__price">
-                        <span>
-                          <span className="num car__total">{formatINR(fare.total)}</span>
-                          <span className="car__incl">{isRound ? `${formatINR(fare.token)} now` : 'all-in'}</span>
-                        </span>
+                        {quoteOnly ? (
+                          <span>
+                            <span className="car__incl">Fare on WhatsApp</span>
+                          </span>
+                        ) : (
+                          <span>
+                            <span className="num car__total">{formatINR(fare.total)}</span>
+                            <span className="car__incl">{isRound ? `${formatINR(fare.token)} now` : 'all-in'}</span>
+                          </span>
+                        )}
                         <span className="car__radio" aria-hidden="true" />
                       </span>
                     </label>
@@ -310,7 +344,7 @@ Please confirm this booking with me. Thank you!`;
                 })}
               </fieldset>
             )}
-            <p className="fine" style={{ marginTop: 16 }}>Includes driver allowance. Tolls, parking and permits at actuals.</p>
+            <p className="fine" style={{ marginTop: 16 }}>{quoteOnly ? 'Pick a car and send your trip on WhatsApp. We reply with the fare before you confirm.' : 'Includes driver allowance. Tolls, parking and permits at actuals.'}</p>
           </div>
 
           <aside className="book__aside" aria-label="Fare and confirmation">
@@ -325,13 +359,17 @@ Please confirm this booking with me. Thank you!`;
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <div>
-                  <p className="eyebrow muted">Fare breakdown</p>
+                  <p className="eyebrow muted">{quoteOnly ? 'Your enquiry' : 'Fare breakdown'}</p>
                   <h2 id="fare-title" className="fare-panel__car" ref={sheetTitle} tabIndex={-1}>{sel ? sel.car.name : '—'}</h2>
                 </div>
                 <button type="button" className="icon-btn fare-panel__close" aria-label="Close" onClick={() => setSheetOpen(false)}><X size={18} aria-hidden="true" /></button>
               </div>
 
-              {sel && (
+              {sel && quoteOnly && (
+                <p className="note">One-way fares aren’t shown online. Send this enquiry and we’ll reply on WhatsApp with the fare for your trip before you confirm.</p>
+              )}
+
+              {sel && !quoteOnly && (
                 <>
                   <dl className="fare-rows">
                     <div>
@@ -369,7 +407,7 @@ Please confirm this booking with me. Thank you!`;
                     <label key={key} className="scen">
                       <input type="radio" name="strategy" value={key} checked={strategy === key} onChange={() => setStrategy(key)} />
                       <span><strong>{s.label}</strong><small>{s.desc}</small></span>
-                      <span className="num">{formatINR(s.total + sel.fare.petFee)}</span>
+                      {!quoteOnly && <span className="num">{formatINR(s.total + sel.fare.petFee)}</span>}
                     </label>
                   ))}
                 </fieldset>
@@ -427,8 +465,8 @@ Please confirm this booking with me. Thank you!`;
       {sel && !sheetOpen && (
         <div className="mbar">
           <div>
-            <span className="mbar__label">{sel.car.name} · total</span>
-            <span className="num">{formatINR(sel.fare.total)}</span>
+            <span className="mbar__label">{sel.car.name}{quoteOnly ? '' : ' · total'}</span>
+            <span className="num">{quoteOnly ? 'Fare on WhatsApp' : formatINR(sel.fare.total)}</span>
           </div>
           <button type="button" className="btn btn--primary" onClick={() => setSheetOpen(true)}>Continue →</button>
         </div>

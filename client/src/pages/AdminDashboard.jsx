@@ -568,7 +568,7 @@ const AdminDashboard = () => {
                                         <div className="w-full mt-1.5 pt-1.5 border-t border-slate-100/60 flex flex-col items-center">
                                            <span className="text-[7px] font-black text-slate-300 uppercase leading-none mb-1">Total Est.</span>
                                            <span className="text-[10px] font-black text-primary leading-none">
-                                              ₹{(booking.audit_data.totalFare || 
+                                              {booking.audit_data.fareToBeConfirmed ? 'TBC' : '₹' + (booking.audit_data.totalFare || 
                                                  booking.audit_data.total || 
                                                  (Number(booking.audit_data.baseFare || 0) + 
                                                   Number(booking.audit_data.totalDayBata || 0) + 
@@ -743,7 +743,7 @@ const AdminDashboard = () => {
                                    <div className="mt-1.5 pt-1.5 border-t border-slate-100 flex justify-between items-center px-1">
                                       <span className="text-[7px] font-black text-slate-300 uppercase">Est. Total</span>
                                       <span className="text-[10px] font-black text-primary">
-                                        ₹{(booking.audit_data.totalFare || 
+                                        {booking.audit_data.fareToBeConfirmed ? 'TBC' : '₹' + (booking.audit_data.totalFare || 
                                            booking.audit_data.total || 
                                            (Number(booking.audit_data.baseFare || 0) + 
                                             Number(booking.audit_data.totalDayBata || 0) + 
