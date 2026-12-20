@@ -1,5 +1,6 @@
 import { lazy } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import NotFound from './NotFound';
 import DestinationPage from './DestinationPage';
 import ServicePage from './ServicePage';
 import { destFromPath, getGuide, getService } from '../lib/landing';
@@ -18,5 +19,5 @@ export default function LandingRoute() {
   if (guide) return <GuidePage key={guide.slug} guide={guide} />;
   const service = getService(path.slice(1));
   if (service) return <ServicePage key={service.slug} service={service} />;
-  return <Navigate to="/" replace />;
+  return <NotFound />;
 }

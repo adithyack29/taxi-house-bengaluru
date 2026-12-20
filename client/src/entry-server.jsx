@@ -7,7 +7,7 @@ import { prerenderToNodeStream } from 'react-dom/static';
 import { AppRoutes } from './App';
 import { allAreas, areaMeta, AREAS_META } from './lib/areas';
 import { allDestinations, destMeta, GUIDES, GUIDES_INDEX, SERVICES } from './lib/landing';
-import { HOME_META, STATIC_META } from './lib/static-meta';
+import { HOME_META, NOT_FOUND_META, REFUND_META, SERVICES_META, STATIC_META, TERMS_META } from './lib/static-meta';
 import { airportAreaMeta, airportAreas, tempoMeta, tempoRoutes } from './lib/extra-pages';
 
 export async function render(url) {
@@ -24,7 +24,7 @@ export async function render(url) {
 /** Pages to prerender, each with its own title / description / canonical path. */
 export function pages() {
   return [
-    HOME_META, ...STATIC_META, ...SERVICES, ...allDestinations().map(destMeta), GUIDES_INDEX, ...GUIDES,
+    HOME_META, ...STATIC_META, SERVICES_META, TERMS_META, REFUND_META, NOT_FOUND_META, ...SERVICES, ...allDestinations().map(destMeta), GUIDES_INDEX, ...GUIDES,
     AREAS_META, ...allAreas().map(areaMeta),
     ...airportAreas().map(airportAreaMeta), ...tempoRoutes().map(tempoMeta),
   ];

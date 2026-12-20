@@ -49,3 +49,11 @@ export const REFUND_META = {
   title: 'Cancellation & Refund Policy – Taxi House Bengaluru',
   description: `Cancel a Taxi House Bengaluru booking at least 48 hours before pickup for a full refund of your advance. How refunds are processed and how long they take.`,
 };
+
+/** 404 page (prerendered to dist/404.html, served by Vercel with status 404). Not in the sitemap. */
+export const NOT_FOUND_META = {
+  path: '/404',
+  title: 'Page not found – Taxi House Bengaluru',
+  description: 'This page does not exist. Book a cab, see airport and outstation fares, or call Taxi House Bengaluru 24×7.',
+  noindex: true,
+};

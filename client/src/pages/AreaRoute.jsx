@@ -1,4 +1,5 @@
-import { Navigate, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import NotFound from './NotFound';
 import AreaPage from './AreaPage';
 import { areaFromPath } from '../lib/areas';
 
@@ -6,5 +7,5 @@ import { areaFromPath } from '../lib/areas';
 export default function AreaRoute() {
   const { pathname } = useLocation();
   const area = areaFromPath(pathname);
-  return area ? <AreaPage key={area.slug} area={area} /> : <Navigate to="/" replace />;
+  return area ? <AreaPage key={area.slug} area={area} /> : <NotFound />;
 }

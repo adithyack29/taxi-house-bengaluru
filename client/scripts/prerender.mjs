@@ -45,21 +45,28 @@ let count = 0;
 fs.writeFileSync(path.join(dist, 'app.html'), template);
 for (const page of list) {
   const body = await render(page.path);
-  const html = setHead(template, page).replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+  let html = setHead(template, page).replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+  // noindex pages (/404) get a robots tag and no canonical.
+  if (page.noindex) {
+    html = html.replace('</title>', '</title>\n    <meta name="robots" content="noindex" />')
+      .replace(/\s*<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/, '');
+  }
   // /taxi-service-in-x is served from taxi-service-in-x.html (vercel.json cleanUrls; vite preview does the same).
+  // /404 → dist/404.html, which Vercel serves (with status 404) for any path that has no file.
   const file = path.join(dist, page.path === '/' ? 'index.html' : `${page.path.replace(/^\//, '')}.html`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
   count += 1;
 }
 
-// Sitemap: public pages + every prerendered page.
+// Sitemap: public pages + every prerendered page except noindex ones (/404).
 // /explore is noindex (a poster gallery), so it stays out of the sitemap.
+// No <lastmod>: it was the build date on every URL, which tells Google nothing, so Google learns to ignore it.
 const STATIC = ['/', '/airport', '/tariff', '/contact', '/services', '/about', '/terms-and-conditions', '/refund-policy'];
-const today = new Date().toISOString().slice(0, 10);
-const urls = [...new Set([...STATIC, ...list.map((p) => p.path)])]
-  .map((p) => `  <url><loc>${SITE}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n');
+const indexable = list.filter((p) => !p.noindex).map((p) => p.path);
+const urls = [...new Set([...STATIC, ...indexable])]
+  .map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n');
 fs.writeFileSync(path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 
-console.log(`prerender: wrote ${count} pages + sitemap (${new Set([...STATIC, ...list.map((p) => p.path)]).size} URLs)`);
+console.log(`prerender: wrote ${count} pages + sitemap (${new Set([...STATIC, ...indexable]).size} URLs)`);

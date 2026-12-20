@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { Link, Navigate, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import NotFound from './NotFound';
 import SiteHeader from '../components/site/SiteHeader';
 import SiteFooter from '../components/site/SiteFooter';
 import ActionBar from '../components/site/ActionBar';
@@ -324,5 +325,5 @@ export default function ExtraRoute() {
   if (air) return <AirportAreaPage key={air.slug} entry={air} />;
   const tt = tempoRouteFromPath(pathname);
   if (tt) return <TempoRoutePage key={tt.slug} route={tt} />;
-  return <Navigate to="/" replace />;
+  return <NotFound />;
 }

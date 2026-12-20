@@ -17,12 +17,34 @@
       "source": "/payment-success",
       "destination": "/booking-confirmed",
       "permanent": true
+    },
+    {
+      "source": "/payment-status",
+      "destination": "/booking-confirmed",
+      "permanent": false
     }
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/book",
+      "destination": "/app"
+    },
+    {
+      "source": "/booking-confirmed",
+      "destination": "/app"
+    },
+    {
+      "source": "/explore",
+      "destination": "/app"
+    },
+    {
+      "source": "/admin",
+      "destination": "/app"
+    },
+    {
+      "source": "/admin/:path*",
       "destination": "/app"
     }
-  ]
+  ],
+  "trailingSlash": false
 }
