@@ -28,7 +28,7 @@ export function airportAreaMeta(e) {
   const a = e.area;
   return {
     path: airportAreaPath(e.slug),
-    title: `${a.name} to Bangalore Airport Taxi | Fixed Fare KIA Cab, 24×7 – Taxi House`,
+    title: `${e.titleName || a.name} to Bangalore Airport Taxi | Fixed Fare KIA Cab, 24×7 – Taxi House`,
     description: `${a.name} to Kempegowda Airport cab: ${a.airport.km} km, ${fmtRange(e.off)} at night, ${fmtRange(e.peak)} at peak. `
       + 'Fixed fare per car, sedan to Tempo Traveller, pickups both ways, 24×7. Call or WhatsApp.',
   };

@@ -307,6 +307,9 @@ export const ARTICLES = {
     faq: [
       { q: 'Is the permit included in the fare?', a: 'No. Interstate permits and border taxes are charged at actuals — exactly what is paid at the border, never marked up.' },
       { q: 'Which trips need a permit?', a: 'Any trip that crosses from Karnataka into Tamil Nadu, Kerala, Andhra Pradesh or Puducherry in a Karnataka-registered taxi.' },
+      { q: 'Does a private car pay entry tax to go from Karnataka to Tamil Nadu?', a: 'No. Interstate permits and border tax are for commercial (yellow-board) vehicles. A privately registered car on a personal trip does not pay them.' },
+      { q: 'Why does a Tempo Traveller pay more permit than a sedan?', a: 'States charge commercial vehicles by type and seating capacity, so a 12-seater pays more than a 4-seater for the same trip.' },
+      { q: 'Is a permit needed for a Tempo Traveller to Kerala?', a: 'Yes. A Karnataka-registered Tempo Traveller pays the Kerala permit or tax at the border, charged to you at actuals.' },
     ],
     sections: [
       { p: ['When a Karnataka-registered taxi crosses into another state, that state charges an entry permit or tax for commercial vehicles. It is a common surprise on outstation bills, so here is how it works and which trips are affected.'] },
@@ -319,6 +322,12 @@ export const ARTICLES = {
         '**Kerala:** [Wayanad](/bangalore-to-wayanad-cab), [Munnar](/bangalore-to-munnar-cab), [Kochi](/bangalore-to-kochi-cab), [Alleppey](/bangalore-to-alleppey-cab).',
         '**Andhra Pradesh:** [Tirupati](/bangalore-to-tirupati-cab), [Lepakshi](/bangalore-to-lepakshi-cab), [Horsley Hills](/bangalore-to-horsley-hills-cab), [Puttaparthi](/bangalore-to-puttaparthi-cab).',
         '**Puducherry:** [Pondicherry](/bangalore-to-puducherry-cab) — the route also passes through Tamil Nadu.',
+      ] },
+      { h2: 'Tamil Nadu, Kerala and Andhra Pradesh, state by state', list: [
+        '**Tamil Nadu:** charged for Karnataka taxis on trips to Hosur and beyond, including Ooty, Kodaikanal, Chennai, Madurai and Coimbatore. Pondicherry trips usually pay Tamil Nadu and Puducherry both.',
+        '**Kerala:** charged on trips to Wayanad, Munnar, Kochi and Alleppey. Groups in a [Tempo Traveller](/tempo-traveller-rental-bangalore) pay more than a sedan because the charge depends on seats.',
+        '**Andhra Pradesh:** charged on trips to Tirupati, Lepakshi, Puttaparthi, Horsley Hills and Mantralayam. The Andhra border on the Hyderabad highway is beyond Chikkaballapur and Bagepalli.',
+        'The driver pays at the border or online before the trip and gives you the receipt. The amount is added to your bill at actuals.',
       ] },
       { h2: 'Trips with no permit', p: ['Everything inside Karnataka: [Mysore](/bangalore-to-mysuru-cab), [Coorg](/bangalore-to-coorg-cab), [Chikmagalur](/bangalore-to-chikkamagaluru-cab), [Hampi](/bangalore-to-hampi-cab), [Gokarna](/bangalore-to-gokarna-cab), [Dharmasthala](/bangalore-to-dharmasthala-cab), [Udupi](/bangalore-to-udupi-cab) and the rest. Only tolls and parking apply.'] },
       { h2: 'Tolls and parking', p: ['Tolls (paid through FASTag) and parking are also charged at actuals. On the Bengaluru–Mysuru expressway and the Chennai and Hyderabad highways, tolls are a noticeable part of the bill — ask the desk for the current estimate for your route.'] },
@@ -512,6 +521,96 @@ export const ARTICLES = {
       ] },
       { h2: 'One-way fares', fares: ['ooty', 'kodaikanal', 'yercaud', 'munnar'] },
       { h2: 'Plan it', p: ['Read [Bangalore to Ooty by road](/guides/bangalore-to-ooty-by-road), or book [Ooty](/bangalore-to-ooty-cab) and [Kodaikanal](/bangalore-to-kodaikanal-cab) cabs directly. Both need a Tamil Nadu permit for a Karnataka taxi, paid at actuals.'] },
+    ],
+  },
+
+  'bandipur-night-traffic-ban-timings': {
+    faq: [
+      { q: 'What are the Bandipur night traffic ban timings?', a: 'The forest roads through Bandipur Tiger Reserve are closed to traffic from 9 PM to 6 AM. This covers the Mysuru–Gundlupet–Ooty road through Bandipur and Mudumalai, and the Gundlupet–Sultan Bathery road to Wayanad.' },
+      { q: 'What happens if I reach the Bandipur check post after 9 PM?', a: 'Vehicles are stopped at the check post until 6 AM. Either wait, stay the night in Gundlupet or Mysuru, or take a longer route that does not cross the reserve.' },
+      { q: 'Can I stop inside Bandipur to see animals?', a: 'No. Stopping, getting out and feeding animals are not allowed on the forest road. Drive through slowly; you will often see deer, elephants or gaur from the car.' },
+      { q: 'Is there a route to Ooty that is open at night?', a: 'Yes, through Hosur, Salem, Coimbatore and Mettupalayam, then up the Coonoor ghat. It is longer, but it does not go through Bandipur or Mudumalai.' },
+    ],
+    sections: [
+      { p: [
+        'If you are driving from Bangalore to Ooty or Wayanad, the clock that matters is not the traffic in the city but the forest check post at Bandipur. The roads through Bandipur Tiger Reserve, and Mudumalai beyond it, are closed to traffic at night to protect wildlife.',
+        '**Short version:** the forest roads close from **9 PM to 6 AM**. Leave Bangalore by 6 AM, or at the latest early afternoon, and you will cross in daylight. See [Bangalore to Ooty cab](/bangalore-to-ooty-cab) and [Bangalore to Wayanad cab](/bangalore-to-wayanad-cab).',
+      ] },
+      { h2: 'Which roads close at night', list: [
+        '**To Ooty:** Mysuru → Nanjangud → Gundlupet → Bandipur → Mudumalai → Gudalur → Ooty. Both the Bandipur and the Mudumalai stretches close from 9 PM to 6 AM.',
+        '**To Wayanad:** Mysuru → Gundlupet → Bandipur → Muthanga → Sultan Bathery. The Bandipur and Muthanga forest closes at night on the same timings.',
+        '**Other forest roads:** the Nagarhole road to north Wayanad (HD Kote–Bavali–Mananthavady) and the Sathyamangalam road to Coimbatore also go through protected forest and have night restrictions of their own, often starting earlier in the evening. Check before you set out.',
+      ] },
+      { h2: 'When to leave Bangalore', table: {
+        columns: ['You want to', 'Leave Bangalore by', 'Why'],
+        rows: [
+          ['Reach Ooty by lunch', '6 AM', 'You cross Bandipur mid-morning, with time for breakfast on the expressway.'],
+          ['Reach Wayanad by lunch', '6 AM', 'Kalpetta is about 5–6 hours away with one stop.'],
+          ['Leave after work', 'Not advised', 'You would reach the check post after 9 PM and wait until 6 AM.'],
+          ['Drive back the same day', 'Leave Ooty or Wayanad by 2–3 PM', 'You clear the forest well before 9 PM.'],
+        ],
+      } },
+      { h2: 'If you are running late', list: [
+        'Stay the night in Mysuru or Gundlupet and cross the forest after 6 AM.',
+        'For Ooty, go via Hosur, Krishnagiri, Salem, Coimbatore and Mettupalayam, then up the Coonoor ghat. It adds several hours but stays open at night.',
+        'Tell the desk your plan when you book: the driver will time the stops so you reach Bandipur well before closing.',
+      ] },
+      { h2: 'Driving through the reserve', list: [
+        'Keep to the speed limit and do not honk; animals cross the road, especially in the early morning and evening.',
+        'Do not stop, get out or feed animals on the forest road.',
+        'There are speed breakers and check posts on both sides of the forest; allow 30–45 minutes for the crossing.',
+        'Carry water and snacks: there are no shops inside the reserve.',
+      ] },
+      { h2: 'Plan the trip', rt: { slug: 'ooty', days: [2, 3] }, p: ['Read [Bangalore to Ooty by road](/guides/bangalore-to-ooty-by-road) and [Bangalore to Wayanad by road](/guides/bangalore-to-wayanad-by-road) for the full routes. Ooty and Wayanad both need an interstate permit for a Karnataka taxi, paid at actuals: see [interstate permits explained](/guides/interstate-taxi-permit-from-bangalore).'] },
+    ],
+  },
+
+  'pet-friendly-outstation-trips-from-bangalore': {
+    faq: [
+      { q: 'Can I take my dog on an outstation cab from Bangalore?', a: 'Yes. Tell us when you book (or tick the pet option online). There is one flat pet fee per booking, and we send a car with enough room for your dog.' },
+      { q: 'Which car is best for a big dog?', a: 'An SUV such as the Ertiga or Kia Carens, or an Innova Crysta. Large dogs get the third row or the boot space and you keep the middle row.' },
+      { q: 'How often will the driver stop?', a: 'Every 2–3 hours on long drives, for water and a short walk. Ask for more stops if your pet needs them.' },
+      { q: 'Do I need papers for my pet to cross into Tamil Nadu or Kerala?', a: 'Not for the cab. Carry your pet’s vaccination record anyway: many stays ask to see it, and it helps if you need a vet on the trip.' },
+    ],
+    sections: [
+      { p: [
+        'Weekend trips are better when the dog comes too. Our cabs are pet friendly on every route: local, airport and outstation, sedan to Innova Crysta. This guide covers how to book, how to choose the car and how to keep your pet comfortable on a long drive.',
+        '**Short version:** tell us the breed and size when you book, bring a seat cover, water and a leash, plan stops every 2–3 hours, and confirm your stay accepts pets. Book through the [pet-friendly taxi page](/pet-friendly-taxi-bangalore).',
+      ] },
+      { h2: 'Booking a cab with your pet', list: [
+        'Tick “travelling with a pet” when you book online, or tell the desk on call or WhatsApp.',
+        'Give the species, breed, size and number of pets so we send the right car.',
+        'There is one flat pet fee per booking, added to the fare you see before you book.',
+        'A family member or handler travels with the pet; we do not carry pets on their own.',
+      ] },
+      { h2: 'Choosing the car', table: {
+        columns: ['Your pet', 'Best car', 'Why'],
+        rows: [
+          ['Cat or small dog in a carrier', 'Sedan', 'The carrier fits on the back seat or the floor.'],
+          ['Medium dog', 'SUV (Ertiga, Carens)', 'Room for the dog without squeezing passengers.'],
+          ['Large dog, or 2+ pets', 'SUV or Innova Crysta', 'Third row or boot space for the dog.'],
+          ['Family of 5–7 plus a dog', 'Innova Crysta', 'Seats for everyone and space for the dog.'],
+        ],
+      } },
+      { h2: 'What to pack', list: [
+        'A seat cover or old blanket, and a towel for muddy paws.',
+        'Leash and harness, or a carrier for cats and small dogs.',
+        'Drinking water and a bowl, food and treats, and poop bags.',
+        'Your pet’s vaccination record and any medicine they take.',
+        'For pets that get car sick: a light meal a few hours before leaving, and ask your vet about medicine for long or hilly drives.',
+      ] },
+      { h2: 'On the road', list: [
+        'The driver stops every 2–3 hours for water and a short walk.',
+        'Never leave your pet alone in a parked car: it heats up very quickly, even with windows open.',
+        'Keep windows partly closed; dogs leaning out can be hurt.',
+        'Ghat roads (to Coorg, Ooty, Chikmagalur) are where pets get car sick: ask the driver to take them slowly.',
+      ] },
+      { h2: 'At your destination', list: [
+        'Confirm in writing that your homestay or resort accepts pets, and ask about any extra charge.',
+        'National parks and wildlife safaris do not allow pets: plan for someone to stay with your pet, or skip the safari.',
+        'Coffee estates and homestays in Coorg, Chikmagalur and Sakleshpur are popular with dog owners; Nandi Hills and Mysuru make good day trips.',
+      ] },
+      { h2: 'Round trip fares', rt: { slug: 'coorg', days: [2, 3] }, p: ['Fares above are without the pet fee. For other places see [Coorg](/bangalore-to-coorg-cab), [Chikmagalur](/bangalore-to-chikkamagaluru-cab), [Sakleshpur](/bangalore-to-sakleshpur-cab) and [Nandi Hills](/bangalore-to-nandi-hills-cab).'] },
     ],
   },
 };

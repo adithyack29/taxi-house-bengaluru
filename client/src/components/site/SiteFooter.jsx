@@ -24,6 +24,8 @@ export default function SiteFooter() {
               <li><Link to="/airport">Airport taxi</Link></li>
               <li><Link to="/local-taxi-bangalore">Local taxi with driver</Link></li>
               <li><Link to="/tempo-traveller-rental-bangalore">Tempo Traveller rental</Link></li>
+              <li><Link to="/pet-friendly-taxi-bangalore">Pet friendly taxi</Link></li>
+              <li><Link to="/taxi-rate-per-km-bangalore">Taxi rate per km</Link></li>
               <li><Link to="/innova-crysta-rental-bangalore">Innova Crysta rental</Link></li>
               <li><Link to="/corporate-cab-service-bangalore">Corporate cabs</Link></li>
               <li><Link to="/wedding-car-rental-bangalore">Wedding cars</Link></li>

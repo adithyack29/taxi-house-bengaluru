@@ -3,7 +3,7 @@ import SiteHeader from '../components/site/SiteHeader';
 import SiteFooter from '../components/site/SiteFooter';
 import ActionBar from '../components/site/ActionBar';
 import Seo from '../components/site/Seo';
-import { allAreas, areaPath, AREAS_META, ZONES } from '../lib/areas';
+import { allAreas, areaPath, AREAS_META, ZONES, zonePath } from '../lib/areas';
 
 
 export default function Areas() {
@@ -37,6 +37,7 @@ export default function Areas() {
               return (
                 <section key={z.key} id={z.key} className="areas-zone" aria-labelledby={`zone-${z.key}`}>
                   <h2 id={`zone-${z.key}`} className="h2 areas-zone__title">{z.label} <span className="mono muted areas-zone__count">{list.length}</span></h2>
+                  <p><Link className="link-arrow" to={zonePath(z.key)}>Taxi service in {z.label.replace('Bengaluru', 'Bangalore')} →</Link></p>
                   <ul className="areas-list">
                     {list.map((a) => (
                       <li key={a.slug}><Link to={areaPath(a)}>{a.name}</Link></li>

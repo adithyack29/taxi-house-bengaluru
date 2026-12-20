@@ -14,7 +14,7 @@ import { BUSINESS } from '../data/business';
 import { POLICIES, formatINR, fmtDuration, vehicleClass } from '../lib/fares';
 import {
   allDestinations, bothNames, breadcrumbLd, classLeaders, destPath, faqLd, ldGraph,
-  NEXT_DAY_MAX_KM, oneWayFare, outstationCars, roundTripNextDay, STATES,
+  getDestination, NEXT_DAY_MAX_KM, oneWayFare, outstationCars, roundTripDays, roundTripNextDay, RT_LABEL, searchName, STATES,
 } from '../lib/landing';
 
 const P = POLICIES;
@@ -371,6 +371,68 @@ function content(slug, f) {
           COMMON_FAQ.night, COMMON_FAQ.notice,
         ],
       };
+
+    case 'taxi-rate-per-km-bangalore': {
+      const rtOf = (key) => f.rt.find((c) => c.key === key)?.car;
+      const examples = [['mysuru', 1], ['nandi-hills', 1], ['coorg', 2], ['tirupati', 2], ['ooty', 3]]
+        .map(([slug, days]) => ({ d: getDestination(slug), days }))
+        .filter((x) => x.d);
+      return {
+        eyebrow: 'Per-km rates · every car',
+        h1: 'Taxi rate per km in Bangalore',
+        lede: 'What a cab costs per kilometre in Bangalore for every car we run: the round-trip outstation rate, the driver allowance, the daily minimum and the 8 hours / 80 km local package. Work out a fare before you call.',
+        facts: [['Sedan', rateCell(rtOf('sedan')?.price_per_km)], ['SUV', rateCell(rtOf('suv')?.price_per_km)], ['Minimum', `${P.minKmPerDayRoundTrip} km per day`]],
+        primary: { to: '/?type=outstation&trip=two-way#book', label: 'See the fare for your trip' },
+        sections: (
+          <>
+            <Section id="km-rates" eyebrow="Rates" title="Per-km rates by car" note="Outstation round trips from Bangalore. The car and driver stay with you for the whole trip.">
+              <RatesTable cars={f.out.filter((c) => c.price_per_km > 0)} caption="Taxi rate per km in Bangalore, round trip" cols={[
+                ['Per km', (c) => rateCell(c.price_per_km)],
+                ['Min km / day', () => `${P.minKmPerDayRoundTrip} km`],
+                ['Driver / day', (c) => formatINR(c.driver_bata || 300)],
+              ]} />
+              <p className="muted area-copy">Sedans are the Swift Dzire and Toyota Etios; SUVs are the Ertiga, Kia Carens and Innova. For one-way drops the desk confirms the fare for your route on WhatsApp before you book.</p>
+            </Section>
+            <Section id="km-how" eyebrow="How it adds up" title="How a per-km fare is worked out" alt>
+              <Bullets items={[
+                `Distance: the road distance for the whole trip (there and back) at the car’s per-km rate, or ${P.minKmPerDayRoundTrip} km for each day of the trip if that is more.`,
+                'Driver allowance (bata): a fixed amount for each day the driver is with you.',
+                `Night duty: the driver’s duty hours are ${P.dutyHours.start} AM to ${P.dutyHours.end - 12} PM. A pickup or drop outside them adds one more day of allowance.`,
+                'Tolls, parking and interstate permits: paid at actuals, exactly what is paid on the road.',
+                `Travelling with a pet: a flat ${formatINR(P.petFee)} per booking.`,
+              ]} />
+            </Section>
+            <Section id="km-examples" eyebrow="Examples" title="What a round trip costs" note="Sedan, leaving 7 AM. Tolls, parking and permits extra.">
+              <DataTable
+                caption="Example round-trip sedan fares from Bangalore"
+                columns={['Trip', 'Distance', 'Plan', 'Sedan fare']}
+                rows={examples.map(({ d, days }) => ({
+                  key: d.slug,
+                  numeric: [3],
+                  cells: [<Link key="l" to={destPath(d)}>Bangalore to {searchName(d)}</Link>, `${d.km} km`, RT_LABEL[days - 1], formatINR(roundTripDays(rtOf('sedan'), d.km, days))],
+                }))}
+              />
+            </Section>
+            <Section id="km-local" eyebrow="Per day in the city" title={`Cab per day charges in Bangalore (${P.localPackage})`} note="A car and driver for the day inside Bengaluru, at a fixed package price." alt>
+              {localRates(f.local)}
+              <p><Link className="link-arrow" to="/local-taxi-bangalore">Local taxi with driver →</Link></p>
+            </Section>
+            <Section id="km-airport" eyebrow="Airport" title="Airport taxi fares are fixed, not metered">
+              <p className="area-copy">Trips to and from Kempegowda International Airport are charged as one fixed fare per car, shown before you book, whatever the traffic. See <Link to="/airport">airport taxi fares</Link> or the drive time from your area in the <Link to="/guides/bangalore-airport-taxi-fare">airport fare guide</Link>.</p>
+              <p><Link className="link-arrow" to="/tariff">Every rate on one page →</Link></p>
+            </Section>
+          </>
+        ),
+        faq: [
+          { q: 'What is the taxi rate per km in Bangalore for a sedan?', a: `${rateCell(rtOf('sedan')?.price_per_km)} for a Swift Dzire or Toyota Etios on an outstation round trip, plus ${formatINR(rtOf('sedan')?.driver_bata || 300)} driver allowance per day. Tolls, parking and permits are extra at actuals.` },
+          { q: 'What is the Ertiga or Innova per km rate?', a: `SUVs (Ertiga, Kia Carens, Innova) start at ${rateCell(rtOf('suv')?.price_per_km)} on round trips and the Innova Crysta at ${rateCell(rtOf('crysta')?.price_per_km)}, each with a daily driver allowance.` },
+          { q: 'What is the Tempo Traveller rate per km?', a: `A 12-seater Tempo Traveller starts at ${rateCell(rtOf('tempo')?.price_per_km)} on round trips, with a daily driver allowance.` },
+          { q: 'Is there a minimum distance?', a: `Yes, ${P.minKmPerDayRoundTrip} km for each day of a round trip. If you drive less, the minimum is charged; if you drive more, you pay the actual distance.` },
+          { q: 'How much does a cab cost per day in Bangalore?', a: `Inside the city, the ${P.localPackage} package starts at ${formatINR(minLocal)} for a sedan, at a fixed price per car.` },
+          COMMON_FAQ.night, COMMON_FAQ.notice,
+        ],
+      };
+    }
 
     case 'pet-friendly-taxi-bangalore': {
       const petDests = ['coorg', 'chikkamagaluru', 'sakleshpur', 'wayanad', 'ooty', 'kabini', 'mysuru', 'nandi-hills']

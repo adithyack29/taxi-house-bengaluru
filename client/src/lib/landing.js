@@ -104,6 +104,11 @@ const minOneWayFare = (km) => Math.min(...outstationCars(FARES.fallbackCars)
   .filter((c) => c.price_per_km_one_way > 0)
   .map((c) => oneWayFare(c, km)));
 
+/** Lowest round-trip per-km rate of a car class (bundled rates), for meta text. */
+const minRtRate = (cls) => Math.min(...FARES.fallbackCars
+  .filter((c) => c.available_categories?.includes('outstation') && c.price_per_km > 0 && vehicleClass(c.name) === cls)
+  .map((c) => c.price_per_km));
+
 export function destMeta(d) {
   const permit = d.state !== 'Karnataka';
   const name = searchName(d);
@@ -165,6 +170,12 @@ export const SERVICES = [
     slug: 'sightseeing-cab-bangalore',
     title: 'Bangalore Sightseeing Cab | Full-Day City Tour with Driver – Taxi House',
     description: 'Bangalore city sightseeing by cab: Lalbagh, Bangalore Palace, Cubbon Park, ISKCON, Bull Temple and more in one day with a local driver. 8 hr / 80 km package.',
+  },
+  {
+    slug: 'taxi-rate-per-km-bangalore',
+    title: 'Taxi Rate Per Km in Bangalore | Sedan, Ertiga, Innova Crysta – Taxi House',
+    description: `Cab per km rates in Bangalore: sedan (Dzire, Etios) ₹${minRtRate('sedan')}/km, Ertiga ₹${minRtRate('suv')}/km, Innova Crysta ₹${minRtRate('crysta')}/km, `
+      + `Tempo Traveller ₹${minRtRate('tempo')}/km on round trips, plus driver allowance and 8 hr / 80 km local fares.`,
   },
 ].map((s) => ({ ...s, path: `/${s.slug}` }));
 export const getService = (slug) => SERVICES.find((s) => s.slug === slug) || null;
@@ -283,6 +294,18 @@ export const GUIDES = [
     title: 'Ooty vs Kodaikanal from Bangalore: Which Hill Station?',
     description: 'Distance, drive time, routes, road closures and the feel of each: how to choose between Ooty and Kodaikanal for a trip from Bangalore.',
     h1: 'Ooty vs Kodaikanal: which hill station from Bangalore?',
+  },
+  {
+    slug: 'bandipur-night-traffic-ban-timings',
+    title: 'Bandipur Night Traffic Ban Timings: Bangalore to Ooty & Wayanad',
+    description: 'The Bandipur and Mudumalai forest roads close to traffic from 9 PM to 6 AM. What that means for a Bangalore to Ooty or Wayanad drive, when to leave and the routes that stay open.',
+    h1: 'Bandipur night traffic ban: timings and routes',
+  },
+  {
+    slug: 'pet-friendly-outstation-trips-from-bangalore',
+    title: 'Pet Friendly Outstation Cabs from Bangalore: Road Trips with Your Dog',
+    description: 'Taking your dog or cat on an outstation trip from Bangalore by cab: booking, the right car, what to pack, stops on the way and choosing a pet-friendly stay.',
+    h1: 'Outstation trips with your pet: a cab guide',
   },
 ].map((g) => ({ ...g, path: `/guides/${g.slug}` }));
 export const getGuide = (slug) => GUIDES.find((g) => g.slug === slug) || null;

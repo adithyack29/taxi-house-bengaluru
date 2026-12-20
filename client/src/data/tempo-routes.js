@@ -64,6 +64,25 @@ export const TEMPO_ROUTES = [
     plan: 'Pondicherry groups spend a day walking the French Quarter and the Promenade, then visit Auroville’s Matrimandir viewing point and Paradise Beach. On a longer trip, add Mahabalipuram or Tiruvannamalai on the way.',
     tips: ['White Town’s streets are narrow; the Tempo drops you and parks on the main road.', 'Matrimandir’s inner chamber needs a separate advance booking; the viewing point is open to all.', 'Tamil Nadu and Puducherry permits are paid at actuals.'],
   },
+  // ---- Added 2026-12-20 for Search Console queries (tempo traveller to Mantralayam, Munnar, Gokarna).
+  {
+    slug: 'mantralayam', days: [2, 3],
+    who: 'Pilgrim families, bhajan groups and community temple trips',
+    plan: 'Mantralayam is a long drive north through Andhra Pradesh, so most groups leave Bangalore before dawn, reach the Sri Raghavendra Swamy Mutt by afternoon, and stay overnight for the morning seva. A three-day plan adds the Panchamukhi Anjaneya temple nearby and an unhurried drive home.',
+    tips: ['Leave Bangalore by 4–5 AM so the long highway stretch is done in daylight.', 'Book accommodation through the Mutt or a lodge in town in advance for weekends and festival days.', 'An Andhra Pradesh entry permit is needed for a Karnataka-registered vehicle — paid at actuals.'],
+  },
+  {
+    slug: 'munnar', days: [3, 4],
+    who: 'Family holidays, honeymoon-season groups of friends and college trips',
+    plan: 'Munnar is one of the longest group trips from Bangalore, so plan at least three days: one to drive in, a full day for the tea estates, Eravikulam National Park and Mattupetty, and a day for Top Station or Kundala before heading back. Four days leaves time to rest and to visit the Tea Museum.',
+    tips: ['Break the drive in the plains before the final ghat climb, and finish the ghat before dark.', 'Eravikulam National Park usually closes for a few weeks in the Nilgiri tahr calving season (around February–March) — check before you plan your days.', 'A Kerala entry permit (and a Tamil Nadu one, depending on the route) is needed for a Karnataka-registered vehicle — paid at actuals.'],
+  },
+  {
+    slug: 'gokarna', days: [3, 4],
+    who: 'Friends’ beach trips, college groups and families combining beaches and temples',
+    plan: 'Gokarna is a full day’s drive to the coast, so most groups do three days: arrive in the evening, spend a day on the beaches (Kudle, Om and Half Moon), and visit the Mahabaleshwar temple before leaving. A fourth day adds Murudeshwar or Yana on the way back.',
+    tips: ['The beaches are linked by walking trails and boats; the Tempo drops you at the beach road and parking.', 'Some beach-side stays are down narrow lanes — confirm vehicle access with your stay.', 'October to March is the best season; the coast gets very heavy rain in the monsoon.'],
+  },
 ];
 
 export const TEMPO_ROUTE_SLUGS = new Set(TEMPO_ROUTES.map((r) => r.slug));

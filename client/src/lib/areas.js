@@ -109,3 +109,76 @@ export function areaJsonLd(a, faq) {
     ],
   };
 }
+
+// ---------------------------------------------------------------- zone hub pages (/taxi-service-in-{zone}-bangalore)
+/** Hand-written notes per zone: the roads that matter for airport and outstation trips from that side of the city. */
+export const ZONE_NOTES = {
+  central: {
+    known: ['MG Road', 'Majestic', 'Shivajinagar', 'Richmond Town'],
+    lede: 'MG Road, Majestic, Shivajinagar, Richmond Town and the old city: hotels, railway stations and offices in the middle of Bengaluru.',
+    roads: [
+      'Airport: Cubbon Road or Cunningham Road to Mekhri Circle, then Bellary Road (NH 44) north through Hebbal.',
+      'Railway stations: pickups and drops at KSR Bengaluru City (Majestic) and Bengaluru Cantonment at any hour.',
+      'Mysuru, Coorg and Ooty: out along Mysuru Road to the expressway.',
+      'Chennai, Tirupati and Pondicherry: out along Old Madras Road or Hosur Road, depending on the route.',
+    ],
+  },
+  north: {
+    known: ['Hebbal', 'Yelahanka', 'Hennur', 'Thanisandra'],
+    lede: 'Hebbal, Yelahanka, Jakkur, Hennur, Thanisandra and the layouts along the airport road: the side of Bengaluru closest to the airport.',
+    roads: [
+      'Airport: most of North Bengaluru joins the airport road (NH 44) at Hebbal, Jakkur or Yelahanka; Hennur and Thanisandra use the Hennur–Bagalur road.',
+      'Nandi Hills, Chikkaballapur, Lepakshi and Puttaparthi: straight up NH 44 without crossing the city.',
+      'Tumakuru Road (NH 48) for Chikmagalur, Hassan, Dharmasthala and Mangaluru from the north-west side.',
+      'Early-morning flights: the shortest airport runs in the city, often 30–45 minutes.',
+    ],
+  },
+  east: {
+    known: ['Whitefield', 'Marathahalli', 'KR Puram', 'Indiranagar'],
+    lede: 'Whitefield, Marathahalli, KR Puram, Mahadevapura, Indiranagar and the Outer Ring Road tech corridor: the busiest part of Bengaluru for office and airport travel.',
+    roads: [
+      'Airport: either through KR Puram and Hennur to the Bagalur road, or round the east through Hoskote and Budigere. Both avoid Hebbal flyover.',
+      'Chennai, Vellore and Tirupati: out along Old Madras Road through Hoskote, without crossing the city.',
+      'Mysuru and Coorg: across the city or via the Outer Ring Road and NICE Road to the expressway.',
+      'Peak hours on the Outer Ring Road are 8–11 AM and 5–9 PM on weekdays; plan airport runs around them.',
+    ],
+  },
+  south: {
+    known: ['Electronic City', 'HSR Layout', 'BTM Layout', 'JP Nagar'],
+    lede: 'Electronic City, HSR Layout, BTM, JP Nagar, Jayanagar, Bannerghatta Road and Hosur Road out to Attibele and Anekal. Our office is in Yadavanahalli, on this side of the city.',
+    roads: [
+      'Airport: the longest runs in Bengaluru. Hosur Road and Silk Board to the Outer Ring Road, then Hennur or Hebbal; at night, round the east via Sarjapur and Hoskote.',
+      'Hosur, Krishnagiri, Chennai, Pondicherry and Salem: straight out along Hosur Road (NH 44 / NH 48) without crossing the city.',
+      'Mysuru, Coorg and Ooty: NICE Road from Electronic City to the Mysuru expressway.',
+      'Because our cars are based nearby, pickups in South Bengaluru are quick at any hour.',
+    ],
+  },
+  west: {
+    known: ['Vijayanagar', 'Rajajinagar', 'Kengeri', 'RR Nagar'],
+    lede: 'Vijayanagar, Rajajinagar, Kengeri, RR Nagar, Nagarbhavi and Mysuru Road out to Bidadi.',
+    roads: [
+      'Airport: through the city to Bellary Road, or the Outer Ring Road via Yeshwanthpur to Hebbal; from Kengeri and Bidadi, NICE Road to Tumakuru Road.',
+      'Mysuru, Coorg, Ooty and Wayanad: the Mysuru expressway starts on this side of the city.',
+      'Chikmagalur, Hassan, Dharmasthala and Mangaluru: Tumakuru Road (NH 48) or Magadi Road to Kunigal.',
+      'Weekend getaways to the west start quickly from here, before the expressway traffic builds.',
+    ],
+  },
+};
+export const zonePath = (key) => `${AREA_PREFIX}${key}-bangalore`;
+export const zoneFromPath = (pathname) => {
+  const m = /^\/taxi-service-in-(central|north|east|south|west)-bangalore\/?$/.exec(pathname);
+  return m ? ZONES.find((z) => z.key === m[1]) : null;
+};
+export const zoneAreas = (key) => AREAS.filter((a) => a.zone === key).sort((x, y) => x.airport.km - y.airport.km);
+export function zoneMeta(z) {
+  const list = zoneAreas(z.key);
+  const name = z.label.replace('Bengaluru', 'Bangalore');
+  const examples = ZONE_NOTES[z.key].known.join(', ');
+  return {
+    path: zonePath(z.key),
+    title: `Taxi Service in ${name} | ${list.length} Areas, Airport & Outstation Cabs – Taxi House`,
+    description: `24×7 cabs across ${name}: ${examples} and ${list.length - 4} more areas. Airport distance for each area, fixed airport fares, outstation and local cabs. Call ${BUSINESS.phoneDisplay}.`,
+  };
+}
+export const allZoneMeta = () => ZONES.map(zoneMeta);
+

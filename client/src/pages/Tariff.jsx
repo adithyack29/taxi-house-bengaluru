@@ -121,7 +121,8 @@ export default function Tariff() {
                 <li>Round trips bill a minimum of {POLICIES.minKmPerDayRoundTrip} km per calendar day. One-way trips bill the actual distance.</li>
                 <li>Chauffeur duty hours are {POLICIES.dutyHours.start} AM – {POLICIES.dutyHours.end - 12} PM. A pickup or drop outside them adds one day of driver allowance.</li>
                 <li>Choose the day-and-night plan on long trips and night allowance applies for each night on the road.</li>
-                <li>Travelling with a pet adds {formatINR(POLICIES.petFee)}.</li>
+                <li>Travelling with a pet adds {formatINR(POLICIES.petFee)}. <Link to="/pet-friendly-taxi-bangalore">Pet friendly taxi</Link></li>
+                <li>How a per-km fare adds up, with worked examples: <Link to="/taxi-rate-per-km-bangalore">taxi rate per km in Bangalore</Link></li>
                 <li>Round trips are confirmed with a {POLICIES.advancePercentRoundTrip}% advance — fully refunded if you cancel {POLICIES.freeCancellationHours}+ hours before pickup. <Link to="/refund-policy">Refund policy</Link></li>
               </ul>
             </div>
