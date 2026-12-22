@@ -307,6 +307,12 @@ export const GUIDES = [
     description: 'Taking your dog or cat on an outstation trip from Bangalore by cab: booking, the right car, what to pack, stops on the way and choosing a pet-friendly stay.',
     h1: 'Outstation trips with your pet: a cab guide',
   },
+  {
+    slug: 'outstation-cab-with-elderly-parents-and-kids',
+    title: 'Outstation Cab with Elderly Parents or Kids from Bangalore: Tips',
+    description: 'Planning a family road trip from Bangalore with elderly parents or small children: choosing the car, timing the drive, stops, temple visits, motion sickness and what to pack.',
+    h1: 'Road trips with elderly parents and kids: a cab guide',
+  },
 ].map((g) => ({ ...g, path: `/guides/${g.slug}` }));
 export const getGuide = (slug) => GUIDES.find((g) => g.slug === slug) || null;
 

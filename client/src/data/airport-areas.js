@@ -476,6 +476,19 @@ export const AIRPORT_AREAS = [
     pickups: ['Vidyaranyapura Main Road', 'Doddabettahalli', 'MS Palya', 'BEL Road side', 'Thindlu'],
     note: 'Vidyaranyapura is in north Bengaluru, close to Yelahanka, so the airport run skips the city entirely. It is usually 35–45 minutes and rarely more than an hour, even at peak.',
   },
+  // ---- Added 2026-12-22 evening (daily SEO run for 22 Dec). Distances from areas.json (OSRM).
+  {
+    slug: 'budigere', off: [20, 25], peak: [25, 35],
+    via: 'The Budigere road north-west to Devanahalli and the airport road. No city traffic on the way.',
+    pickups: ['Budigere Cross', 'Villas and layouts on the Budigere road', 'Hoskote side', 'Old Madras Road junction'],
+    note: 'Budigere is on the quiet road that links Old Madras Road to Devanahalli, and the airport is only about 16 km away. It is also the road drivers use to reach the airport from Whitefield and Hoskote, so cars pass through often.',
+  },
+  {
+    slug: 'hesaraghatta', off: [45, 55], peak: [60, 85],
+    via: 'Hesaraghatta Road to Yelahanka, then the airport road (NH 44) north.',
+    pickups: ['Hesaraghatta Lake', 'Hesaraghatta village', 'Nrityagram side', 'Hesaraghatta Main Road'],
+    note: 'Hesaraghatta is on the north-western edge of Bengaluru, around the lake. The airport run goes across to Yelahanka and never enters the city centre, so it is steady at most hours.',
+  },
 ];
 
 export const AIRPORT_AREA_SLUGS = new Set(AIRPORT_AREAS.map((a) => a.slug));

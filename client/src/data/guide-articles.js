@@ -613,4 +613,52 @@ export const ARTICLES = {
       { h2: 'Round trip fares', rt: { slug: 'coorg', days: [2, 3] }, p: ['Fares above are without the pet fee. For other places see [Coorg](/bangalore-to-coorg-cab), [Chikmagalur](/bangalore-to-chikkamagaluru-cab), [Sakleshpur](/bangalore-to-sakleshpur-cab) and [Nandi Hills](/bangalore-to-nandi-hills-cab).'] },
     ],
   },
+
+  'outstation-cab-with-elderly-parents-and-kids': {
+    faq: [
+      { q: 'Which car is most comfortable for elderly parents?', a: 'An Innova Crysta for longer trips: the seats are roomy and there is space for walkers, wheelchairs and luggage. For two or three people, a sedan is fine for shorter drives. Tell us about knee or back trouble when you book so we suggest the right car.' },
+      { q: 'Do you provide a child seat?', a: 'Please bring your own child seat or booster and tell us when you book, so we send a car with room for it.' },
+      { q: 'How often will the driver stop?', a: 'As often as you need. On long drives plan a stop every 2 hours for the washroom, a walk and a drink; tell the driver at the start.' },
+      { q: 'Can the driver help with a wheelchair?', a: 'Yes, the driver helps load and unload luggage and a folding wheelchair. Tell us in advance so the car has boot space for it.' },
+    ],
+    sections: [
+      { p: [
+        'Family trips from Bangalore often mean three generations in one car: grandparents going to a temple, children on their first hill-station holiday. A little planning makes the drive easy for everyone.',
+        '**Short version:** pick a roomy car, leave early but not before the elders are rested, stop every two hours, keep medicines and snacks within reach, and choose routes and stays that suit the slowest walker in the group.',
+      ] },
+      { h2: 'Choosing the car', table: {
+        columns: ['Your group', 'Best car', 'Why'],
+        rows: [
+          ['2–3 adults, short trip', 'Sedan', 'Comfortable for drives of a few hours.'],
+          ['Elderly parents, long trip', 'Innova Crysta', 'Roomy seats, easy legroom, space for a walker or wheelchair.'],
+          ['Family of 5–7 with kids', 'SUV or Innova Crysta', 'A seat for everyone plus luggage.'],
+          ['Two families, 8–12 people', '[Tempo Traveller](/tempo-traveller-rental-bangalore)', 'One vehicle, more legroom per person than two cars.'],
+        ],
+      } },
+      { h2: 'Timing the drive', list: [
+        'Leave early enough to beat city traffic (6–7 AM), but not so early that elders skip sleep.',
+        'Keep driving days to 5–6 hours for elders; split longer trips over two days.',
+        'Cross ghat roads and forest stretches in daylight; see [Bandipur night traffic ban timings](/guides/bandipur-night-traffic-ban-timings).',
+        'For a round trip, plan to be home before late evening; the driver’s duty hours are 6 AM to 10 PM, and later drops add one more day of driver allowance.',
+      ] },
+      { h2: 'On the road', list: [
+        'Ask the driver to stop every 2 hours at a clean highway restaurant or food court for the washroom and a short walk.',
+        'Keep medicines, water, a light snack and a shawl in the car, not in the boot.',
+        'Children and elders who get car sick do better in the front or middle row, with a window slightly open and a light meal before the drive.',
+        'Ask the driver to take ghat roads slowly; there is no hurry.',
+      ] },
+      { h2: 'Temple visits with elders', list: [
+        'Many large temples have separate queues, darshan slots or wheelchair help for elderly and differently-abled visitors; check the temple’s own website before you go.',
+        'Some temples have long walks or steps from the parking to the shrine; ask at the counter for the shortest way in.',
+        'Carry a small folding stool or a light wheelchair for long queues if your parent tires easily.',
+        'Popular temple trips: [Tirupati](/bangalore-to-tirupati-cab), [Dharmasthala](/bangalore-to-dharmasthala-cab), [Melukote](/bangalore-to-melukote-cab) and the [temple trips guide](/guides/temple-trips-from-bangalore).',
+      ] },
+      { h2: 'Trips with small children', list: [
+        'Bring your own child seat or booster, and tell us so the car has room for it.',
+        'Pack a bag with snacks, wipes, a change of clothes and something to keep them busy.',
+        'Short first trips work best: [Mysore in a day](/guides/bangalore-to-mysore-day-trip), [Nandi Hills](/bangalore-to-nandi-hills-cab) or [places within 150 km](/guides/places-near-bangalore-within-150-km).',
+      ] },
+      { h2: 'Round trip fares', rt: { slug: 'mysuru', days: [1, 2] }, p: ['For groups of 8–12, see the [Tempo Traveller to Mysore](/tempo-traveller-bangalore-to-mysuru). All fares include driver allowance; tolls and parking are paid at actuals.'] },
+    ],
+  },
 };

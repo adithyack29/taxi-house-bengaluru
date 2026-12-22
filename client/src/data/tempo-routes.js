@@ -114,6 +114,79 @@ export const TEMPO_ROUTES = [
     plan: 'Kochi is a full day’s drive, so plan at least three days: Fort Kochi, the Chinese fishing nets and Mattancherry on one day, Marine Drive and shopping on another. Four days lets you add an Alleppey houseboat day or the drive up to Munnar.',
     tips: ['Break the drive with a meal stop in Salem or Coimbatore.', 'Fort Kochi’s lanes are narrow; the Tempo drops you near the beach road and parks.', 'Kerala and Tamil Nadu permits are needed for a Karnataka-registered vehicle, paid at actuals.'],
   },
+  // ---- Added 2026-12-22 evening (daily SEO run for 22 Dec). Distances from destinations.json (OSRM).
+  {
+    slug: 'nandi-hills', days: [1],
+    who: 'Sunrise trips for friends, college groups and office outings',
+    plan: 'Nandi Hills is the classic early-morning group outing: leave Bangalore around 4:30 AM, reach the top for sunrise, walk the old fort paths and Tipu’s Drop, and have breakfast on the way down. Add the Bhoga Nandeeshwara temple at the foot of the hill before driving back by late morning.',
+    tips: ['On weekends cars queue at the gate before sunrise; arrive early or go on a weekday.', 'The road up has hairpin bends; elders who get motion sick should sit in front.', 'It is cool and windy at the top before sunrise, even in summer; carry a light jacket.'],
+  },
+  {
+    slug: 'hogenakkal', days: [1, 2],
+    who: 'Day trips for families, friends and college groups',
+    plan: 'Hogenakkal is a day trip on the Kaveri at the Tamil Nadu border, via Hosur and Dharmapuri. Groups spend the late morning on coracle rides through the gorge and the falls, have a riverside fish lunch, and drive back by evening. A night lets you see the falls in the early morning, before the crowds.',
+    tips: ['Coracle rides are stopped when the Kaveri is in flood, usually in the monsoon; check before you go.', 'Wear clothes that can get wet and carry a change.', 'A Tamil Nadu permit is needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'puttaparthi', days: [1, 2],
+    who: 'Devotee groups, families and bhajan mandalis',
+    plan: 'Puttaparthi is about three hours away via the Hyderabad highway and Penukonda. Groups usually reach Prasanthi Nilayam for the morning or evening programme, visit the Samadhi, the Chaitanya Jyothi museum and the Hill View Stadium area, and stay overnight in the ashram or a lodge in town.',
+    tips: ['Ashram timings and dress rules are set by Prasanthi Nilayam; check them before you travel.', 'Book ashram or lodge rooms ahead around festival dates.', 'An Andhra Pradesh entry permit is needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'tiruvannamalai', days: [1, 2],
+    who: 'Pilgrim groups, families and spiritual retreats',
+    plan: 'Tiruvannamalai is about four hours via Krishnagiri. Groups visit the Arunachaleswarar temple and Ramana Maharshi’s ashram, and many walk the 14 km Girivalam path round Arunachala hill. Staying overnight lets you do the walk in the cool of the evening or early morning.',
+    tips: ['Full-moon (pournami) nights bring very large crowds for Girivalam; expect traffic and slow parking.', 'The Girivalam path is walked barefoot by many; carry water and plan rest stops for elders.', 'A Tamil Nadu permit is needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'coimbatore', days: [2, 3],
+    who: 'Groups visiting Isha Yoga Center and the Adiyogi statue, families and business groups',
+    plan: 'Most groups go to Coimbatore for Isha Yoga Center and the Adiyogi statue at the foot of the Velliangiri hills, about an hour west of the city. Drive down via Hosur, Krishnagiri, Salem and Erode, visit Isha in the afternoon and stay for the evening at Adiyogi, then see Marudhamalai temple the next day. A third day adds the drive up to Ooty or Coonoor.',
+    tips: ['Check Isha’s current visiting hours and any event days before you go; large events bring heavy traffic.', 'Break the drive at Salem for a meal.', 'A Tamil Nadu permit is needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'velankanni', days: [2, 3],
+    who: 'Church groups, parish pilgrimages and families',
+    plan: 'Velankanni is a long drive to the Coromandel coast, so groups usually leave before dawn, reach the Basilica of Our Lady of Good Health by evening and attend Mass the next morning. A third day adds Nagore and the Brihadeeswara temple in Thanjavur on the way back.',
+    tips: ['The annual feast, from late August to 8 September, draws huge crowds; book rooms months ahead.', 'Leave Bangalore by 4–5 AM to reach before dark.', 'A Tamil Nadu permit is needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'udupi', days: [2, 3],
+    who: 'Temple trips, family holidays on the coast and college groups',
+    plan: 'Udupi combines the Sri Krishna Matha with the beach. Groups drive down via Hassan and the ghat to the coast, visit the Matha and have the Matha meal, and spend the evening at Malpe beach. A third day adds the boat to St Mary’s Island from Malpe, or Kollur Mookambika.',
+    tips: ['St Mary’s Island boats do not run in the monsoon, roughly June to September.', 'The ghat road to the coast can be slow or restricted in heavy rain; we check the route before you leave.', 'Udupi is inside Karnataka, so no interstate permit is needed.'],
+  },
+  {
+    slug: 'murudeshwar', days: [2, 3],
+    who: 'Friends’ trips, families and college groups heading to the coast',
+    plan: 'Murudeshwar is a temple town on the sea with one of the tallest Shiva statues in the world and a tall temple gopura with a viewing lift. Groups usually drive via Shivamogga, often stopping at Jog Falls on the way, and spend a day at the temple and the beach. A third day adds Gokarna, about two hours north, or a boat trip to Netrani island in season.',
+    tips: ['Jog Falls is at its fullest in and just after the monsoon, July to October.', 'Netrani island trips run in the dry season, roughly October to May.', 'Murudeshwar is inside Karnataka, so no interstate permit is needed.'],
+  },
+  {
+    slug: 'belur', days: [1, 2],
+    who: 'Heritage trips for families, schools and photography groups',
+    plan: 'Belur and Halebidu are the great Hoysala temples, now on the UNESCO World Heritage list. Groups drive via Hassan, see the Chennakeshava temple at Belur and the Hoysaleswara temple at Halebidu, about 16 km apart, and stop at Shravanabelagola on the way back. With a night, add Chikmagalur or Sakleshpur.',
+    tips: ['Hire a guide at the temple to read the carvings; it is worth it for groups.', 'Shravanabelagola’s Gommateshwara statue is reached by several hundred rock-cut steps, climbed barefoot.', 'Belur is inside Karnataka, so no interstate permit is needed.'],
+  },
+  {
+    slug: 'srisailam', days: [2, 3],
+    who: 'Pilgrim families and temple groups',
+    plan: 'Srisailam is a long drive into the Nallamala forest in Andhra Pradesh, to the Mallikarjuna jyotirlinga and Bhramaramba temples. Groups usually arrive by evening, have darshan the next morning, and on a third day visit Pathala Ganga or the Srisailam dam viewpoint.',
+    tips: ['The last stretch runs through a tiger reserve with restrictions on night driving; plan to arrive in daylight.', 'Darshan queues are long on Mondays, festival days and in Karthika masam.', 'An Andhra Pradesh entry permit is needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'thekkady', days: [3, 4],
+    who: 'Family holidays and nature trips for friends’ groups',
+    plan: 'Thekkady sits on the edge of Periyar Tiger Reserve, reached via Salem, Dindigul or Madurai, Theni and Kumily. Plan three days: one to drive in, a day for the Periyar lake boat ride, a spice plantation tour and a nature walk, and a day to drive back. Four days lets you add Munnar, about three hours away.',
+    tips: ['Book the Periyar boat ride early in the day; tickets sell out in season.', 'Finish the ghat climb to Kumily before dark.', 'Tamil Nadu and Kerala permits are needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'alleppey', days: [3, 4],
+    who: 'Family holidays, honeymoon groups and friends’ trips to the backwaters',
+    plan: 'Alleppey (Alappuzha) is the houseboat capital of Kerala and one of the longest group trips from Bangalore. Drive down via Salem, Coimbatore and Palakkad on day one, board a houseboat around midday on day two for a night on the backwaters, and drive back on day three or four. Many groups pair it with Kochi or Munnar.',
+    tips: ['Book the houseboat directly or through your stay, and check its check-in and check-out times.', 'The Tempo parks at the houseboat jetty overnight; carry an overnight bag on board.', 'Tamil Nadu and Kerala permits are needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
 ];
 
 export const TEMPO_ROUTE_SLUGS = new Set(TEMPO_ROUTES.map((r) => r.slug));
