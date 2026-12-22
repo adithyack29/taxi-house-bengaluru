@@ -83,6 +83,37 @@ export const TEMPO_ROUTES = [
     plan: 'Gokarna is a full day’s drive to the coast, so most groups do three days: arrive in the evening, spend a day on the beaches (Kudle, Om and Half Moon), and visit the Mahabaleshwar temple before leaving. A fourth day adds Murudeshwar or Yana on the way back.',
     tips: ['The beaches are linked by walking trails and boats; the Tempo drops you at the beach road and parking.', 'Some beach-side stays are down narrow lanes — confirm vehicle access with your stay.', 'October to March is the best season; the coast gets very heavy rain in the monsoon.'],
   },
+  // ---- Added 2026-12-22 (daily SEO run for 21 Dec). Distances from destinations.json (OSRM).
+  {
+    slug: 'sakleshpur', days: [2, 3],
+    who: 'Friends’ weekends, offsites and families looking for a quiet hill break',
+    plan: 'Sakleshpur is an easy group weekend: drive in via Hassan, stay on a coffee or spice estate, and spend a day on Manjarabad Fort, Bisle viewpoint and a short estate walk. A third day adds Belur and Halebidu on the way home.',
+    tips: ['Many estate stays are reached by steep, narrow roads; confirm with your stay that a 12-seater can reach it, or plan a short transfer.', 'In the monsoon, the ghat roads beyond Sakleshpur get heavy rain and mist; drive them in daylight.', 'The Bisle viewpoint road is narrow; the driver may park lower down.'],
+  },
+  {
+    slug: 'yercaud', days: [1, 2],
+    who: 'Family outings, college groups and short office trips',
+    plan: 'Yercaud is one of the closest hill stations to Bangalore, via Hosur, Krishnagiri and Salem, then up a ghat road from Salem. Groups can do a long day trip, but a night lets you see the lake, Lady’s Seat, Pagoda Point and the coffee estates without rushing.',
+    tips: ['The ghat from Salem to Yercaud has many hairpin bends; elders who get motion sick should sit in the front rows.', 'Weekends and the May summer festival are busy; book stays early.', 'A Tamil Nadu permit is needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'kabini', days: [2, 3],
+    who: 'Wildlife groups, photography trips and family weekends',
+    plan: 'Groups go to Kabini for the river and the jungle safaris on the edge of Nagarhole. Drive in via Mysuru and HD Kote, check in by lunch, and take the evening and next morning safaris. A third day gives one more safari and a slow afternoon by the river.',
+    tips: ['Safaris are in forest department or lodge vehicles, not in the Tempo Traveller; book them with your stay.', 'The last stretch is through forest roads; reach before dark.', 'Pets are not allowed on safaris or inside the national park.'],
+  },
+  {
+    slug: 'madurai', days: [2, 3],
+    who: 'Pilgrim families and temple groups',
+    plan: 'Madurai is a long drive through Hosur, Krishnagiri, Salem and Dindigul. Groups usually arrive by evening, visit the Meenakshi Amman temple early the next morning, then the Thirumalai Nayakkar Mahal and Alagar Kovil. A third day adds Rameswaram or Kodaikanal.',
+    tips: ['Leave Bangalore by 5 AM to reach Madurai before dark.', 'The Meenakshi temple has a dress code and does not allow phones inside; check current rules before you go.', 'A Tamil Nadu permit is needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'kochi', days: [3, 4],
+    who: 'Family holidays, friends’ trips and groups combining Kochi with Alleppey or Munnar',
+    plan: 'Kochi is a full day’s drive, so plan at least three days: Fort Kochi, the Chinese fishing nets and Mattancherry on one day, Marine Drive and shopping on another. Four days lets you add an Alleppey houseboat day or the drive up to Munnar.',
+    tips: ['Break the drive with a meal stop in Salem or Coimbatore.', 'Fort Kochi’s lanes are narrow; the Tempo drops you near the beach road and parks.', 'Kerala and Tamil Nadu permits are needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
 ];
 
 export const TEMPO_ROUTE_SLUGS = new Set(TEMPO_ROUTES.map((r) => r.slug));

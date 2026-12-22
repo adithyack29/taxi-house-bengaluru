@@ -391,6 +391,91 @@ export const AIRPORT_AREAS = [
     pickups: ['Bidadi town', 'Bidadi industrial area', 'Wonderla side', 'Resorts on Mysuru Road'],
     note: 'Bidadi is on the Mysuru road west of the city, and the airport is about 65 km away on the other side of Bengaluru. NICE Road keeps you out of the city centre; leave 3 hours or more before a morning flight.',
   },
+  // ---- Added 2026-12-22 (daily SEO run for 21 Dec). Distances from areas.json (OSRM), spot-checked against OSRM.
+  {
+    slug: 'sarjapur', off: [65, 80], peak: [100, 145],
+    via: 'Sarjapur to Varthur and Whitefield, then Hoskote and the Budigere road to Devanahalli. At quiet hours Sarjapur Road and the Outer Ring Road are the alternative.',
+    pickups: ['Sarjapura town', 'Sarjapur–Attibele Road', 'Gated townships around Sarjapur', 'Dommasandra side'],
+    note: 'Sarjapur town is a few minutes from our office in Yadavanahalli, so a car reaches you quickly at any hour, including 3–4 AM for early flights. The airport is about 53 km away; the eastern route through Hoskote keeps you out of city traffic.',
+  },
+  {
+    slug: 'hennagara', off: [75, 90], peak: [120, 170],
+    via: 'Through Jigani or Chandapura to Hosur Road, the Electronic City elevated tollway and Silk Board, then the Outer Ring Road. At night some drivers take NICE Road round the west instead.',
+    pickups: ['Hennagara Gate', 'Jigani link road', 'Chandapura side', 'Industrial units around Jigani and Hennagara'],
+    note: 'Hennagara is near our office side of the city, so pickups are quick. The airport is over 60 km away on the far side of Bengaluru, which makes this one of the longest airport runs; for a morning flight, leave at least 3 hours before departure.',
+  },
+  {
+    slug: 'silk-board', off: [55, 70], peak: [100, 140],
+    via: 'The Outer Ring Road east and north through Agara, Bellandur, Marathahalli and KR Puram to Hennur or Hebbal, or through Koramangala and the Intermediate Ring Road.',
+    pickups: ['Central Silk Board junction', 'Madiwala', 'BTM 1st Stage', 'Bus stops at Silk Board'],
+    note: 'Silk Board is the city’s best-known traffic junction, where Hosur Road meets the Outer Ring Road. Many travellers from Electronic City and Hosur get picked up here. Off-peak the airport is about an hour away; at office hours allow well over two.',
+  },
+  {
+    slug: 'basavanagudi', off: [50, 60], peak: [85, 120],
+    via: 'Through the city centre via Lalbagh or KR Road and Corporation Circle to Bellary Road, then north through Hebbal.',
+    pickups: ['Bull Temple Road', 'Gandhi Bazaar', 'DVG Road', 'Ramakrishna Ashram', 'Lalbagh West Gate'],
+    note: 'Basavanagudi is in old south Bengaluru, so the airport run crosses the whole city centre. Late at night the drive is quick; for evening flights on weekdays, leave early because Bellary Road and Hebbal back up from 5 PM.',
+  },
+  {
+    slug: 'vasanth-nagar', off: [35, 45], peak: [60, 95],
+    via: 'Past the Palace Grounds to Mekhri Circle, then Bellary Road (NH 44) north through Hebbal.',
+    pickups: ['Palace Grounds gates', 'Millers Road', 'Cunningham Road', 'Bangalore Palace', 'Hotels around Vasanth Nagar'],
+    note: 'Vasanth Nagar is next to the Palace Grounds, where many weddings and events are held, and only a few minutes from Bellary Road. It is one of the most direct airport runs from central Bengaluru.',
+  },
+  {
+    slug: 'shivajinagar', off: [40, 50], peak: [65, 100],
+    via: 'Cunningham Road to Mekhri Circle and Bellary Road, then north through Hebbal to the airport road (NH 44).',
+    pickups: ['Shivajinagar bus station', 'Commercial Street', 'Infantry Road', 'Bengaluru Cantonment railway station', 'Russell Market'],
+    note: 'Shivajinagar is a common pickup for travellers coming off trains at Bengaluru Cantonment and for shoppers around Commercial Street. Narrow streets near Russell Market slow the first few minutes; the rest is a straight run up Bellary Road.',
+  },
+  {
+    slug: 'richmond-town', off: [40, 55], peak: [70, 105],
+    via: 'Richmond Road and Cubbon Road to Cunningham Road and Mekhri Circle, then Bellary Road through Hebbal.',
+    pickups: ['Richmond Circle', 'Richmond Road', 'Langford Town', 'Johnson Market', 'Hotels on Residency Road'],
+    note: 'Richmond Town is just south of MG Road, with many hotels and serviced apartments. The airport route is the same as from MG Road; the evening rush around Richmond Circle and Mekhri Circle is the main variable.',
+  },
+  {
+    slug: 'cv-raman-nagar', off: [45, 55], peak: [75, 115],
+    via: 'Old Madras Road to KR Puram, then the Outer Ring Road to Hennur and the Bagalur road; or east through Hoskote and Budigere at quiet hours.',
+    pickups: ['CV Raman Nagar Main Road', 'Bagmane Tech Park', 'DRDO township', 'Kaggadasapura', 'Old Madras Road'],
+    note: 'CV Raman Nagar is on the east side near Old Madras Road, so the airport is reached without going through Hebbal. Office traffic around Bagmane Tech Park and KR Puram is heaviest on weekday mornings and evenings.',
+  },
+  {
+    slug: 'old-airport-road', off: [45, 55], peak: [75, 115],
+    via: 'Old Airport Road east to Marathahalli and the Outer Ring Road north through KR Puram to Hennur, or Domlur and the Intermediate Ring Road to Hebbal.',
+    pickups: ['HAL Airport gate', 'Manipal Hospital', 'Murugeshpalya', 'Kodihalli', 'Hotels on Old Airport Road'],
+    note: 'Old Airport Road runs past the old HAL airport, which is no longer used for passenger flights: all flights now go from Kempegowda International Airport at Devanahalli, about 38 km away. Hotels and hospitals along the road make this a common pickup.',
+  },
+  {
+    slug: 'doddaballapur', off: [40, 50], peak: [45, 65],
+    via: 'The Doddaballapur–Devanahalli road east to the airport road (NH 44), without entering Bengaluru.',
+    pickups: ['Doddaballapur bus stand', 'Doddaballapur Railway Station', 'Doddaballapur industrial area', 'Ghati Subramanya road'],
+    note: 'Doddaballapur is north of Bengaluru and closer to the airport than most of the city. The road across to Devanahalli has little traffic, so the drive takes about 40–50 minutes at most hours.',
+  },
+  {
+    slug: 'nelamangala', off: [55, 70], peak: [70, 100],
+    via: 'Across the north through Doddaballapur to Devanahalli, staying out of the city; or Tumakuru Road (NH 48) into Bengaluru and the Outer Ring Road to Hebbal.',
+    pickups: ['Nelamangala town', 'Nelamangala toll plaza side', 'Tumakuru Road (NH 48)', 'Industrial areas around Nelamangala'],
+    note: 'Nelamangala is on the Tumakuru highway north-west of Bengaluru, about 50 km from the airport. The northern route through Doddaballapur avoids city traffic; your driver picks the faster road on the day.',
+  },
+  {
+    slug: 'peenya', off: [40, 55], peak: [70, 105],
+    via: 'Tumakuru Road to the Outer Ring Road at Goraguntepalya, then east through Yeshwanthpur to Hebbal and the airport road; or through Jalahalli to Yelahanka.',
+    pickups: ['Peenya Industrial Area', 'Peenya 2nd Stage', 'Peenya Metro', 'Jalahalli Cross', 'Tumakuru Road'],
+    note: 'Peenya is Bengaluru’s big industrial area on the Tumakuru Road side, and many business visitors start from here. Goraguntepalya and the Hebbal end of the Ring Road are the slow points at peak hours.',
+  },
+  {
+    slug: 'nagarbhavi', off: [50, 65], peak: [90, 130],
+    via: 'The Outer Ring Road north through Nagarbhavi and Goraguntepalya to Yeshwanthpur and Hebbal, then the airport road (NH 44).',
+    pickups: ['Nagarbhavi 1st to 10th Stage', 'Nagarbhavi Circle', 'Bangalore University side', 'Chandra Layout'],
+    note: 'Nagarbhavi is in the west, on the Outer Ring Road. The Ring Road takes you round to Hebbal without going through the city centre, but it is slow at office hours, so give yourself extra time for evening flights.',
+  },
+  {
+    slug: 'vidyaranyapura', off: [35, 45], peak: [45, 70],
+    via: 'Through Doddabettahalli to Yelahanka, or to the airport road (NH 44) at Kodigehalli, then north to the airport.',
+    pickups: ['Vidyaranyapura Main Road', 'Doddabettahalli', 'MS Palya', 'BEL Road side', 'Thindlu'],
+    note: 'Vidyaranyapura is in north Bengaluru, close to Yelahanka, so the airport run skips the city entirely. It is usually 35–45 minutes and rarely more than an hour, even at peak.',
+  },
 ];
 
 export const AIRPORT_AREA_SLUGS = new Set(AIRPORT_AREAS.map((a) => a.slug));
