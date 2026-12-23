@@ -187,6 +187,103 @@ export const TEMPO_ROUTES = [
     plan: 'Alleppey (Alappuzha) is the houseboat capital of Kerala and one of the longest group trips from Bangalore. Drive down via Salem, Coimbatore and Palakkad on day one, board a houseboat around midday on day two for a night on the backwaters, and drive back on day three or four. Many groups pair it with Kochi or Munnar.',
     tips: ['Book the houseboat directly or through your stay, and check its check-in and check-out times.', 'The Tempo parks at the houseboat jetty overnight; carry an overnight bag on board.', 'Tamil Nadu and Kerala permits are needed for a Karnataka-registered vehicle, paid at actuals.'],
   },
+  // ---- Added 2026-12-23 (daily SEO run for 23 Dec). Distances from destinations.json (OSRM).
+  {
+    slug: 'lepakshi', days: [1],
+    who: 'Day trips for families, heritage groups and photography clubs',
+    plan: 'Lepakshi is an easy day trip up the Hyderabad highway. Groups see the Veerabhadra temple with its hanging pillar and painted ceilings, and the giant monolithic Nandi a short walk away, then have lunch on the highway and drive back by evening.',
+    tips: ['Go in the morning; the temple courtyard gets hot by midday.', 'A guide at the temple helps groups find the hanging pillar and the unfinished wedding hall.', 'An Andhra Pradesh entry permit is needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'horsley-hills', days: [1, 2],
+    who: 'Weekend breaks for families, friends and college groups',
+    plan: 'Horsley Hills is a small hill resort in Andhra Pradesh, about three hours from Bangalore via Chikkaballapur and Madanapalle. Groups spend the day at the viewpoints and the old eucalyptus groves, and many stay the night for the sunset and the cool morning.',
+    tips: ['The last stretch is a ghat road; reach the top before dark.', 'Stays at the top are few; book ahead for weekends.', 'An Andhra Pradesh entry permit is needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'yelagiri', days: [1, 2],
+    who: 'Family outings, college groups and office day trips',
+    plan: 'Yelagiri is a small hill station in Tamil Nadu reached through Krishnagiri and Vaniyambadi, then up a ghat road with fourteen hairpin bends. Groups go boating on Punganur Lake, walk in the park, and the more active climb Swamimalai Hill. With a night, add the Jalagamparai falls in season.',
+    tips: ['Jalagamparai falls has water mainly after the monsoon; it can be dry in summer.', 'The ghat has tight bends; elders who get motion sick should sit in front.', 'A Tamil Nadu permit is needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'shivanasamudra', days: [1],
+    who: 'Day trips for families and friends, especially in the monsoon',
+    plan: 'Shivanasamudra is where the Kaveri drops over the Gaganachukki and Bharachukki falls, about two and a half hours from Bangalore. Groups visit both falls, then often add Talakadu’s temples in the sand or the Somanathapura Hoysala temple before driving back.',
+    tips: ['The falls are at their fullest from July to October; in summer the flow can be thin.', 'Viewpoints can be closed for safety when the river is very high.', 'Shivanasamudra is inside Karnataka, so no interstate permit is needed.'],
+  },
+  {
+    slug: 'bandipur', days: [2, 3],
+    who: 'Wildlife groups, school trips and family weekends',
+    plan: 'Bandipur Tiger Reserve is on the Mysuru–Ooty road. Groups drive in via Mysuru and Gundlupet, check in by lunch, and take the evening safari run by the forest department, then the morning one the next day. A third day can add Gopalaswamy Betta or carry on to Ooty.',
+    tips: ['Safaris are in forest department vehicles, booked at the reception centre or online; the Tempo Traveller cannot enter the safari zone.', 'The forest road is closed to traffic from 9 PM to 6 AM; plan to arrive in daylight.', 'Pets are not allowed on safaris or inside the reserve.'],
+  },
+  {
+    slug: 'mm-hills', days: [1, 2],
+    who: 'Pilgrim families and devotee groups',
+    plan: 'Male Mahadeshwara Hills is a temple town in the forested hills of Chamarajanagar district. Groups drive via Kollegal and up the ghat, have darshan at the Male Mahadeshwara temple, and either drive back the same night or stay over for the morning puja.',
+    tips: ['Amavasya and festival days, including Shivaratri, bring very large crowds; expect long queues and slow parking.', 'The ghat road runs through forest; drive it in daylight where you can.', 'MM Hills is inside Karnataka, so no interstate permit is needed.'],
+  },
+  {
+    slug: 'melukote', days: [1],
+    who: 'Temple day trips for families and devotee groups',
+    plan: 'Melukote is a quiet temple town about three hours away, via Mandya or the Mysuru expressway. Groups visit the Cheluvanarayana Swamy temple, climb to the Yoga Narasimha temple on the hill, see the Kalyani temple tank, and often stop at Srirangapatna on the way back.',
+    tips: ['The steps up to Yoga Narasimha are steep; elders can wait at the Cheluvanarayana temple below.', 'Festival days, such as Vairamudi, bring large crowds; check the date before you plan.', 'Melukote is inside Karnataka, so no interstate permit is needed.'],
+  },
+  {
+    slug: 'shravanabelagola', days: [1],
+    who: 'Jain pilgrimage groups, families and heritage trips',
+    plan: 'Shravanabelagola is about three hours from Bangalore via the Hassan highway. Groups climb Vindhyagiri to the giant Gommateshwara statue, visit the basadis on Chandragiri hill opposite, and are back in Bangalore by evening. Add Belur and Halebidu for a two-day trip.',
+    tips: ['The climb to Gommateshwara is several hundred rock-cut steps, done barefoot; go early before the rock heats up.', 'Dolis (carried chairs) are usually available at the foot of the hill for elders.', 'Shravanabelagola is inside Karnataka, so no interstate permit is needed.'],
+  },
+  {
+    slug: 'vellore', days: [1, 2],
+    who: 'Temple groups, families, and families travelling to hospital appointments',
+    plan: 'Vellore is about three hours away via Hosur and Krishnagiri. Groups visit the Sripuram golden temple and Vellore Fort with the Jalakandeswarar temple inside it. Many families also travel to Vellore for hospital appointments; the vehicle can wait or come back for you.',
+    tips: ['Sripuram has a dress code and a long walkway; check its rules and timings before you go.', 'For hospital visits, tell us the appointment time so we plan the drive and the waiting.', 'A Tamil Nadu permit is needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'kanchipuram', days: [2, 3],
+    who: 'Temple groups, families and saree-shopping trips',
+    plan: 'Kanchipuram is the city of a thousand temples. Groups spend a day on the Kamakshi Amman, Ekambareswarar, Kailasanathar and Varadharaja Perumal temples, and the next morning in the silk saree shops. A third day adds Mahabalipuram on the coast.',
+    tips: ['Temples close for a few hours in the afternoon; plan visits for the morning and evening.', 'Buy silk from shops that show the silk mark; ask before you visit a weaving unit.', 'A Tamil Nadu permit is needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'mahabalipuram', days: [2, 3],
+    who: 'Heritage trips, school groups and beach weekends',
+    plan: 'Mahabalipuram (Mamallapuram) has the Shore Temple, the Pancha Rathas and Arjuna’s Penance, all part of a UNESCO World Heritage site. Groups see the monuments over a day, spend an evening on the beach, and on a three-day trip add Kanchipuram or carry on to Pondicherry.',
+    tips: ['Monuments are spread out but close together; the Tempo moves you between them and parks at each site.', 'Go to the Shore Temple early morning or late afternoon to avoid the heat.', 'A Tamil Nadu permit is needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'guruvayur', days: [2, 3],
+    who: 'Pilgrim families, wedding parties and devotee groups',
+    plan: 'Guruvayur, in Kerala, is the town of the Sri Krishna temple. Groups drive via Salem, Coimbatore and Palakkad, have darshan early the next morning, and visit Punnathur Kotta, where the temple elephants are kept. A third day adds Thrissur’s Vadakkunnathan temple.',
+    tips: ['The temple has a strict dress code: men wear a mundu without a shirt and women a saree or traditional dress. Only Hindus are allowed inside.', 'Weekends and auspicious wedding days are very crowded.', 'Tamil Nadu and Kerala permits are needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'badami', days: [2, 3],
+    who: 'Heritage trips, school and college groups and photography clubs',
+    plan: 'Badami is the base for the Chalukya temples of north Karnataka: the Badami cave temples, Aihole and the UNESCO-listed Pattadakal, all within an hour of each other. It is a long drive, so plan three days: one to drive up, one for the three sites, one to drive back.',
+    tips: ['Visit the cave temples early; there are many steps and it gets hot by noon.', 'October to February is the most comfortable season.', 'Badami is inside Karnataka, so no interstate permit is needed.'],
+  },
+  {
+    slug: 'thanjavur', days: [2, 3],
+    who: 'Temple groups, heritage trips and families',
+    plan: 'Thanjavur is home to the Brihadeeswara temple, the great Chola temple on the UNESCO World Heritage list. Groups drive via Krishnagiri and Salem or Trichy, see the temple in the evening light and the Thanjavur palace the next morning. A third day adds Srirangam and the Rock Fort temple in Trichy.',
+    tips: ['The Brihadeeswara temple is best seen early morning or around sunset.', 'Break the drive at Salem for a meal.', 'A Tamil Nadu permit is needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'rameswaram', days: [3, 4],
+    who: 'Pilgrim families and temple groups',
+    plan: 'Rameswaram is one of the longest pilgrim drives from Bangalore, via Madurai and the Pamban bridge onto the island. Groups have darshan at the Ramanathaswamy temple with the bath at its theerthams, visit Dhanushkodi at the tip of the island, and usually add Madurai’s Meenakshi temple on the way.',
+    tips: ['Plan at least three days; the drive each way takes most of a day.', 'Carry a change of clothes for the theertham bath inside the temple.', 'A Tamil Nadu permit is needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'kanyakumari', days: [4, 5],
+    who: 'Family holidays and pilgrim groups going to India’s southern tip',
+    plan: 'Kanyakumari is the longest regular trip from Bangalore, so plan four or five days. Groups watch the sunrise over the sea, take the ferry to the Vivekananda Rock Memorial and the Thiruvalluvar statue, visit the Kumari Amman temple, and often add Madurai, Rameswaram or Trivandrum on the way.',
+    tips: ['Ferries to the rock memorial can stop in rough seas; plan a spare morning.', 'Book a stay with a sea view early for sunrise; the town is busy in season.', 'A Tamil Nadu permit is needed for a Karnataka-registered vehicle (and Kerala too if you go via Trivandrum), paid at actuals.'],
+  },
 ];
 
 export const TEMPO_ROUTE_SLUGS = new Set(TEMPO_ROUTES.map((r) => r.slug));
