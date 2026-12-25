@@ -284,6 +284,91 @@ export const TEMPO_ROUTES = [
     plan: 'Kanyakumari is the longest regular trip from Bangalore, so plan four or five days. Groups watch the sunrise over the sea, take the ferry to the Vivekananda Rock Memorial and the Thiruvalluvar statue, visit the Kumari Amman temple, and often add Madurai, Rameswaram or Trivandrum on the way.',
     tips: ['Ferries to the rock memorial can stop in rough seas; plan a spare morning.', 'Book a stay with a sea view early for sunrise; the town is busy in season.', 'A Tamil Nadu permit is needed for a Karnataka-registered vehicle (and Kerala too if you go via Trivandrum), paid at actuals.'],
   },
+  // ---- Added 2026-12-25 (daily SEO run for 25 Dec). Distances from destinations.json (OSRM).
+  {
+    slug: 'ramanagara', days: [1],
+    who: 'Half-day and day outings for college groups, trekking clubs and families',
+    plan: 'Ramanagara is about an hour from Bangalore on the Mysuru road. Groups climb Ramadevara Betta for the view over the granite hills, visit the hilltop temple, and many stop at the Janapada Loka folk museum on the way back. Rock-climbing groups head to the crags with their own instructors.',
+    tips: ['Start early; the granite heats up quickly by late morning.', 'Ramadevara Betta is a protected vulture habitat; stay on the marked path.', 'Ramanagara is inside Karnataka, so no interstate permit is needed.'],
+  },
+  {
+    slug: 'chikkaballapur', days: [1],
+    who: 'Day trips to the Adiyogi statue for families, office groups and devotees',
+    plan: 'Chikkaballapur is about an hour north on the Hyderabad highway. Most groups come for Isha’s Adiyogi statue and the evening programme there, and combine it with sunrise at Nandi Hills or the Bhoga Nandeeshwara temple at the foot of the hill.',
+    tips: ['Check the current visiting hours and any event days at the Adiyogi centre before you go; weekends are busy.', 'For sunrise at Nandi Hills plus Adiyogi in one day, leave Bangalore around 4:30 AM.', 'Chikkaballapur is inside Karnataka, so no interstate permit is needed.'],
+  },
+  {
+    slug: 'kolar', days: [1],
+    who: 'Temple day trips for families and devotee groups',
+    plan: 'Kolar is about two hours east of Bangalore. Groups visit the Kolaramma temple in town and the Antara Gange caves on the hill above it, and many add the Kotilingeshwara temple at Kammasandra, known for its giant linga, on the same day.',
+    tips: ['The Antara Gange climb is a steep walk on rock steps; wear shoes with grip.', 'Weekends and festival days are crowded at Kotilingeshwara.', 'Kolar is inside Karnataka, so no interstate permit is needed.'],
+  },
+  {
+    slug: 'br-hills', days: [2, 3],
+    who: 'Wildlife groups, family weekends and temple visits in the forest',
+    plan: 'BR Hills, inside the Biligiri Rangaswamy Temple Tiger Reserve, is about four hours away via Kollegal or Chamarajanagar. Groups visit the Biligiri Ranganatha temple on the hilltop, take the forest department safari in the evening and next morning, and stay near the reserve.',
+    tips: ['Safaris are in forest department or lodge vehicles; the Tempo Traveller cannot enter the safari zone.', 'The forest roads have restrictions after dark; reach before evening.', 'BR Hills is inside Karnataka, so no interstate permit is needed.'],
+  },
+  {
+    slug: 'chitradurga', days: [1, 2],
+    who: 'Heritage day trips for schools and families, and groups on the way to Hampi',
+    plan: 'Chitradurga is about three and a half hours north on the Pune highway (NH 48). Groups spend a morning on the seven-walled stone fort, with its gateways, temples and Onake Obavva’s hole in the wall, then the Chandravalli caves. Many make it the first stop on a Hampi trip.',
+    tips: ['The fort is large and rocky; go early and carry water.', 'Wear shoes with good grip for the boulder sections.', 'Chitradurga is inside Karnataka, so no interstate permit is needed.'],
+  },
+  {
+    slug: 'agumbe', days: [2, 3],
+    who: 'Nature groups, monsoon trips and college outings',
+    plan: 'Agumbe is a rainforest village in the Western Ghats, reached via Shivamogga and Thirthahalli. Groups watch the sunset from the Agumbe viewpoint, walk to waterfalls such as Barkana and Jogigundi, and in a three-day plan add Kundadri hill or Sringeri, about an hour away.',
+    tips: ['Agumbe gets some of the heaviest rain in India in the monsoon; carry rain gear and leech socks.', 'The Agumbe ghat has tight hairpin bends; drive it in daylight.', 'Agumbe is inside Karnataka, so no interstate permit is needed.'],
+  },
+  {
+    slug: 'kudremukh', days: [2, 3],
+    who: 'Trekking groups, college clubs and nature lovers',
+    plan: 'Kudremukh National Park is grassland and shola forest in the Western Ghats, via Chikmagalur and Kalasa. Most groups come for the Kudremukh peak trek, a full day on foot, and add Hanuman Gundi falls and the Kalasa temple on the other day.',
+    tips: ['The peak trek needs a forest department permit and a guide; book it before you plan the trip.', 'Treks can be closed in the monsoon or in fire season; check before you go.', 'Kudremukh is inside Karnataka, so no interstate permit is needed.'],
+  },
+  {
+    slug: 'mangaluru', days: [2, 3],
+    who: 'Family trips to the coast, temple visits and college groups',
+    plan: 'Mangalore is reached via Hassan and the Shiradi ghat. Groups visit the Kudroli Gokarnanatheshwara and Kadri Manjunatha temples, spend an evening at Panambur or Tannirbhavi beach, and on a three-day plan add Udupi or Dharmasthala.',
+    tips: ['The Shiradi ghat can be slow or restricted in heavy rain; we check the route before you leave.', 'Try the coastal lunch places; Mangalorean fish thalis are a highlight for groups.', 'Mangalore is inside Karnataka, so no interstate permit is needed.'],
+  },
+  {
+    slug: 'kannur', days: [2, 3],
+    who: 'Friends’ trips, families and groups who want to see Theyyam',
+    plan: 'Kannur, on the Malabar coast, is reached via Mysuru and Coorg or Wayanad. Groups visit St Angelo Fort, drive on the Muzhappilangad beach, and in the season (roughly November to May) watch a Theyyam performance at a village shrine.',
+    tips: ['Theyyam is held at village shrines on set nights; ask locally or check before you plan the trip.', 'The route crosses ghat and forest roads; leave Bangalore early.', 'A Kerala permit is needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'kozhikode', days: [2, 3],
+    who: 'Family holidays, food trips and groups combining the coast with Wayanad',
+    plan: 'Kozhikode (Calicut) is reached through Wayanad and down the Thamarassery ghat. Groups spend an evening on Kozhikode beach, shop and eat along SM Street, visit Kappad beach, and often combine the trip with a night in Wayanad on the way.',
+    tips: ['The Thamarassery ghat has nine hairpin bends and can be slow on weekends.', 'The Bandipur–Muthanga forest road on the way is closed from 9 PM to 6 AM.', 'A Kerala permit is needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'athirappilly', days: [3, 4],
+    who: 'Family holidays and nature trips to Kerala’s waterfalls',
+    plan: 'Athirappilly, Kerala’s largest waterfall, is a long drive via Salem, Coimbatore and Thrissur. Groups see Athirappilly and Vazhachal falls on one day, and on a longer trip take the forest road through Sholayar up to the tea estates of Valparai, or go on to Kochi.',
+    tips: ['The falls are fullest in and after the monsoon, July to October; viewpoints can close in heavy rain.', 'The forest road to Valparai has check posts with fixed hours; plan to cross in daylight.', 'Tamil Nadu and Kerala permits are needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'thiruvananthapuram', days: [4, 5],
+    who: 'Pilgrim families and holiday groups heading to Kerala’s capital and its beaches',
+    plan: 'Trivandrum is one of the longest trips from Bangalore, so plan four or five days. Groups visit the Sri Padmanabhaswamy temple, spend a day at Kovalam beach, see the Napier Museum, and often add Varkala or Kanyakumari, about two hours away.',
+    tips: ['The Padmanabhaswamy temple has a strict dress code (men in a mundu without a shirt, women in a saree or traditional dress) and only Hindus may enter.', 'Break the long drive with a night halt on the way, at Madurai or Kochi depending on the route.', 'Tamil Nadu and Kerala permits are needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
+  {
+    slug: 'vijayapura', days: [3, 4],
+    who: 'Heritage groups, schools and photography trips',
+    plan: 'Bijapur (Vijayapura) is a long drive north via Chitradurga and Hosapete. Groups spend a day on Gol Gumbaz and its whispering gallery, Ibrahim Rauza and the Bara Kaman, and on a four-day plan add Badami, Aihole and Pattadakal on the way back.',
+    tips: ['Visit Gol Gumbaz early, before the crowds, to hear the whispering gallery clearly.', 'October to February is the most comfortable season; summers are very hot.', 'Bijapur is inside Karnataka, so no interstate permit is needed.'],
+  },
+  {
+    slug: 'bidar', days: [4, 5],
+    who: 'Sikh pilgrim groups, heritage trips and families',
+    plan: 'Bidar is in Karnataka’s far north, one of the longest drives in the state. Groups visit Gurdwara Nanak Jhira Sahib, the Bidar Fort and the Mahmud Gawan madrasa, and many break the journey with a night on the way, at Hyderabad or Kalaburagi.',
+    tips: ['Plan a night halt each way; it is a full day’s drive and more.', 'The gurdwara asks visitors to cover their heads; scarves are usually available at the entrance.', 'The usual route goes through Andhra Pradesh and Telangana, so interstate permits are needed for a Karnataka-registered vehicle, paid at actuals.'],
+  },
 ];
 
 export const TEMPO_ROUTE_SLUGS = new Set(TEMPO_ROUTES.map((r) => r.slug));
