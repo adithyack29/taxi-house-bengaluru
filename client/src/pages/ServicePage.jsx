@@ -392,6 +392,7 @@ function content(slug, f) {
                 ['Driver / day', (c) => formatINR(c.driver_bata || 300)],
               ]} />
               <p className="muted area-copy">Sedans are the Swift Dzire and Toyota Etios; SUVs are the Ertiga, Kia Carens and Innova. For one-way drops the desk confirms the fare for your route on WhatsApp before you book.</p>
+              <p className="area-copy"><Link to="/sedan-taxi-rate-per-km-bangalore">Dzire and Etios per km rate</Link> · <Link to="/ertiga-taxi-rate-per-km-bangalore">Ertiga and 7 seater per km rate</Link> · <Link to="/innova-crysta-rental-bangalore">Innova Crysta</Link> · <Link to="/tempo-traveller-rental-bangalore">Tempo Traveller</Link></p>
             </Section>
             <Section id="km-how" eyebrow="How it adds up" title="How a per-km fare is worked out" alt>
               <Bullets items={[
@@ -426,9 +427,82 @@ function content(slug, f) {
         faq: [
           { q: 'What is the taxi rate per km in Bangalore for a sedan?', a: `${rateCell(rtOf('sedan')?.price_per_km)} for a Swift Dzire or Toyota Etios on an outstation round trip, plus ${formatINR(rtOf('sedan')?.driver_bata || 300)} driver allowance per day. Tolls, parking and permits are extra at actuals.` },
           { q: 'What is the Ertiga or Innova per km rate?', a: `SUVs (Ertiga, Kia Carens, Innova) start at ${rateCell(rtOf('suv')?.price_per_km)} on round trips and the Innova Crysta at ${rateCell(rtOf('crysta')?.price_per_km)}, each with a daily driver allowance.` },
+          { q: 'What is the 7 seater cab price per km?', a: `The Ertiga and Kia Carens (6 seats) and Innova (7 seats) start at ${rateCell(rtOf('suv')?.price_per_km)}, and the Innova Crysta at ${rateCell(rtOf('crysta')?.price_per_km)}, on round trips. The driver is included in every booking.` },
           { q: 'What is the Tempo Traveller rate per km?', a: `A 12-seater Tempo Traveller starts at ${rateCell(rtOf('tempo')?.price_per_km)} on round trips, with a daily driver allowance.` },
           { q: 'Is there a minimum distance?', a: `Yes, ${P.minKmPerDayRoundTrip} km for each day of a round trip. If you drive less, the minimum is charged; if you drive more, you pay the actual distance.` },
           { q: 'How much does a cab cost per day in Bangalore?', a: `Inside the city, the ${P.localPackage} package starts at ${formatINR(minLocal)} for a sedan, at a fixed price per car.` },
+          COMMON_FAQ.night, COMMON_FAQ.notice,
+        ],
+      };
+    }
+
+    case 'sedan-taxi-rate-per-km-bangalore':
+    case 'ertiga-taxi-rate-per-km-bangalore': {
+      const sedan = slug.startsWith('sedan');
+      const cls = sedan ? 'sedan' : 'suv';
+      const short = sedan ? 'sedan' : '6–7 seater';
+      const cars = f.out.filter((c) => vehicleClass(c.name) === cls && c.price_per_km > 0);
+      const local = f.local.filter((c) => vehicleClass(c.name) === cls);
+      const best = f.rt.find((c) => c.key === cls)?.car;
+      const rate = best?.price_per_km;
+      const bata = best?.driver_bata || 300;
+      const seats = Math.max(...cars.map((c) => c.seats || 0)) || (sedan ? 4 : 6);
+      const minLocalCls = Math.min(...local.map((c) => c.base_fare || Infinity));
+      const other = f.rt.find((c) => c.key === (sedan ? 'suv' : 'sedan'))?.car;
+      const examples = [['mysuru', 1], ['nandi-hills', 1], ['coorg', 2], ['tirupati', 2], ['ooty', 3]]
+        .map(([s2, days]) => ({ d: getDestination(s2), days }))
+        .filter((x) => x.d);
+      return {
+        eyebrow: `${short} · per-km rate`,
+        h1: sedan ? 'Swift Dzire & Etios taxi rate per km in Bangalore' : 'Ertiga & 7 seater taxi rate per km in Bangalore',
+        lede: `${sedan ? 'A Swift Dzire or Toyota Etios' : 'An Ertiga, Kia Carens or Innova'} with a driver costs ${rateCell(rate)} on an outstation round trip from Bangalore, plus ${formatINR(bata)} driver allowance per day. `
+          + `${sedan ? 'It seats 4 and suits couples, small families and airport runs.' : `It seats up to ${seats}, so a family of five or six fits in one car.`} The driver is always included.`,
+        facts: [['Per km', rateCell(rate)], ['Seats', `${seats} + driver`], ['Minimum', `${P.minKmPerDayRoundTrip} km per day`]],
+        primary: { to: '/?type=outstation&trip=two-way#book', label: 'See the fare for your trip' },
+        sections: (
+          <>
+            <Section id="car-rates" eyebrow="Rates" title={`${sedan ? 'Dzire and Etios' : 'Ertiga, Carens and Innova'} rates per km`} note="Outstation round trips from Bangalore. The car and driver stay with you for the whole trip.">
+              <RatesTable cars={cars} caption={`${short} taxi rate per km in Bangalore, round trip`} cols={[
+                ['Per km', (c) => rateCell(c.price_per_km)],
+                ['Min km / day', () => `${P.minKmPerDayRoundTrip} km`],
+                ['Driver / day', (c) => formatINR(c.driver_bata || 300)],
+              ]} />
+              {other && <p className="muted area-copy">{sedan ? `Need more seats? SUVs start at ${rateCell(other.price_per_km)}.` : `Only 4 of you? A sedan is cheaper at ${rateCell(other.price_per_km)}.`} <Link to={sedan ? '/ertiga-taxi-rate-per-km-bangalore' : '/sedan-taxi-rate-per-km-bangalore'}>{sedan ? 'Ertiga and 7 seater rates' : 'Dzire and Etios rates'}</Link> · <Link to="/taxi-rate-per-km-bangalore">every car</Link></p>}
+            </Section>
+            <Section id="car-examples" eyebrow="Examples" title={`What a round trip costs in a ${short}`} note="Leaving 7 AM. Tolls, parking and permits extra." alt>
+              <DataTable
+                caption={`Example round-trip ${short} fares from Bangalore`}
+                columns={['Trip', 'Distance', 'Plan', 'Fare']}
+                rows={examples.map(({ d, days }) => ({
+                  key: d.slug,
+                  numeric: [3],
+                  cells: [<Link key="l" to={destPath(d)}>Bangalore to {searchName(d)}</Link>, `${d.km} km`, RT_LABEL[days - 1], formatINR(roundTripDays(best, d.km, days))],
+                }))}
+              />
+            </Section>
+            {local.length > 0 && (
+              <Section id="car-local" eyebrow="Per day in the city" title={`${sedan ? 'Sedan' : 'Ertiga and Innova'} hire for a day in Bangalore (${P.localPackage})`} note="A car and driver for the day inside Bengaluru, at a fixed package price.">
+                {localRates(local)}
+                <p><Link className="link-arrow" to="/local-taxi-bangalore">Local taxi with driver →</Link></p>
+              </Section>
+            )}
+            <Section id="car-how" eyebrow="How it adds up" title="How the fare is worked out" alt>
+              <Bullets items={[
+                `Distance: the road distance there and back at ${rateCell(rate)}, or ${P.minKmPerDayRoundTrip} km for each day if that is more.`,
+                `Driver allowance (bata): ${formatINR(bata)} for each day the driver is with you.`,
+                `Night duty: a pickup or drop outside ${P.dutyHours.start} AM to ${P.dutyHours.end - 12} PM adds one more day of allowance.`,
+                'Tolls, parking and interstate permits: paid at actuals.',
+                'Airport runs are a fixed fare per car, not per km.',
+              ]} />
+              <p><Link className="link-arrow" to="/airport">Airport taxi fares →</Link></p>
+            </Section>
+          </>
+        ),
+        faq: [
+          { q: `What is the ${sedan ? 'Swift Dzire and Etios' : 'Ertiga'} per km rate in Bangalore?`, a: `${rateCell(rate)} on an outstation round trip, plus ${formatINR(bata)} driver allowance per day and ${P.minKmPerDayRoundTrip} km minimum per day. Tolls, parking and permits are extra at actuals.` },
+          { q: `Does the ${short} taxi include the driver?`, a: 'Yes. Every Taxi House car comes with a driver; the per-km rate covers the car, and the driver allowance is shown as its own line.' },
+          { q: `How many people fit in a ${short}?`, a: sedan ? '4 passengers plus the driver. For 5 or more, or a lot of luggage, an SUV is the better choice.' : `Up to ${seats} passengers plus the driver. For 8 to 12 people, a Tempo Traveller works out cheaper per person.` },
+          ...(Number.isFinite(minLocalCls) ? [{ q: `What does a ${short} cost for a day in Bangalore?`, a: `The ${P.localPackage} local package starts at ${formatINR(minLocalCls)}, a fixed price with the driver.` }] : []),
           COMMON_FAQ.night, COMMON_FAQ.notice,
         ],
       };

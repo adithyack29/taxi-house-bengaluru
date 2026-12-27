@@ -1,13 +1,13 @@
 /** Title / description for existing pages that are prerendered (shared by the page and scripts/prerender.mjs). */
 export const AIRPORT_META = {
   path: '/airport',
-  title: 'Airport Taxi Bangalore (KIA) | Fixed-Fare Cabs To & From Airport – Taxi House',
-  description: 'Bangalore airport taxi to and from Kempegowda International Airport. One fixed fare per car, shown before you book — sedan, SUV, Innova Crysta and Tempo Traveller, 24×7.',
+  title: 'Bangalore Airport Taxi Fare (KIA) | Fixed-Fare Cabs To & From Airport, 24×7',
+  description: 'Bangalore airport taxi charges to and from Kempegowda International Airport (KIA, T1 and T2): one fixed fare per car, shown before you book, not metered. Sedan, SUV, Innova Crysta and Tempo Traveller, 24×7.',
 };
 export const TARIFF_META = {
   path: '/tariff',
-  title: 'Cab Rates in Bangalore | Per-km Taxi Tariff & Driver Allowance – Taxi House',
-  description: 'Every Taxi House rate on one page: one-way and round-trip per-km fares, driver allowance, minimum km, airport and 8-hour local package prices.',
+  title: 'Taxi Fare in Bangalore: Cab Rates per km, Airport & Local Tariff',
+  description: 'Bangalore cab rate chart for every car (Dzire, Etios, Ertiga, Innova Crysta, Tempo Traveller): one-way and round-trip per-km fares, driver allowance, minimum km, fixed airport fares and 8 hr / 80 km local packages.',
 };
 /** Home is prerendered into index.html (the SPA shell moves to app.html); index.html repeats this title/description. */
 export const HOME_META = {
@@ -17,7 +17,7 @@ export const HOME_META = {
 };
 export const CONTACT_META = {
   path: '/contact',
-  title: 'Taxi House Bengaluru Contact Number | Call 77959 65640 (24×7)',
+  title: 'Bangalore Taxi Number: Call 77959 65640, 24×7 | Taxi House Bengaluru',
   description: 'Call +91 77959 65640 or +91 86604 84650, or WhatsApp, to book a cab in Bangalore any hour. Airport, outstation and local taxis; corporate, wedding and group quotes.',
 };
 export const ABOUT_META = {

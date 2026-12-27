@@ -123,6 +123,7 @@ export default function Tariff() {
                 <li>Choose the day-and-night plan on long trips and night allowance applies for each night on the road.</li>
                 <li>Travelling with a pet adds {formatINR(POLICIES.petFee)}. <Link to="/pet-friendly-taxi-bangalore">Pet friendly taxi</Link></li>
                 <li>How a per-km fare adds up, with worked examples: <Link to="/taxi-rate-per-km-bangalore">taxi rate per km in Bangalore</Link></li>
+                <li>Rates by car: <Link to="/sedan-taxi-rate-per-km-bangalore">Swift Dzire and Etios per km</Link> · <Link to="/ertiga-taxi-rate-per-km-bangalore">Ertiga and 7 seater per km</Link></li>
                 <li>Round trips are confirmed with a {POLICIES.advancePercentRoundTrip}% advance — fully refunded if you cancel {POLICIES.freeCancellationHours}+ hours before pickup. <Link to="/refund-policy">Refund policy</Link></li>
               </ul>
             </div>

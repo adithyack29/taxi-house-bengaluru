@@ -45,6 +45,22 @@ export default defineConfig({
     },
   },
   build: {
-    chunkSizeWarningLimit: 1000 // In KB
+    chunkSizeWarningLimit: 1000, // In KB
+    // scripts/prerender.mjs reads the manifest to preload each page family's code, then deletes it.
+    manifest: true,
+    rollupOptions: {
+      output: {
+        // Code every page needs (React, the router, header/footer, call bar, fare maths) goes in one
+        // shared file instead of a dozen small ones, so each page makes fewer requests.
+        codeSplitting: {
+          groups: [
+            {
+              name: 'core',
+              test: /node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom|cookie|set-cookie-parser)[\\/]|src[\\/](components[\\/]site|lib[\\/](fares|static-meta|analytics|cars-api)\.js|hooks[\\/]useCars\.js|utils[\\/]tripSchedule\.js|data[\\/](business|fares\.json|popular-areas))/,
+            },
+          ],
+        },
+      },
+    },
   }
 })

@@ -1,7 +1,7 @@
 import DESTS from '../data/destinations.json';
 import FARES from '../data/fares.json';
 import { BUSINESS } from '../data/business';
-import { computeFare, indicativeOneWay, vehicleClass, CLASS_META } from './fares';
+import { computeFare, fmtDuration, indicativeOneWay, vehicleClass, CLASS_META } from './fares';
 
 /**
  * Route, service and guide landing pages. Every number comes from data:
@@ -32,6 +32,14 @@ const SEARCH_NAMES = {
 export const searchName = (d) => SEARCH_NAMES[d.slug] || d.name;
 /** "Mysore (Mysuru)" where the two differ, else just the name. */
 export const bothNames = (d) => (SEARCH_NAMES[d.slug] && SEARCH_NAMES[d.slug] !== d.name ? `${SEARCH_NAMES[d.slug]} (${d.name})` : d.name);
+/** Other names people search for a place (district name, older spelling), shown once in the description and lede. */
+export const ALSO_CALLED = {
+  coorg: 'Kodagu', melukote: 'Melkote', dharmasthala: 'Sri Manjunatha temple', puducherry: 'Puducherry',
+  kalaburagi: 'Kalaburagi', thiruvananthapuram: 'Thiruvananthapuram', mangaluru: 'Mangaluru', belagavi: 'Belagavi',
+  'kukke-subramanya': 'Kukke', horanadu: 'Annapoorneshwari temple', athirappilly: 'Athirapally',
+};
+/** "254 km by road, about 3h 22m of driving on clear roads" — the direct answer to distance searches. */
+export const distanceAnswer = (d) => `${d.km} km by road, about ${fmtDuration(d.min).replace(/^0h /, '')} of driving on clear roads`;
 
 export const STATES = ['Karnataka', 'Tamil Nadu', 'Kerala', 'Andhra Pradesh', 'Puducherry'];
 export const KINDS = {
@@ -112,18 +120,21 @@ const minRtRate = (cls) => Math.min(...FARES.fallbackCars
 export function destMeta(d) {
   const permit = d.state !== 'Karnataka';
   const name = searchName(d);
+  const fare = minOneWayFare(d.km).toLocaleString('en-IN');
+  const aka = ALSO_CALLED[d.slug] && ALSO_CALLED[d.slug] !== name && ALSO_CALLED[d.slug] !== d.name ? ` (${ALSO_CALLED[d.slug]})` : '';
   return {
     path: destPath(d),
-    title: `Bangalore to ${name} Cab from ₹${minOneWayFare(d.km).toLocaleString('en-IN')} | One Way & Round Trip – Taxi House`,
-    description: `Bangalore to ${bothNames(d)} cab: ${d.km} km, one-way drop from ₹${minOneWayFare(d.km).toLocaleString('en-IN')} (₹${minOneWayRate()}/km) or round trip. `
-      + `Sedan, SUV, Innova Crysta & Tempo Traveller. All-in fares${permit ? ', permit at actuals' : ''}. Call ${BUSINESS.phoneDisplay}, 24×7.`,
+    // Distance first: most searches for these routes are "bangalore to X distance" or "X by car".
+    title: `Bangalore to ${name} Cab: ${d.km} km by Road | One Way & Round Trip`,
+    description: `Bangalore to ${bothNames(d)}${aka} is ${distanceAnswer(d)}. Cab one-way drop from ₹${fare} or round trip in a sedan, SUV, `
+      + `Innova Crysta or Tempo Traveller. All-in fares${permit ? ', permit at actuals' : ''}. Call ${BUSINESS.phoneDisplay}, 24×7.`,
   };
 }
 
 export const SERVICES = [
   {
     slug: 'outstation-cabs-bangalore',
-    title: 'Outstation Cabs from Bangalore | One Way & Round Trip Taxi – Taxi House',
+    title: 'Outstation Cabs from Bangalore | Intercity Taxi, One Way & Round Trip',
     description: `Outstation cabs from Bangalore to ${DESTS.length} destinations in Karnataka, Tamil Nadu, Kerala and Andhra Pradesh. One-way drops and round trips, all-in fares, 24×7.`,
   },
   {
@@ -138,7 +149,7 @@ export const SERVICES = [
   },
   {
     slug: 'local-taxi-bangalore',
-    title: 'Local Taxi in Bangalore | Car Rental with Driver, 8 Hours 80 KM – Taxi House',
+    title: 'Local Taxi in Bangalore: 8 Hours 80 KM Car with Driver | Local Cab Rates',
     description: 'Hire a car with a driver in Bangalore for 8 hours / 80 km — sedan, SUV, Innova Crysta or Tempo Traveller. Fixed package fares, pickup anywhere in the city.',
   },
   {
@@ -148,12 +159,12 @@ export const SERVICES = [
   },
   {
     slug: 'innova-crysta-rental-bangalore',
-    title: 'Innova Crysta for Rent in Bangalore | With Driver – Taxi House',
+    title: `Innova Crysta Taxi in Bangalore: ₹${minRtRate('crysta')}/km | Rent with Driver`,
     description: 'Toyota Innova Crysta with driver in Bangalore — AC and non-AC, one-way drops, round trips, airport runs and local packages. 7 seats, all-in fares.',
   },
   {
     slug: 'corporate-cab-service-bangalore',
-    title: 'Corporate Cab Service in Bangalore | Business Travel Taxi – Taxi House',
+    title: 'Corporate Cab Services in Bangalore | Company & Employee Taxi, 24×7',
     description: 'Corporate cab service in Bangalore: airport transfers, client pickups, team outstation trips and local cars with drivers. Request a corporate account quote.',
   },
   {
@@ -173,9 +184,21 @@ export const SERVICES = [
   },
   {
     slug: 'taxi-rate-per-km-bangalore',
-    title: 'Taxi Rate Per Km in Bangalore | Sedan, Ertiga, Innova Crysta – Taxi House',
+    title: `Cab Rate Per Km in Bangalore from ₹${minRtRate('sedan')} | Dzire, Etios, Ertiga, Innova`,
     description: `Cab per km rates in Bangalore: sedan (Dzire, Etios) ₹${minRtRate('sedan')}/km, Ertiga ₹${minRtRate('suv')}/km, Innova Crysta ₹${minRtRate('crysta')}/km, `
       + `Tempo Traveller ₹${minRtRate('tempo')}/km on round trips, plus driver allowance and 8 hr / 80 km local fares.`,
+  },
+  {
+    slug: 'sedan-taxi-rate-per-km-bangalore',
+    title: `Swift Dzire & Etios Taxi Rate Per Km in Bangalore: ₹${minRtRate('sedan')}/km`,
+    description: `Swift Dzire and Toyota Etios taxi rate in Bangalore: ₹${minRtRate('sedan')}/km on outstation round trips with driver, 300 km minimum per day, `
+      + 'plus driver allowance. Example trip fares and 8 hr / 80 km local sedan prices.',
+  },
+  {
+    slug: 'ertiga-taxi-rate-per-km-bangalore',
+    title: `Ertiga Taxi Rate Per Km in Bangalore: ₹${minRtRate('suv')}/km | 7 Seater Cab`,
+    description: `Ertiga, Kia Carens and Innova (6–7 seater) taxi rate in Bangalore: ₹${minRtRate('suv')}/km on outstation round trips with driver, `
+      + 'plus driver allowance. Example trip fares and 8 hr / 80 km local prices.',
   },
 ].map((s) => ({ ...s, path: `/${s.slug}` }));
 export const getService = (slug) => SERVICES.find((s) => s.slug === slug) || null;
@@ -195,8 +218,8 @@ export const GUIDES = [
   },
   {
     slug: 'weekend-getaways-from-bangalore',
-    title: 'Weekend Getaways from Bangalore by Cab | Distances & Taxi Fares',
-    description: 'Hill stations, wildlife, heritage and temple towns within a day’s drive of Bangalore — road distance, drive time and one-way cab fare for each.',
+    title: 'Weekend Getaways from Bangalore by Cab: How to Plan, Distances & Fares',
+    description: 'How to plan a weekend trip from Bangalore by taxi, and where to go: hill stations, wildlife, heritage and temple towns, with road distance, drive time and cab fare for each.',
     h1: 'Weekend getaways from Bangalore by cab',
   },
   {
@@ -219,8 +242,8 @@ export const GUIDES = [
   },
   {
     slug: 'bangalore-airport-pickup-guide',
-    title: 'Bangalore Airport (KIA) Taxi Guide: When to Leave & Pickup Tips',
-    description: 'How long it takes to reach Kempegowda Airport from each part of Bangalore, when to leave for your flight, terminal tips and how airport pickups work.',
+    title: 'Bangalore Airport Pickup (T1 & T2): When to Leave & How to Meet Your Cab',
+    description: 'Kempegowda Airport (BLR) taxi pickup at T1 and T2: how to meet your driver after landing, how long the drive takes from each part of Bangalore and when to leave for your flight.',
     h1: 'Bangalore airport taxi guide: timings, terminals and pickups',
   },
   {
@@ -243,14 +266,14 @@ export const GUIDES = [
   },
   {
     slug: 'places-near-bangalore-within-150-km',
-    title: 'Places Near Bangalore Within 150 km: Day Trips by Cab',
-    description: 'Sunrise hills, waterfalls, temples and heritage towns within 150 km of Bangalore, with road distance and one-way cab fares for each.',
+    title: 'Tourist Places Within 150 km of Bangalore: One Day Trips by Car',
+    description: 'Places to visit within 150 km of Bangalore for a one-day trip: Nandi Hills, Shivanasamudra, Lepakshi, Melukote, temples and waterfalls, with road distance and cab fares for each.',
     h1: 'Places near Bangalore within 150 km',
   },
   {
     slug: 'interstate-taxi-permit-from-bangalore',
-    title: 'Interstate Taxi Permit from Bangalore Explained (TN, Kerala, AP)',
-    description: 'Why a Karnataka taxi pays a permit to enter Tamil Nadu, Kerala, Andhra Pradesh or Puducherry, which trips need one, and how it shows on your bill.',
+    title: 'Taxi Permit Charges: Karnataka to Tamil Nadu, Kerala & AP (TP Explained)',
+    description: 'Interstate permit (TP) for a Karnataka taxi going to Tamil Nadu, Kerala, Andhra Pradesh or Puducherry: which trips need one, why charges depend on the car and seats, and how it is billed at actuals.',
     h1: 'Interstate taxi permits from Bangalore, explained',
   },
   {
@@ -261,7 +284,7 @@ export const GUIDES = [
   },
   {
     slug: 'bangalore-to-pondicherry-road-trip',
-    title: 'Bangalore to Pondicherry Road Trip: Route, Stops & Cab Fare',
+    title: 'Bangalore to Pondicherry via Tiruvannamalai: Road Trip Route & Cab Fare',
     description: 'Bangalore to Pondicherry by car: the routes via Tiruvannamalai or Vellore, a 2-day plan for White Town and Auroville, permits and fares.',
     h1: 'Bangalore to Pondicherry road trip',
   },
@@ -273,7 +296,7 @@ export const GUIDES = [
   },
   {
     slug: 'temple-trips-from-bangalore',
-    title: 'Temple Trips from Bangalore by Car: Dharmasthala, Kukke, Udupi',
+    title: 'Temple Trips from Bangalore by Car: Dharmasthala, Kukke, Udupi & More',
     description: 'Plan a temple circuit from Bangalore by taxi: Dharmasthala and Kukke Subramanya, Udupi, Sringeri and Horanadu, with routes and fares.',
     h1: 'Temple trips from Bangalore by car',
   },

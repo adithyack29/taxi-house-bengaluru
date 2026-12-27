@@ -61,7 +61,7 @@ const cheapestOneWayRate = () => Math.min(...FARES.fallbackCars
 export function areaMeta(a) {
   const air = a.airport;
   // Searchers type "taxi service in {area}, bangalore with phone number": answer that in the title itself.
-  const title = `Taxi Service in ${a.name}, Bangalore | Airport & Outstation Cabs – Taxi House`;
+  const title = `Taxi & Cab Service in ${a.name}, Bangalore | Airport & Outstation, 24×7`;
   const description = `24×7 taxi in ${a.name}. Call or WhatsApp ${BUSINESS.phoneDisplay}. `
     + `${a.name} to Bangalore Airport: ${air.km} km (~${fmtMin(air.min)}), fixed fare. `
     + `Outstation one-way from ₹${cheapestOneWayRate()}/km, local 8-hour packages.`;

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import FARES from '../data/fares.json';
+import { fetchAvailableCars } from '../lib/cars-api';
 
 // Live fleet + rates from Supabase `cars` (managed in /admin). Fetched once per session and shared.
 let cache = null;
@@ -10,9 +11,7 @@ async function loadCars() {
   if (!inflight) {
     inflight = (async () => {
       try {
-        const { supabase } = await import('../lib/supabase');
-        const { data, error } = await supabase.from('cars').select('*').eq('is_available', true);
-        if (error) throw error;
+        const data = await fetchAvailableCars();
         if (Array.isArray(data) && data.length) return { cars: data, live: true };
       } catch (err) {
         console.warn('[cars] live fares unavailable, using bundled fares:', err?.message || err);

@@ -130,6 +130,18 @@ function WeekendGuide() {
     <section className="section">
       <div className="wrap">
         <p className="muted area-copy">Everything here is within about 350 km of the city — a comfortable drive for a two- or three-day break.</p>
+        <div className="guide-group">
+          <h2 className="h2">How to plan a weekend getaway by taxi</h2>
+          <ol className="ticks ticks--col svc-points">
+            <li>Pick by drive time, not distance: under 3 hours of driving leaves most of Saturday for the place itself. The times below are for clear roads, so add an hour for leaving the city.</li>
+            <li>Choose a round trip if you will move around there. The car and driver stay with you, the per-km rate is lower, and local sightseeing drives are billed at the same rate.</li>
+            <li>Choose a one-way drop if you will stay in one place, or return by train or bus.</li>
+            <li>Match the car to the group: a sedan for up to 4, an SUV for 6 or 7, a Tempo Traveller for 8 to 12.</li>
+            <li>Leave early on Saturday (6 to 7 AM) and start back by mid-afternoon on Sunday to miss the worst of the traffic into Bangalore.</li>
+            <li>Book 48 hours ahead online, or call the desk for anything sooner. Tolls, parking and interstate permits are paid at actuals.</li>
+          </ol>
+          <p className="muted area-copy">Shorter trips: <Link to="/guides/places-near-bangalore-within-150-km">places within 150 km</Link>. Rates for every car: <Link to="/taxi-rate-per-km-bangalore">taxi rate per km</Link>.</p>
+        </div>
         {Object.entries(KINDS).filter(([k]) => k !== 'city').map(([kind, label]) => {
           const list = dests.filter((d) => d.kind === kind);
           if (!list.length) return null;

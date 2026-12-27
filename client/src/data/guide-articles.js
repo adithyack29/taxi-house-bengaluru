@@ -309,6 +309,8 @@ export const ARTICLES = {
       { q: 'Which trips need a permit?', a: 'Any trip that crosses from Karnataka into Tamil Nadu, Kerala, Andhra Pradesh or Puducherry in a Karnataka-registered taxi.' },
       { q: 'Does a private car pay entry tax to go from Karnataka to Tamil Nadu?', a: 'No. Interstate permits and border tax are for commercial (yellow-board) vehicles. A privately registered car on a personal trip does not pay them.' },
       { q: 'Why does a Tempo Traveller pay more permit than a sedan?', a: 'States charge commercial vehicles by type and seating capacity, so a 12-seater pays more than a 4-seater for the same trip.' },
+      { q: 'What are TP charges for Ooty or Tamil Nadu?', a: 'TP is what drivers call the interstate permit a Karnataka taxi pays to enter another state. For Ooty it is the Tamil Nadu permit, paid at the border and added to your bill at actuals with no mark-up. The amount depends on the type of vehicle and its seats.' },
+      { q: 'Is there a permit charge from Karnataka to Kerala or Andhra Pradesh?', a: 'Yes, a Karnataka taxi pays the Kerala or Andhra Pradesh permit at the border, charged to you at actuals. Trips that stay inside Karnataka need no permit.' },
       { q: 'Is a permit needed for a Tempo Traveller to Kerala?', a: 'Yes. A Karnataka-registered Tempo Traveller pays the Kerala permit or tax at the border, charged to you at actuals.' },
     ],
     sections: [
@@ -364,6 +366,7 @@ export const ARTICLES = {
   'bangalore-to-pondicherry-road-trip': {
     faq: [
       { q: 'How long does Bangalore to Pondicherry take by car?', a: 'About 6–7 hours for roughly 310–330 km, via Krishnagiri and either Tiruvannamalai or Vellore.' },
+      { q: 'How far is Pondicherry via Tiruvannamalai?', a: 'About 250 km from Bangalore to Tiruvannamalai and about 133 km on to Pondicherry by road, around 383 km in all with a stop at the temple.' },
       { q: 'Do I need permits for Pondicherry?', a: 'The route passes through Tamil Nadu into Puducherry, so a Karnataka taxi needs permits for both, paid at actuals.' },
     ],
     sections: [

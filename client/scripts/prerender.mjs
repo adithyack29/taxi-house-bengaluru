@@ -17,6 +17,49 @@ const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 // Home is written back into index.html below, so the template must be the fresh vite output.
 if (!template.includes('<div id="root"></div>')) throw new Error('prerender: dist/index.html is already prerendered; run vite build first');
 
+// ---------------------------------------------------------------- preloads
+// Each page family's code is lazy-loaded by the router, so the browser only finds it after the main
+// script runs. Listing it in the HTML lets it download in parallel with the main script.
+const manifestPath = path.join(dist, '.vite', 'manifest.json');
+const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+const closure = (keys) => {
+  const seen = new Set();
+  const stack = [...keys];
+  while (stack.length) {
+    const k = stack.pop();
+    if (seen.has(k) || !manifest[k]) continue;
+    seen.add(k);
+    stack.push(...(manifest[k].imports || []));
+  }
+  return seen;
+};
+const entryKeys = closure(Object.keys(manifest).filter((k) => manifest[k].isEntry));
+const FAMILY_MODULES = [
+  [/^\/taxi-service-in-/, ['src/pages/AreaRoute.jsx']],
+  [/^\/(airport-taxi-from|tempo-traveller-bangalore-to)-[a-z0-9-]+$/, ['src/pages/ExtraRoute.jsx']],
+  [/^\/guides(\/[a-z0-9-]+)?$/, ['src/pages/LandingRoute.jsx', 'src/pages/GuidePage.jsx']],
+  [/^\/(bangalore-to-[a-z0-9-]+-cab|[a-z0-9-]+-bangalore)$/, ['src/pages/LandingRoute.jsx']],
+  [/^\/tariff$/, ['src/pages/Tariff.jsx']],
+  [/^\/airport$/, ['src/pages/Airport.jsx']],
+  [/^\/contact$/, ['src/pages/Contact.jsx']],
+  [/^\/about$/, ['src/pages/About.jsx']],
+  [/^\/services$/, ['src/pages/Services.jsx']],
+  [/^\/areas$/, ['src/pages/Areas.jsx']],
+  [/^\/terms-and-conditions$/, ['src/pages/TermsAndConditions.jsx']],
+  [/^\/refund-policy$/, ['src/pages/RefundPolicy.jsx']],
+];
+function familyPreloads(p) {
+  const hit = FAMILY_MODULES.find(([re]) => re.test(p));
+  if (!hit) return '';
+  const files = [...closure(hit[1])].filter((k) => !entryKeys.has(k)).map((k) => manifest[k].file);
+  return files.map((f) => `    <link rel="modulepreload" crossorigin href="/${f}">\n`).join('');
+}
+// The two fonts used above the fold (body text and headings), so text settles in its final font sooner.
+const fontFiles = fs.readdirSync(path.join(dist, 'assets'))
+  .filter((f) => /^(instrument-sans-400-700|archivo-800)-[\w-]+\.woff2$/.test(f));
+const fontPreloads = fontFiles
+  .map((f) => `    <link rel="preload" as="font" type="font/woff2" href="/assets/${f}" crossorigin>\n`).join('');
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function setHead(html, { title, description, path: p }) {
@@ -42,10 +85,12 @@ const list = pages();
 let count = 0;
 // "/" is prerendered into index.html, so keep the empty shell for every client-only route
 // (/book, /booking-confirmed, /admin …): vercel.json rewrites unknown paths to /app.
-fs.writeFileSync(path.join(dist, 'app.html'), template);
+const withFonts = (html) => html.replace('</head>', `${fontPreloads}  </head>`);
+fs.writeFileSync(path.join(dist, 'app.html'), withFonts(template));
 for (const page of list) {
   const body = await render(page.path);
-  let html = setHead(template, page).replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+  let html = setHead(template, page).replace('<div id="root"></div>', `<div id="root">${body}</div>`)
+    .replace('</head>', `${fontPreloads}${familyPreloads(page.path)}  </head>`);
   // noindex pages (/404) get a robots tag and no canonical.
   if (page.noindex) {
     html = html.replace('</title>', '</title>\n    <meta name="robots" content="noindex" />')
@@ -68,5 +113,8 @@ const urls = [...new Set([...STATIC, ...indexable])]
   .map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n');
 fs.writeFileSync(path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+
+// The manifest was only needed here; it should not be deployed.
+fs.rmSync(path.join(dist, '.vite'), { recursive: true, force: true });
 
 console.log(`prerender: wrote ${count} pages + sitemap (${new Set([...STATIC, ...indexable]).size} URLs)`);

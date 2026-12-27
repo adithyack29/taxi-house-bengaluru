@@ -13,9 +13,21 @@ import { TEMPO_ROUTES, tempoRoutePath } from '../data/tempo-routes';
 import { BUSINESS } from '../data/business';
 import { POLICIES, formatINR, fmtDuration } from '../lib/fares';
 import {
-  bothNames, breadcrumbLd, classLeaders, destBookLinks, destMeta, destPath, faqLd, ldGraph, nearbyDestinations,
+  ALSO_CALLED, bothNames, breadcrumbLd, classLeaders, distanceAnswer, destBookLinks, destMeta, destPath, faqLd, ldGraph, nearbyDestinations,
   NEXT_DAY_MAX_KM, oneWayFare, outstationCars, roundTripNextDay,
 } from '../lib/landing';
+
+/** Extra questions people search for on a few routes. Distances: OSRM road routing, 27 Dec 2026. */
+const ROUTE_EXTRA_FAQ = {
+  'br-hills': [{ q: 'How far is Talakadu from BR Hills?', a: 'About 45 km by road, under an hour of driving. Many families visit Talakadu and BR Hills on the same round trip from Bangalore; tell the desk and the car stays with you for both.' }],
+  talakadu: [{ q: 'How far is BR Hills from Talakadu?', a: 'About 45 km by road, under an hour of driving. Talakadu and BR Hills fit well on one round trip from Bangalore with the same car and driver.' }],
+  puducherry: [{ q: 'Can I go to Pondicherry via Tiruvannamalai?', a: 'Yes, it is one of the usual routes. Bangalore to Tiruvannamalai is about 250 km and Tiruvannamalai to Pondicherry about 133 km by road, about 383 km in all with a stop at the Arunachaleswarar temple. On a round trip the car waits while you visit.' }],
+  tiruvannamalai: [{ q: 'How far is Pondicherry from Tiruvannamalai?', a: 'About 133 km by road. Going Bangalore → Tiruvannamalai → Pondicherry is about 383 km in all, a common two-day round trip.' }],
+  mantralayam: [{ q: 'What is the distance from Bangalore to Mantralayam via Hampi?', a: 'Bangalore to Hampi is about 338 km and Hampi to Mantralayam about 194 km, so going via Hampi is about 532 km, roughly 100 km more than the shortest road. It works best as a three-day round trip.' }],
+  hampi: [{ q: 'How far is Mantralayam from Hampi?', a: 'About 194 km by road. Bangalore → Hampi → Mantralayam is about 532 km in all, usually done as a three-day round trip.' }],
+  horanadu: [{ q: 'How far is Horanadu Annapoorneshwari temple from Kukke Subramanya?', a: 'About 148 km by road, a little over two hours of driving through the ghats. Many temple trips cover Kukke, Dharmasthala and Horanadu on one round trip.' }],
+  'kukke-subramanya': [{ q: 'How far is Horanadu from Kukke Subramanya?', a: 'About 148 km by road, a little over two hours of driving. Kukke, Dharmasthala and Horanadu are often done on one round trip from Bangalore.' }],
+};
 
 function buildFaq(d, { sedanOw, sedanRt, sedanOwRate }) {
   const permit = d.state !== 'Karnataka';
@@ -45,6 +57,7 @@ function buildFaq(d, { sedanOw, sedanRt, sedanOwRate }) {
       a: `${d.name} is in ${d.state}, so the cab needs an interstate permit. It is paid at actuals, along with tolls and parking — nothing is marked up.`,
     });
   }
+  faq.push(...(ROUTE_EXTRA_FAQ[d.slug] || []));
   faq.push({
     q: 'Where do you pick up from?',
     a: `Anywhere in Bengaluru — home, office, hotel or the airport. Online bookings open ${POLICIES.advanceBookingHours} hours ahead; for sooner pickups call or WhatsApp ${BUSINESS.phoneDisplay}.`,
@@ -132,7 +145,7 @@ export default function DestinationPage({ dest: d }) {
           crumbs={crumbs}
           eyebrow={`${d.state} · ${d.km} km`}
           title={`Bangalore to ${bothNames(d)} cab`}
-          lede={<>{d.about} One-way drops and round trips with a chauffeur, all-in fares shown before you book.</>}
+          lede={<>{bothNames(d)}{ALSO_CALLED[d.slug] && ALSO_CALLED[d.slug] !== d.name ? ` (${ALSO_CALLED[d.slug]})` : ''} is {distanceAnswer(d)}. {d.about} One-way drops and round trips with a chauffeur, all-in fares shown before you book.</>}
         >
           <Facts items={[
             ['Distance', <><span className="num">{d.km} km</span> by road</>],

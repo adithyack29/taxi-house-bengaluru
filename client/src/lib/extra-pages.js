@@ -28,8 +28,8 @@ export function airportAreaMeta(e) {
   const a = e.area;
   return {
     path: airportAreaPath(e.slug),
-    title: `${e.titleName || a.name} to Bangalore Airport Taxi | Fixed Fare KIA Cab, 24×7 – Taxi House`,
-    description: `${a.name} to Kempegowda Airport cab: ${a.airport.km} km, ${fmtRange(e.off)} at night, ${fmtRange(e.peak)} at peak. `
+    title: `${e.titleName || a.name} to Bangalore Airport Taxi: ${a.airport.km} km | Fixed Fare KIA Cab 24×7`,
+    description: `${a.name} to Kempegowda (Bangalore) Airport distance is ${a.airport.km} km by road: ${fmtRange(e.off)} at night, ${fmtRange(e.peak)} at peak. `
       + 'Fixed fare per car, sedan to Tempo Traveller, pickups both ways, 24×7. Call or WhatsApp.',
   };
 }
@@ -53,8 +53,8 @@ export function tempoMeta(r) {
   const from = tt ? roundTripDays(tt, d.km, r.days[0]) : null;
   return {
     path: tempoRoutePath(r.slug),
-    title: `Tempo Traveller Bangalore to ${name} | 12 Seater Round Trip – Taxi House`,
-    description: `Hire a 12-seater Tempo Traveller from Bangalore to ${name}: ${d.km} km${from ? `, round trip from ₹${from.toLocaleString('en-IN')}` : ''}, `
+    title: `Bangalore to ${name} Tempo Traveller: ${d.km} km | 12 Seater${from ? ` from ₹${from.toLocaleString('en-IN')}` : ' Round Trip'}`,
+    description: `Bangalore to ${name} Tempo Traveller hire: ${d.km} km by road${from ? `, 12-seater round trip from ₹${from.toLocaleString('en-IN')}` : ''}, `
       + `driver allowance included, AC & non-AC. Group trip plan, stops and tips. Call 24×7.`,
   };
 }
