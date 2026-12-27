@@ -5,7 +5,6 @@ import {
   Car, 
   MessageSquare, 
   Calendar, 
-  CheckCircle, 
   XCircle, 
   Plus, 
   Trash2, 
@@ -20,15 +19,16 @@ import {
   MapPin,
   Plane,
   Zap,
-  Eye,
-  EyeOff,
-  Copy,
+  Search,
+  X,
   Timer,
   Calculator
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { WhatsAppIcon } from '../components/WhatsAppButton';
 import { formatDate, formatTime } from '../utils/formatters';
+import BookingNumbers from '../components/BookingNumbers';
+import { searchBookings } from '../lib/booking-search';
 import TripPlanModal from '../components/TripPlanModal';
 import FareDetailModal from '../components/FareDetailModal';
 
@@ -51,8 +51,7 @@ const AdminDashboard = () => {
   const [isResetMenuOpen, setIsResetMenuOpen] = useState(false);
   const [resetConfirmType, setResetConfirmType] = useState(null); // 'bookings', 'messages', 'cars'
   const [selectedCategory, setSelectedCategory] = useState(null); // 'local', 'outstation', 'airport'
-  const [revealedOrderIds, setRevealedOrderIds] = useState(new Set());
-  const [copiedOrderId, setCopiedOrderId] = useState(null);
+  const [bookingQuery, setBookingQuery] = useState('');
   const [viewingPlan, setViewingPlan] = useState(null);
   const [viewingFare, setViewingFare] = useState(null);
   const [formStep, setFormStep] = useState('category'); // 'category', 'details'
@@ -289,6 +288,9 @@ const AdminDashboard = () => {
     }
   };
 
+  const visibleBookings = searchBookings(data.bookings, bookingQuery);
+  const isSearching = bookingQuery.trim() !== '';
+
   if (isInitializing) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4">
@@ -469,6 +471,39 @@ const AdminDashboard = () => {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -10 }}
                   >
+                    {/* Search */}
+                    <div className="mb-4 md:mb-6">
+                      <div className="relative md:max-w-xl">
+                        <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                        <input
+                          type="text"
+                          inputMode="search"
+                          autoComplete="off"
+                          aria-label="Search bookings"
+                          value={bookingQuery}
+                          onChange={(e) => setBookingQuery(e.target.value)}
+                          onKeyDown={(e) => { if (e.key === 'Escape') setBookingQuery(''); }}
+                          placeholder="Order number, name or phone"
+                          className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-base text-slate-900 placeholder:text-slate-400"
+                        />
+                        {bookingQuery && (
+                          <button
+                            type="button"
+                            onClick={() => setBookingQuery('')}
+                            aria-label="Clear search"
+                            className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-50 transition-colors"
+                          >
+                            <X size={14} />
+                          </button>
+                        )}
+                      </div>
+                      <p aria-live="polite" className="mt-1.5 text-[11px] font-medium text-slate-400">
+                        {isSearching
+                          ? `${visibleBookings.length} of ${data.bookings.length} bookings`
+                          : 'You can also paste the client’s whole message.'}
+                      </p>
+                    </div>
+
                     {/* Desktop Table View */}
                     <div className="hidden md:block overflow-x-auto">
                       <table className="w-full text-left">
@@ -479,12 +514,12 @@ const AdminDashboard = () => {
                             <th className="pb-4 font-bold text-slate-400  text-[10px] ">Schedule</th>
                             <th className="pb-4 font-bold text-slate-400  text-[10px]  px-4">Vehicle</th>
                             <th className="pb-4 font-bold text-slate-400  text-[10px]  text-center">Plan & Fare</th>
-                            <th className="pb-4 font-bold text-slate-400  text-[10px]  text-center">Status</th>
+                            <th className="pb-4 font-bold text-slate-400  text-[10px]  text-center">Status & Order No.</th>
                             <th className="pb-4 font-bold text-slate-400  text-[10px]  text-center">Contact</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-50">
-                          {data.bookings.map((booking) => {
+                          {visibleBookings.map((booking) => {
                             const vehicleSeats = data.cars.find(c => c.name === booking.car_type)?.seats || 'N/A';
                             return (
                               <tr key={booking.id} className="hover:bg-slate-50/50 transition-colors">
@@ -592,57 +627,7 @@ const AdminDashboard = () => {
                                         {booking.status}
                                       </span>
                                       
-                                      {booking.payment_status === 'paid' ? (
-                                        <div className="flex flex-col items-center gap-1 mt-1">
-                                          {revealedOrderIds.has(booking.id) ? (
-                                            <div className="flex items-center gap-1.5 bg-green-50 px-2 py-1 rounded-lg border border-green-100 shadow-sm transition-all animate-in fade-in zoom-in duration-200">
-                                              <span className="text-[9px] font-mono text-green-700 font-black whitespace-nowrap">
-                                                {booking.cashfree_order_id}
-                                              </span>
-                                              <div className="flex items-center gap-1">
-                                                <button 
-                                                  onClick={() => {
-                                                    navigator.clipboard.writeText(booking.cashfree_order_id);
-                                                    setCopiedOrderId(booking.id);
-                                                    setTimeout(() => setCopiedOrderId(null), 2000);
-                                                  }}
-                                                  className="p-1 hover:bg-green-100 rounded transition-colors text-green-600"
-                                                  title="Copy ID"
-                                                >
-                                                  {copiedOrderId === booking.id ? <CheckCircle size={10} /> : <Copy size={10} />}
-                                                </button>
-                                                <button 
-                                                  onClick={() => {
-                                                    const next = new Set(revealedOrderIds);
-                                                    next.delete(booking.id);
-                                                    setRevealedOrderIds(next);
-                                                  }}
-                                                  className="p-1 hover:bg-green-100 rounded transition-colors text-green-400"
-                                                  title="Hide ID"
-                                                >
-                                                  <EyeOff size={10} />
-                                                </button>
-                                              </div>
-                                            </div>
-                                          ) : (
-                                            <button 
-                                              onClick={() => {
-                                                const next = new Set(revealedOrderIds);
-                                                next.add(booking.id);
-                                                setRevealedOrderIds(next);
-                                              }}
-                                              className="flex items-center gap-1 text-[8px] font-black text-green-600 uppercase tracking-tighter bg-green-50 hover:bg-green-100 px-2 py-1 rounded-lg border border-green-100 transition-all"
-                                            >
-                                              <Eye size={10} />
-                                              PAID / VIEW ID
-                                            </button>
-                                          )}
-                                        </div>
-                                      ) : (
-                                        <span className="text-[8px] font-bold text-slate-400 uppercase tracking-widest mt-1">
-                                          {booking.payment_status}
-                                        </span>
-                                      )}
+                                      <BookingNumbers booking={booking} className="flex-col mt-1" />
                                     </div>
                                 </td>
                                 <td className="py-3 text-center">
@@ -672,7 +657,7 @@ const AdminDashboard = () => {
 
                     {/* Mobile Card View */}
                     <div className="md:hidden space-y-3">
-                      {data.bookings.map((booking) => {
+                      {visibleBookings.map((booking) => {
                         const vehicleSeats = data.cars.find(c => c.name === booking.car_type)?.seats || 'N/A';
                         return (
                           <div key={booking.id} className="p-3 bg-slate-50 rounded-xl border border-slate-100">
@@ -703,6 +688,8 @@ const AdminDashboard = () => {
                                 </a>
                               </div>
                             </div>
+
+                            <BookingNumbers booking={booking} className="mb-2" />
 
                             <div className="grid grid-cols-2 gap-2 mb-2">
                                <div className="bg-white p-2 rounded-lg border border-slate-100 flex flex-col justify-center">
@@ -805,6 +792,9 @@ const AdminDashboard = () => {
 
                     {(data.bookings.length === 0) && (
                       <div className="py-12 text-center text-slate-400 font-bold text-sm ">No bookings found</div>
+                    )}
+                    {data.bookings.length > 0 && visibleBookings.length === 0 && (
+                      <div className="py-12 text-center text-slate-400 font-bold text-sm">No booking matches this search. Check the number, or try the client’s phone number.</div>
                     )}
                   </motion.div>
                 )}
