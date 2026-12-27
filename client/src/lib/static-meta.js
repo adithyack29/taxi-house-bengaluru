@@ -13,7 +13,7 @@ export const TARIFF_META = {
 export const HOME_META = {
   path: '/',
   title: 'Taxi Service in Bangalore 24×7 | Airport & Outstation Cabs – Taxi House',
-  description: 'Local Bengaluru cab company: KIA airport taxi, one-way & round-trip outstation from ₹15/km, 8hr/80km local from ₹2,100. All-in fare before you book. Call 24×7.',
+  description: 'Local Bengaluru cab company: KIA airport taxi, one-way & round-trip outstation from ₹15/km, 8hr/80km local from ₹2,099. All-in fare before you book. Call 24×7.',
 };
 export const CONTACT_META = {
   path: '/contact',

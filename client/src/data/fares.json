@@ -1,5 +1,5 @@
 {
-  "_readme": "Single source for fares, routes and policies used by every page. LIVE car rates come from the Supabase `cars` table (edited in /admin) via src/hooks/useCars.js; `fallbackCars` is only used when Supabase is unreachable. Outstation fallback = client/scripts/migrate_outstation_v3.js; local fallback = old constants/localVehicles.js. Route distances/times = OSRM road routing from Bengaluru city centre (12.9716,77.5946), computed 2026-11-27.",
+  "_readme": "Single source for fares, routes and policies used by every page. LIVE car rates come from the Supabase `cars` table (edited in /admin) via src/hooks/useCars.js; `fallbackCars` is only used when Supabase is unreachable, and prerendered pages start from it (copied from the live `cars` table on 2026-12-27; refresh it when rates change in /admin). Outstation fallback = client/scripts/migrate_outstation_v3.js; local fallback = old constants/localVehicles.js. Route distances/times = OSRM road routing from Bengaluru city centre (12.9716,77.5946), computed 2026-11-27.",
   "policies": {
     "advanceBookingHours": 48,
     "minKmPerDayRoundTrip": 300,
@@ -99,230 +99,300 @@
   ],
   "fallbackCars": [
     {
-      "id": "fb-dzire",
+      "id": 29,
       "name": "Swift Dzire",
       "seats": 4,
-      "is_ac": true,
-      "price_per_km_one_way": 15,
-      "price_per_km": 11,
-      "driver_bata": 300,
+      "price_per_km": 12,
       "min_km": 300,
+      "driver_bata": 300,
+      "night_bata": 0,
+      "is_ac": true,
       "available_categories": [
-        "outstation"
+        "outstation",
+        "local"
       ],
+      "base_fare": 2099,
+      "local_package": "8 Hours / 80 KM",
+      "extra_km_price": 12,
+      "extra_hr_price": 150,
+      "price_per_km_one_way": 15,
+      "is_round_trip_only": false,
       "is_available": true
     },
     {
-      "id": "fb-etios",
+      "id": 30,
       "name": "Toyota Etios",
       "seats": 4,
-      "is_ac": true,
-      "price_per_km_one_way": 15,
-      "price_per_km": 11,
-      "driver_bata": 300,
+      "price_per_km": 12,
       "min_km": 300,
+      "driver_bata": 300,
+      "night_bata": 0,
+      "is_ac": true,
       "available_categories": [
-        "outstation"
+        "outstation",
+        "local"
       ],
+      "base_fare": 2099,
+      "local_package": "8 Hours / 80 KM",
+      "extra_km_price": 12,
+      "extra_hr_price": 150,
+      "price_per_km_one_way": 15,
+      "is_round_trip_only": false,
       "is_available": true
     },
     {
-      "id": "fb-ertiga",
+      "id": 31,
       "name": "Maruti Ertiga",
       "seats": 6,
-      "is_ac": true,
-      "price_per_km_one_way": 18,
       "price_per_km": 16,
-      "driver_bata": 400,
       "min_km": 300,
+      "driver_bata": 400,
+      "night_bata": 0,
+      "is_ac": true,
       "available_categories": [
-        "outstation"
+        "outstation",
+        "local"
       ],
+      "base_fare": 2799,
+      "local_package": "8 Hours / 80 KM",
+      "extra_km_price": 16,
+      "extra_hr_price": 160,
+      "price_per_km_one_way": 18,
+      "is_round_trip_only": false,
       "is_available": true
     },
     {
-      "id": "fb-carens",
+      "id": 32,
       "name": "Kia Carens",
       "seats": 6,
-      "is_ac": true,
-      "price_per_km_one_way": 18,
-      "price_per_km": 16,
-      "driver_bata": 400,
+      "price_per_km": 17,
       "min_km": 300,
+      "driver_bata": 400,
+      "night_bata": 0,
+      "is_ac": true,
       "available_categories": [
-        "outstation"
+        "outstation",
+        "local"
       ],
+      "base_fare": 2799,
+      "local_package": "8 Hours / 80 KM",
+      "extra_km_price": 16,
+      "extra_hr_price": 160,
+      "price_per_km_one_way": 20,
+      "is_round_trip_only": false,
       "is_available": true
     },
     {
-      "id": "fb-innova",
+      "id": 33,
       "name": "Innova",
       "seats": 7,
-      "is_ac": true,
-      "price_per_km_one_way": 19,
-      "price_per_km": 16,
-      "driver_bata": 400,
-      "min_km": 300,
-      "available_categories": [
-        "outstation"
-      ],
-      "is_available": true
-    },
-    {
-      "id": "fb-crysta",
-      "name": "Innova Crysta",
-      "seats": 7,
-      "is_ac": false,
-      "price_per_km_one_way": 24,
       "price_per_km": 18,
-      "driver_bata": 500,
       "min_km": 300,
+      "driver_bata": 400,
+      "night_bata": 0,
+      "is_ac": true,
       "available_categories": [
-        "outstation"
+        "outstation",
+        "local"
       ],
+      "base_fare": 2999,
+      "local_package": "8 Hours / 80 KM",
+      "extra_km_price": 16,
+      "extra_hr_price": 160,
+      "price_per_km_one_way": 19,
+      "is_round_trip_only": false,
       "is_available": true
     },
     {
-      "id": "fb-crysta-ac",
+      "id": 34,
       "name": "Innova Crysta",
       "seats": 7,
-      "is_ac": true,
-      "price_per_km_one_way": 26,
+      "price_per_km": 19.5,
+      "min_km": 300,
+      "driver_bata": 500,
+      "night_bata": 0,
+      "is_ac": false,
+      "available_categories": [
+        "outstation",
+        "local"
+      ],
+      "base_fare": 3299,
+      "local_package": "8 Hours / 80 KM",
+      "extra_km_price": 18,
+      "extra_hr_price": 200,
+      "price_per_km_one_way": 24,
+      "is_round_trip_only": false,
+      "is_available": true
+    },
+    {
+      "id": 35,
+      "name": "Innova Crysta",
+      "seats": 7,
       "price_per_km": 19,
-      "driver_bata": 500,
       "min_km": 300,
+      "driver_bata": 500,
+      "night_bata": 0,
+      "is_ac": true,
       "available_categories": [
-        "outstation"
+        "outstation",
+        "local"
       ],
+      "base_fare": 3499,
+      "local_package": "8 Hours / 80 KM",
+      "extra_km_price": 20,
+      "extra_hr_price": 215,
+      "price_per_km_one_way": 26,
+      "is_round_trip_only": false,
       "is_available": true
     },
     {
-      "id": "fb-tt",
+      "id": 36,
       "name": "Tempo Traveller",
       "seats": 12,
-      "is_ac": false,
-      "price_per_km_one_way": 0,
       "price_per_km": 19.75,
-      "driver_bata": 500,
       "min_km": 300,
-      "is_round_trip_only": true,
+      "driver_bata": 500,
+      "night_bata": 0,
+      "is_ac": false,
       "available_categories": [
-        "outstation"
+        "outstation",
+        "local"
       ],
+      "base_fare": 3599,
+      "local_package": "8 Hours / 80 KM",
+      "extra_km_price": 20,
+      "extra_hr_price": 250,
+      "price_per_km_one_way": 0,
+      "is_round_trip_only": false,
       "is_available": true
     },
     {
-      "id": "fb-tt-ac",
+      "id": 37,
       "name": "Tempo Traveller",
       "seats": 12,
-      "is_ac": true,
-      "price_per_km_one_way": 0,
       "price_per_km": 21.75,
-      "driver_bata": 500,
       "min_km": 300,
-      "is_round_trip_only": true,
+      "driver_bata": 500,
+      "night_bata": 0,
+      "is_ac": true,
+      "available_categories": [
+        "outstation",
+        "local"
+      ],
+      "base_fare": 3749,
+      "local_package": "8 Hours / 80 KM",
+      "extra_km_price": 20,
+      "extra_hr_price": 250,
+      "price_per_km_one_way": 0,
+      "is_round_trip_only": false,
+      "is_available": true
+    },
+    {
+      "id": 38,
+      "name": "21 Seater Bus",
+      "seats": 21,
+      "price_per_km": 29,
+      "min_km": 300,
+      "driver_bata": 700,
+      "night_bata": 700,
+      "seating_style": "Standard",
+      "is_ac": false,
       "available_categories": [
         "outstation"
       ],
+      "base_fare": 0,
+      "price_per_km_one_way": 29,
+      "is_round_trip_only": true,
       "is_available": true
     },
     {
-      "id": "fb-l-dzire",
-      "name": "Swift Dzire",
-      "seats": 4,
+      "id": 39,
+      "name": "21 Seater AC Bus",
+      "seats": 21,
+      "price_per_km": 34,
+      "min_km": 300,
+      "driver_bata": 800,
+      "night_bata": 800,
+      "seating_style": "Standard",
       "is_ac": true,
-      "base_fare": 2100,
       "available_categories": [
-        "local"
+        "outstation"
       ],
+      "base_fare": 0,
+      "price_per_km_one_way": 34,
+      "is_round_trip_only": true,
       "is_available": true
     },
     {
-      "id": "fb-l-etios",
-      "name": "Toyota Etios",
-      "seats": 4,
-      "is_ac": true,
-      "base_fare": 2100,
-      "available_categories": [
-        "local"
-      ],
-      "is_available": true
-    },
-    {
-      "id": "fb-l-ertiga",
-      "name": "Maruti Ertiga",
-      "seats": 6,
-      "is_ac": true,
-      "base_fare": 2800,
-      "available_categories": [
-        "local"
-      ],
-      "is_available": true
-    },
-    {
-      "id": "fb-l-carens",
-      "name": "Kia Carens",
-      "seats": 6,
-      "is_ac": true,
-      "base_fare": 2800,
-      "available_categories": [
-        "local"
-      ],
-      "is_available": true
-    },
-    {
-      "id": "fb-l-innova",
-      "name": "Innova",
-      "seats": 7,
-      "is_ac": true,
-      "base_fare": 3000,
-      "available_categories": [
-        "local"
-      ],
-      "is_available": true
-    },
-    {
-      "id": "fb-l-crysta",
-      "name": "Crysta",
-      "seats": 7,
+      "id": 40,
+      "name": "40 Seater Luxury Bus",
+      "seats": 40,
+      "price_per_km": 58,
+      "min_km": 300,
+      "driver_bata": 1000,
+      "night_bata": 1000,
+      "seating_style": "2+2",
       "is_ac": false,
-      "base_fare": 3300,
       "available_categories": [
-        "local"
+        "outstation"
       ],
+      "base_fare": 0,
+      "price_per_km_one_way": 58,
+      "is_round_trip_only": true,
       "is_available": true
     },
     {
-      "id": "fb-l-crysta-ac",
-      "name": "Crysta AC",
-      "seats": 7,
+      "id": 41,
+      "name": "40 Seater AC Luxury Bus",
+      "seats": 40,
+      "price_per_km": 64,
+      "min_km": 300,
+      "driver_bata": 1000,
+      "night_bata": 1000,
+      "seating_style": "2+2",
       "is_ac": true,
-      "base_fare": 3500,
       "available_categories": [
-        "local"
+        "outstation"
       ],
+      "base_fare": 0,
+      "price_per_km_one_way": 64,
+      "is_round_trip_only": true,
       "is_available": true
     },
     {
-      "id": "fb-l-tt",
-      "name": "TT 12 Non AC",
-      "seats": 12,
+      "id": 42,
+      "name": "50 Seater Grand Bus",
+      "seats": 50,
+      "price_per_km": 50,
+      "min_km": 300,
+      "driver_bata": 1000,
+      "night_bata": 1000,
+      "seating_style": "3+2",
       "is_ac": false,
-      "base_fare": 3600,
       "available_categories": [
-        "local"
+        "outstation"
       ],
+      "base_fare": 0,
+      "price_per_km_one_way": 50,
+      "is_round_trip_only": true,
       "is_available": true
     },
     {
-      "id": "fb-l-tt-ac",
-      "name": "TT 12 AC",
-      "seats": 12,
+      "id": 43,
+      "name": "50 Seater AC Grand Bus",
+      "seats": 50,
+      "price_per_km": 58,
+      "min_km": 300,
+      "driver_bata": 1000,
+      "night_bata": 1000,
+      "seating_style": "3+2",
       "is_ac": true,
-      "base_fare": 3750,
       "available_categories": [
-        "local"
+        "outstation"
       ],
+      "base_fare": 0,
+      "price_per_km_one_way": 58,
+      "is_round_trip_only": true,
       "is_available": true
     }
   ],
