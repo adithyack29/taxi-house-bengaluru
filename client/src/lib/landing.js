@@ -159,7 +159,7 @@ export const SERVICES = [
   },
   {
     slug: 'innova-crysta-rental-bangalore',
-    title: `Innova Crysta Taxi in Bangalore: ₹${minRtRate('crysta')}/km | Rent with Driver`,
+    title: 'Innova Crysta Taxi Rate Per Km in Bangalore | Rent with Driver',
     description: 'Toyota Innova Crysta with driver in Bangalore — AC and non-AC, one-way drops, round trips, airport runs and local packages. 7 seats, all-in fares.',
   },
   {
@@ -184,20 +184,20 @@ export const SERVICES = [
   },
   {
     slug: 'taxi-rate-per-km-bangalore',
-    title: `Cab Rate Per Km in Bangalore from ₹${minRtRate('sedan')} | Dzire, Etios, Ertiga, Innova`,
+    title: 'Cab Rate Per Km in Bangalore | Dzire, Etios, Ertiga, Innova Crysta',
     description: `Cab per km rates in Bangalore: sedan (Dzire, Etios) ₹${minRtRate('sedan')}/km, Ertiga ₹${minRtRate('suv')}/km, Innova Crysta ₹${minRtRate('crysta')}/km, `
       + `Tempo Traveller ₹${minRtRate('tempo')}/km on round trips, plus driver allowance and 8 hr / 80 km local fares.`,
   },
   {
     slug: 'sedan-taxi-rate-per-km-bangalore',
-    title: `Swift Dzire & Etios Taxi Rate Per Km in Bangalore: ₹${minRtRate('sedan')}/km`,
-    description: `Swift Dzire and Toyota Etios taxi rate in Bangalore: ₹${minRtRate('sedan')}/km on outstation round trips with driver, 300 km minimum per day, `
+    title: 'Swift Dzire & Etios Taxi Rate Per Km in Bangalore | Round Trip & Local',
+    description: 'Swift Dzire and Toyota Etios taxi rate per km in Bangalore for outstation round trips with driver, 300 km minimum per day, '
       + 'plus driver allowance. Example trip fares and 8 hr / 80 km local sedan prices.',
   },
   {
     slug: 'ertiga-taxi-rate-per-km-bangalore',
-    title: `Ertiga Taxi Rate Per Km in Bangalore: ₹${minRtRate('suv')}/km | 7 Seater Cab`,
-    description: `Ertiga, Kia Carens and Innova (6–7 seater) taxi rate in Bangalore: ₹${minRtRate('suv')}/km on outstation round trips with driver, `
+    title: 'Ertiga Taxi Rate Per Km in Bangalore | 6–7 Seater Cab with Driver',
+    description: 'Ertiga, Kia Carens and Innova (6–7 seater) taxi rate per km in Bangalore for outstation round trips with driver, '
       + 'plus driver allowance. Example trip fares and 8 hr / 80 km local prices.',
   },
 ].map((s) => ({ ...s, path: `/${s.slug}` }));
