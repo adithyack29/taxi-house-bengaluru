@@ -34,10 +34,17 @@ const closure = (keys) => {
   return seen;
 };
 const entryKeys = closure(Object.keys(manifest).filter((k) => manifest[k].isEntry));
+import { EXTRA_AIRPORT_AREA_SLUGS } from '../src/data/seo/extra-airport-areas.js';
+const EXTRA_AIRPORT_SET = new Set(EXTRA_AIRPORT_AREA_SLUGS);
 const FAMILY_MODULES = [
   [/^\/taxi-service-in-/, ['src/pages/AreaRoute.jsx']],
   [/^\/(airport-taxi-from|tempo-traveller-bangalore-to)-[a-z0-9-]+$/, ['src/pages/ExtraRoute.jsx']],
   [/^\/guides(\/[a-z0-9-]+)?$/, ['src/pages/LandingRoute.jsx', 'src/pages/GuidePage.jsx']],
+  [/^\/(routes-directory|bus-rental-bangalore-to-|innova-crysta-bangalore-to-|bangalore-airport-to-|taxi-at-|taxi-to-)/, ['src/pages/ProgrammaticSeoPage.jsx']],
+  [/^\/(?!bangalore-)[a-z0-9-]+-to-[a-z0-9-]+-cab$/, ['src/pages/ProgrammaticSeoPage.jsx']],
+  [/^\/(bus-rental|21-seater-mini-bus-rental|40-seater-bus-rental|50-seater-bus-rental|wedding-bus-rental|corporate-bus-rental|school-college-trip-bus-rental|kia-carens-rental|innova-rental|swift-dzire-rental|toyota-etios-rental|maruti-ertiga-rental|outstation-suv-rental|family-tour-cab-packages|pilgrimage-cab-packages|weekend-cab-packages|employee-transport-cab-service|railway-station-taxi|tech-park-taxi|hospital-taxi)-bangalore$/, ['src/pages/ProgrammaticSeoPage.jsx']],
+  [/^\/(bangalore-to-(karnataka|tamil-nadu|kerala|andhra-pradesh)-cabs|(hill-station|temple-tour|beach-trip|wildlife-safari|heritage-tour|one-day-trip)-cabs-from-bangalore|waterfall-trips-from-bangalore)$/, ['src/pages/ProgrammaticSeoPage.jsx']],
+  [/^\/(bangalore-to-(mysore-ooty-coorg-tour|dharmasthala-kukke-subramanya|udupi-murudeshwar-gokarna|belur-halebidu-shravanabelagola|tirupati-srikalahasti-kanipakam|kodaikanal-munnar-tour|hampi-badami-aihole-pattadakal|chikmagalur-kemmangundi-tour)-cab|(ksr-bengaluru-majestic-railway-station|yeshwanthpur-railway-station|smvt-baiyappanahalli-railway-station|kr-puram-railway-station|bengaluru-cantonment-railway-station|kengeri-railway-station|whitefield-railway-station|majestic-bus-stand-kempegowda|shantinagar-bus-stand|madiwala-bus-stand)-taxi)$/, ['src/pages/ProgrammaticSeoPage.jsx']],
   [/^\/(bangalore-to-[a-z0-9-]+-cab|[a-z0-9-]+-bangalore)$/, ['src/pages/LandingRoute.jsx']],
   [/^\/tariff$/, ['src/pages/Tariff.jsx']],
   [/^\/airport$/, ['src/pages/Airport.jsx']],
@@ -49,6 +56,10 @@ const FAMILY_MODULES = [
   [/^\/refund-policy$/, ['src/pages/RefundPolicy.jsx']],
 ];
 function familyPreloads(p) {
+  if (p.startsWith('/airport-taxi-from-') && EXTRA_AIRPORT_SET.has(p.slice(19))) {
+    const files = [...closure(['src/pages/ProgrammaticSeoPage.jsx'])].filter((k) => !entryKeys.has(k)).map((k) => manifest[k].file);
+    return files.map((f) => `    <link rel="modulepreload" crossorigin href="/${f}">\n`).join('');
+  }
   const hit = FAMILY_MODULES.find(([re]) => re.test(p));
   if (!hit) return '';
   const files = [...closure(hit[1])].filter((k) => !entryKeys.has(k)).map((k) => manifest[k].file);
